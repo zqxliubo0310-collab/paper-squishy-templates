@@ -1,0 +1,155 @@
+---
+import { siteConfig } from "../config";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import {
+  PACK_NAME,
+  PACK_PATH,
+  PACK_PRICE_USD,
+  packTemplates,
+  featuredPackSlugs,
+  packPreviewPath,
+} from "../data/christmas-pack";
+import { paymentsEnabled } from "../lib/payment/config";
+
+const title = "Christmas Complete Pack — 20 Paper Squishy Templates";
+const description =
+  "A one-time $9.99 pack of 20 original Christmas paper squishy templates. Color and coloring pages, matching front and back, A4 and US Letter. Instant download.";
+
+const buyEnabled = paymentsEnabled();
+const featured = featuredPackSlugs
+  .map((slug) => packTemplates.find((item) => item.slug === slug))
+  .filter((item): item is (typeof packTemplates)[number] => Boolean(item));
+---
+
+<BaseLayout title={title} description={description} path={PACK_PATH}>
+  <p class="crumb"><a href="/">Home</a> / Christmas Complete Pack</p>
+  <span class="kicker">Paid pack · one-time purchase</span>
+  <h1>{PACK_NAME}</h1>
+  <p class="lede">
+    Twenty new Christmas paper squishy templates to print at home. Each one has a
+    matching front and back, a color page and a coloring page, plus files for A4
+    and US Letter. Pay once, then download the pack. No subscription.
+  </p>
+
+  <div class="price-box">
+    <div>
+      <div class="price">${PACK_PRICE_USD} <span>USD</span></div>
+      <p>One-time purchase · Instant download · Printable at home</p>
+    </div>
+    {buyEnabled ? (
+      <div>
+        <form class="checkout-form" action="/api/checkout/" method="post">
+          <button class="btn btn-primary" type="submit">Buy the pack — ${PACK_PRICE_USD}</button>
+        </form>
+        <p class="coming-soon-note" id="checkout-error" hidden>Checkout could not be started just now. Please try again in a moment.</p>
+      </div>
+    ) : (
+      <div>
+        <button class="btn btn-primary" type="button" disabled>Coming soon</button>
+        <p class="coming-soon-note">Checkout will be added once payments are enabled. The price is ${PACK_PRICE_USD}, paid once.</p>
+      </div>
+    )}
+  </div>
+
+  <p class="meta-line">
+    The five free Christmas templates stay free. This pack is 20 extra designs,
+    not a reprint of the free set.
+  </p>
+
+  <h2>A look inside</h2>
+  <p>
+    These are watermarked, low-resolution previews. The paid files are print-ready
+    PDFs without a watermark.
+  </p>
+  <div class="preview-panel pack-overview">
+    <img
+      src="/images/pack-previews/pack-overview.png"
+      alt="Watermarked preview of all 20 Christmas Complete Pack paper squishy templates"
+      width="800"
+      height="1000"
+    />
+  </div>
+
+  <h2>Featured templates</h2>
+  <div class="grid grid-featured">
+    {featured.map((item) => (
+      <div class="card">
+        <div class="card-art">
+          <img
+            src={packPreviewPath(item.slug)}
+            alt={`Watermarked preview of the ${item.name} paper squishy template, front and back`}
+            width="720"
+            height="540"
+          />
+        </div>
+        <div class="card-body">
+          <h3>{item.name}</h3>
+          <p>{item.short}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <section class="section">
+    <h2>All 20 templates</h2>
+    <ol class="pack-list">
+      {packTemplates.map((item) => (
+        <li>
+          <strong>{item.name}.</strong> {item.short}
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <div class="split split-2 section">
+    <div class="steps">
+      <h2>What's included</h2>
+      <ul>
+        <li>20 original Christmas designs, not sold separately</li>
+        <li>Front and mirrored back on every sheet</li>
+        <li>Color version and coloring version</li>
+        <li>A4 and US Letter PDFs for each version</li>
+        <li>A short README with print and stuffing steps</li>
+      </ul>
+    </div>
+    <div class="materials">
+      <h2>After you buy</h2>
+      <ul>
+        <li>This is a one-time payment of ${PACK_PRICE_USD} USD.</li>
+        <li>There is no subscription and no account on this site.</li>
+        <li>After a verified payment, a short-lived download link appears on the thank-you page.</li>
+        <li>Returning from checkout, or a value in the URL, does not unlock the files by itself.</li>
+        <li>If you close the tab, you can recover the link with the Waffo order id shown on the thank-you page and your checkout email. Keep that order id. The confirmation number on the cashier screen (starting with A20…) may not work for recover.</li>
+        <li>Print at 100% / Actual size, then cut, tape and stuff like the free templates.</li>
+        <li>For personal, family, and classroom use. Please do not resell the files.</li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="section prose" aria-label="Refund policy">
+    <h2>Refunds</h2>
+    <p>
+      Digital downloads are not refundable once the file has been downloaded. If a
+      file is defective or cannot be opened, contact{" "}
+      <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>
+      {" "}within 7 days for a refund or replacement.
+    </p>
+  </section>
+
+  <p>
+    <a href="/templates/christmas/">See the free Christmas templates</a>
+    ·
+    <a href="/how-to-make-a-paper-squishy/">How to make a paper squishy</a>
+    ·
+    <a href="/terms/">Terms</a>
+    ·
+    <a href="/privacy/">Privacy</a>
+  </p>
+</BaseLayout>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const error = document.getElementById("checkout-error");
+  if (error && params.get("checkout") === "error") error.hidden = false;
+</script>
+

@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { siteConfig } from "../config";
 import { templates, templatePath } from "../data/templates";
+import { PACK_PRICE_USD } from "../data/christmas-pack";
 
 const title = "Free Paper Squishy Templates to Print (Color + Coloring PDFs)";
 const description = siteConfig.defaultDescription;
@@ -17,7 +18,8 @@ const description = siteConfig.defaultDescription;
       both A4 and US Letter. No sign-up, no email.
     </p>
     <div class="btn-row">
-      <a class="btn btn-primary" href="/templates/christmas/">See Christmas templates</a>
+      <a class="btn btn-primary" href="/templates/christmas/">See free Christmas templates</a>
+      <a class="btn btn-ghost" href="/christmas-pack/">Christmas pack — ${PACK_PRICE_USD}</a>
       <a class="btn btn-ghost" href="/how-to-make-a-paper-squishy/">How to make one</a>
     </div>
   </section>
@@ -42,6 +44,17 @@ const description = siteConfig.defaultDescription;
         </a>
       ))}
     </div>
+    <p class="pack-link"><a href="/christmas-pack/">Want more designs? The Christmas Complete Pack adds 20 new templates for ${PACK_PRICE_USD}, one-time.</a></p>
+  </section>
+
+  <section class="section pack-promo">
+    <span class="kicker">New</span>
+    <h2>Christmas Complete Pack</h2>
+    <p>
+      Twenty extra original Christmas templates, sold as a one-time ${PACK_PRICE_USD} USD
+      download. The five templates above stay free.
+    </p>
+    <a class="btn btn-primary" href="/christmas-pack/">See what's in the pack</a>
   </section>
 
   <section class="section">

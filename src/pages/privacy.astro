@@ -1,0 +1,50 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { siteConfig } from "../config";
+
+const title = "Privacy";
+const description =
+  "Privacy information for Paper Squishy Templates, including how payment and download recovery use your checkout email.";
+---
+
+<BaseLayout title={title} description={description} path="/privacy/">
+  <p class="crumb"><a href="/">Home</a> / Privacy</p>
+  <span class="kicker">Legal</span>
+  <h1>Privacy</h1>
+  <p>Effective 1 December 2026.</p>
+
+  <section class="section prose">
+    <h2>What this site collects</h2>
+    <p>
+      This website is a static site. It does not have user accounts, and you can
+      download the free templates without giving a name or email address.
+    </p>
+
+    <h2>Payments</h2>
+    <p>
+      If you buy the Christmas Complete Pack, payment is handled on the payment
+      provider's checkout, not on a card form on this website. The provider may
+      collect the details it needs to process the payment, typically an email
+      address and payment information. We do not collect card numbers on this
+      site. After a payment is verified, this site may store the order id and
+      checkout email so it can show a download link on the thank-you page and let
+      you recover that link later. The pack is not sent by email. What the
+      provider stores is governed by that provider's own terms and privacy policy.
+    </p>
+
+    <h2>Analytics and advertising</h2>
+    <p>
+      The site is set up to use Vercel Web Analytics if that feature is turned on
+      in the hosting project. That tool is meant for aggregated traffic
+      measurement. This site does not add personalized advertising, marketing
+      pixels, or extra tracking beyond Vercel Analytics. That matters because
+      children may use the craft pages with a parent or teacher.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      Questions about privacy or personal data:{" "}
+      <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>.
+    </p>
+  </section>
+</BaseLayout>

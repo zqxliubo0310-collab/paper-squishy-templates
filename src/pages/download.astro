@@ -1,0 +1,45 @@
+---
+export const prerender = false;
+
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { authorizeDownload } from "../lib/payment/fulfillment";
+
+const token = Astro.url.searchParams.get("token") ?? "";
+let errorMessage = "";
+let canDownload = false;
+if (!token) {
+  errorMessage = "This page needs a signed download link issued after the server verifies payment. Paying or visiting a thank-you page is not enough on its own.";
+} else {
+  const access = await authorizeDownload({ token });
+  if (access.ok) {
+    canDownload = true;
+  } else {
+    errorMessage = access.message;
+  }
+}
+
+const title = canDownload ? "Download your Christmas Complete Pack" : "Download link";
+const description = "Download the Christmas Complete Pack after a verified purchase. This page only works with a short-lived signed link.";
+---
+
+<BaseLayout title={title} description={description} path="/download/" noindex={true}>
+  <p class="crumb"><a href="/">Home</a> / Download</p>
+  <h1>{canDownload ? "Your pack is ready" : "Download"}</h1>
+  {canDownload ? (
+    <>
+      <p class="lede">
+        This link was created after payment was verified on the server. It is
+        only for your purchase and will expire.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href={`/api/download/?token=${encodeURIComponent(token)}`}>Download the ZIP</a>
+      </div>
+      <p class="meta-line">Print at 100% / Actual size. For personal, family, and classroom use. Please do not resell the files.</p>
+    </>
+  ) : (
+    <>
+      <p class="lede">{errorMessage}</p>
+      <p><a href="/christmas-pack/">Back to the Christmas Complete Pack</a></p>
+    </>
+  )}
+</BaseLayout>

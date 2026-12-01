@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { templates, templatePath } from "../../../data/templates";
+import { PACK_PRICE_USD } from "../../../data/christmas-pack";
 
 const title = "Christmas Paper Squishy Templates (Free Printable PDFs)";
 const description =
@@ -12,9 +13,19 @@ const description =
   <span class="kicker">Holiday set</span>
   <h1>Christmas paper squishy templates</h1>
   <p class="lede">
-    Five original designs to print at home. Every template includes a front and
-    a back, a color version and a coloring version, plus A4 and US Letter PDFs.
+    Five original designs to print at home, still free. Every template includes a
+    front and a back, a color version and a coloring version, plus A4 and US
+    Letter PDFs.
   </p>
+  <aside class="pack-promo">
+    <span class="kicker">Paid pack</span>
+    <h2>Christmas Complete Pack</h2>
+    <p>
+      Want more than these five? The complete pack adds 20 new Christmas
+      templates for ${PACK_PRICE_USD} USD, paid once. Instant download, printable at home.
+    </p>
+    <a class="btn btn-primary" href="/christmas-pack/">See the Christmas pack</a>
+  </aside>
   <div class="grid">
     {templates.map((item) => (
       <a class="card" href={templatePath(item.slug)}>

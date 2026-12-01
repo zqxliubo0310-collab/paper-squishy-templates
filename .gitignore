@@ -19,3 +19,9 @@ Thumbs.db
 npm-debug.log*
 tmp/
 scripts/.tmp/
+scripts/.tmp-paid/
+
+# Paid deliverable must never be deployed. Generated files live outside this repo
+# by default (../paid-pack). Keep these ignores as a safety net.
+/paid-pack/
+public/downloads-paid/

@@ -1,0 +1,63 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { siteConfig } from "../config";
+
+const title = "Terms of Use";
+const description =
+  "Terms of use for Paper Squishy Templates, including the Christmas Complete Pack and refund policy.";
+---
+
+<BaseLayout title={title} description={description} path="/terms/">
+  <p class="crumb"><a href="/">Home</a> / Terms</p>
+  <span class="kicker">Legal</span>
+  <h1>Terms of use</h1>
+  <p>Effective 1 December 2026.</p>
+
+  <section class="section prose">
+    <h2>Who this site is for</h2>
+    <p>
+      Paper Squishy Templates offers printable paper-craft templates. Pages may be
+      used with children at home or in a classroom, but purchases are for adults —
+      parents, carers, or teachers. This is a paper craft, not a foam toy.
+      Grown-ups should help with scissors, and stuffing should stay away from
+      children under 3.
+    </p>
+
+    <h2>Free templates</h2>
+    <p>
+      Free templates may be printed for personal, family, and classroom use.
+      Please do not resell the files, or share them as if they were your own
+      product.
+    </p>
+
+    <h2>Christmas Complete Pack</h2>
+    <p>
+      The Christmas Complete Pack is a one-time purchase of digital files. The
+      listed price is $9.99 USD. After payment, the pack is meant to be available
+      as an instant download. The same personal, family, and classroom use
+      applies. Please do not resell the files or share the paid pack as a product.
+    </p>
+
+    <h2>Refunds</h2>
+    <p>
+      Digital downloads are not refundable once the file has been downloaded. If a
+      file is defective or cannot be opened, contact{" "}
+      <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>
+      {" "}within 7 days for a refund or replacement.
+    </p>
+
+    <h2>What we do not claim</h2>
+    <p>
+      We do not invent guarantees about results, merchant-of-record status, or
+      payment-provider rules on this page. Payment, if enabled, is handled by the
+      payment provider named at checkout. Site availability and file compatibility
+      can vary by printer and browser.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      Questions about these terms:{" "}
+      <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>.
+    </p>
+  </section>
+</BaseLayout>

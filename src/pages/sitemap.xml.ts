@@ -5,7 +5,10 @@ import { absoluteUrl } from "../config";
 const pages = [
   "/",
   "/templates/christmas/",
+  "/christmas-pack/",
   "/how-to-make-a-paper-squishy/",
+  "/terms/",
+  "/privacy/",
   ...templates.map((item) => templatePath(item.slug)),
 ];
 
