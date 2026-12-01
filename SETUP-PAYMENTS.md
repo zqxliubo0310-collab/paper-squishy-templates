@@ -11,10 +11,10 @@ Do not put secrets in the repository. This document does not create a Waffo prod
 1. The buyer clicks Buy on `/christmas-pack/`. The browser posts to `/api/checkout/`, which creates a unique, unguessable reference (`psp_` + 64 hex characters).
 2. The server starts a Waffo checkout session with that reference as `orderMerchantExternalId` and `metadata.downloadRef`, and with `successUrl` set to `/christmas-pack/thanks/?ref=REF`. Official docs say `successUrl` is used as-is and placeholders such as `{SESSION_ID}` are **not** replaced, so a static product Purchase Link cannot carry a unique id. See [Create a Checkout Session](https://docs.waffo.ai/guides/checkout-session).
 3. After payment, the buyer returns to the thank-you page. That page **does not** unlock from the `ref` query parameter. It polls `/api/purchase-status/?ref=...` for a short time.
-4. The webhook at `/api/waffo/webhook/` is the source of truth. After the signature, product, amount, and mode checks pass, the server writes a paid record in private Blob keyed by the reference and the order id.
+4. The webhook at `/api/waffo/webhook/` is the source of truth. After the signature, product, amount, and mode checks pass, the server writes a paid record in private Blob keyed by the checkout reference and every official identifier present in the payload: the Waffo order id (`ORD_…`), the payment id, the merchant external id (`psp_…` ref), and any cashier confirmation number (for example `A202612011213394533347`).
 5. If the buyer lands on the thank-you page before the webhook arrives, the status endpoint looks the order up in the Waffo GraphQL API by `orderMerchantExternalId` ([Orders and payments](https://docs.waffo.ai/api-reference/endpoints/graphql/orders-and-payments)). It only issues a link if the remote order is `completed` or `paid` and the list price is $9.99 USD. That paid record is then stored so later polls do not depend on another lookup.
 6. Only then does the page show a short-lived signed link to `/download/?token=...`.
-7. If the buyer closes the tab, they can recover the link on the same thank-you page by entering the order id (from Waffo's payment confirmation) and the checkout email. Both must match a verified order. The form uses a generic error when they do not.
+7. If the buyer closes the tab, they can recover the link on the same thank-you page by entering the order confirmation number shown on Waffo's payment confirmation (or the Waffo `ORD_…` id, or the checkout `psp_…` reference) and the checkout email. Both must match a verified order. The form uses a generic error when they do not.
 
 A custom domain is not required. A `https://…vercel.app` origin is a valid `successUrl` as long as it is absolute HTTPS.
 
@@ -95,7 +95,7 @@ Local `http://localhost` may be rejected by Waffo because `successUrl` must be a
 3. You should return to `/christmas-pack/thanks/?ref=...`. The page will poll for about 30 seconds.
 4. After the webhook (or a qualifying GraphQL lookup) the page shows a Download button. The URL alone must not start a download.
 5. Download the ZIP from the signed `/download/` link.
-6. Close the tab (or use a private window), open `/christmas-pack/thanks/`, and recover the link with the order id and checkout email. A wrong email must not reveal whether the order exists.
+6. Close the tab (or use a private window), open `/christmas-pack/thanks/`, and recover the link with the order confirmation number from the cashier (or the Waffo order id) and the checkout email. A wrong email must not reveal whether the order exists.
 
 Do not publish the product to production until Test payments, the webhook, the in-page link, and recover have been checked.
 
@@ -126,11 +126,12 @@ Do this only after a successful Preview test, and not as part of this code chang
 - **Checkout session lookup.** Merchant API keys cannot query a `checkoutSession` through GraphQL. Order lookup is by `orderMerchantExternalId` or order `id`.
 - **Webhook secret vs public key.** Some informal examples mention `WAFFO_WEBHOOK_SECRET`. Official verification uses the webhook **public** key in `WAFFO_WEBHOOK_PUBLIC_KEY`.
 - **Purchase link hosts.** Guides mention both `https://pancake.waffo.ai/…` and `https://checkout.waffo.ai/…`. This site does not send buyers to a pre-copied purchase link; it uses the `checkoutUrl` returned by create-session.
-- **GraphQL filter types.** The lookup queries follow the documented `filter: { orderMerchantExternalId: { eq: $ref } }` / `filter: { id: { eq: $id } }` shape. If the live schema rejects a field, the webhook still records paid orders; the thank-you page will keep polling until the webhook arrives (or the buyer uses recover after the record exists).
+- **GraphQL filter types.** The lookup queries follow the documented `filter: { orderMerchantExternalId: { eq: $ref } }` / `filter: { id: { eq: $id } }` shape, and also try undocumented display-id fields if the schema exposes them. If the live schema rejects a field, the webhook still records paid orders; the thank-you page will keep polling until the webhook arrives (or the buyer uses recover after the record exists).
+- **Cashier confirmation number vs Waffo order id.** The Success Page shows an "order confirmation number" such as `A202612011213394533347`. Official webhook and GraphQL examples use the short id `ORD_…` as `data.orderId` / `id`, plus `orderMerchantExternalId` and `paymentId`. Official `WebhookEventData` and GraphQL examples do not name a field for the `A20…` cashier number. Recover accepts all official ids already stored. The webhook (and a successful GraphQL lookup) persist every official-shaped identifier and any value on a known display-id key (`orderNumber`, `confirmationNumber`, and similar). If a future payload or GraphQL row includes the cashier number, recover can use it. If it is only shown in the cashier UI and never sent to the API, that past confirmation number cannot be looked up except by backfilling an alias from another source.
 
 ## Tests
 
-`npm test` covers signature checks, wrong product, missing product id with name match or mismatch, unknown checkout refs, an older subscription product, wrong amount, duplicate events, unpaid refs (no unlock), webhook-recorded refs (token issued), GraphQL race fallback, recover match/mismatch, checkout session creation, and invalid or expired download tokens. It does not call Waffo or Blob.
+`npm test` covers signature checks, wrong product, missing product id with name match or mismatch, unknown checkout refs, an older subscription product, wrong amount, duplicate events, unpaid refs (no unlock), webhook-recorded refs (token issued), GraphQL race fallback, recover match/mismatch, recover with a cashier-style confirmation id, checkout session creation, and invalid or expired download tokens. It does not call Waffo or Blob.
 
 ## What this repo does not do
 

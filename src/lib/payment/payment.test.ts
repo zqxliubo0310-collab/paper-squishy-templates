@@ -12,7 +12,7 @@ import {
   startCheckout,
 } from "./fulfillment.ts";
 import { createMemoryStore } from "./store.ts";
-import { createMemoryWaffoClient } from "./waffo-api.ts";
+import { collectOrderAliases, createMemoryWaffoClient, isOfficialOrderAlias } from "./waffo-api.ts";
 import { emailsMatch, normalizeEmail } from "./emails.ts";
 import type { PaymentConfig } from "./config.ts";
 
@@ -414,6 +414,84 @@ describe("in-page purchase claim", () => {
     assert.equal(missing.status, "unknown");
   });
 
+  it("recovers with a cashier-style confirmation id when that field is what Waffo sent", async () => {
+    const store = createMemoryStore({ pack: Buffer.from("zip") });
+    const waffo = createMemoryWaffoClient();
+    await seedPending(store);
+    const cashierId = "A202612011213394533347";
+    const recorded = await handleWaffoWebhook({
+      ...signed(eventBody({}, { orderNumber: cashierId })),
+      config,
+      store,
+    });
+    assert.equal(recorded.outcome, "recorded");
+
+    const byCashier = await claimByOrderAndEmail({
+      orderId: cashierId,
+      email: "buyer@example.com",
+      now: Date.now(),
+      config,
+      store,
+      waffo,
+    });
+    assert.equal(byCashier.status, "paid");
+    if (byCashier.status === "paid") assert.match(byCashier.downloadUrl, /\/download\/\?token=/);
+
+    const byOfficial = await claimByOrderAndEmail({
+      orderId: "ORD_1",
+      email: "buyer@example.com",
+      now: Date.now(),
+      config,
+      store,
+      waffo,
+    });
+    assert.equal(byOfficial.status, "paid");
+
+    const byRef = await claimByOrderAndEmail({
+      orderId: PAID_REF,
+      email: "buyer@example.com",
+      now: Date.now(),
+      config,
+      store,
+      waffo,
+    });
+    assert.equal(byRef.status, "paid");
+
+    const wrongEmail = await claimByOrderAndEmail({
+      orderId: cashierId,
+      email: "other@example.com",
+      now: Date.now(),
+      config,
+      store,
+      waffo,
+    });
+    assert.equal(wrongEmail.status, "unknown");
+  });
+
+  it("collects cashier-style and official ids from a webhook-shaped payload", () => {
+    const cashierId = "A202612011213394533347";
+    const aliases = collectOrderAliases({
+      eventId: "PAY_4yLMKoilib2KVIt6PGdt3P",
+      data: {
+        orderId: "ORD_11QoUYyD6SSfbV7x56Cmhz",
+        orderMerchantExternalId: PAID_REF,
+        orderNumber: cashierId,
+        buyerEmail: "buyer@example.com",
+        amount: "9.99",
+        productName: "Christmas Paper Squishy Complete Pack",
+        paymentId: "PAY_4yLMKoilib2KVIt6PGdt3P",
+      },
+    });
+    assert.ok(aliases.includes(cashierId));
+    assert.ok(aliases.includes("ORD_11QoUYyD6SSfbV7x56Cmhz"));
+    assert.ok(aliases.includes(PAID_REF));
+    assert.ok(aliases.includes("PAY_4yLMKoilib2KVIt6PGdt3P"));
+    assert.ok(!aliases.includes("buyer@example.com"));
+    assert.ok(!aliases.includes("9.99"));
+    assert.equal(isOfficialOrderAlias(cashierId), true);
+    assert.equal(isOfficialOrderAlias("ORD_11QoUYyD6SSfbV7x56Cmhz"), true);
+  });
+
   it("recovers from GraphQL when the local record is missing", async () => {
     const store = createMemoryStore();
     const waffo = createMemoryWaffoClient();
@@ -435,6 +513,34 @@ describe("in-page purchase claim", () => {
       waffo,
     });
     assert.equal(ok.status, "paid");
+  });
+
+  it("recovers from GraphQL when a cashier-style id is an alias on the remote order", async () => {
+    const store = createMemoryStore();
+    const waffo = createMemoryWaffoClient();
+    const cashierId = "A202612011213394533347";
+    waffo.orders.push({
+      orderId: "ORD_99",
+      email: "buyer@example.com",
+      status: "paid",
+      ref: PAID_REF,
+      aliases: [cashierId],
+      currency: "USD",
+      listPrice: { subtotal: "9.99", total: "9.99" },
+      productName: "Christmas Paper Squishy Complete Pack",
+    });
+    const ok = await claimByOrderAndEmail({
+      orderId: cashierId,
+      email: "buyer@example.com",
+      now: Date.now(),
+      config,
+      store,
+      waffo,
+    });
+    assert.equal(ok.status, "paid");
+    const stored = await store.getOrder(cashierId);
+    assert.equal(stored?.orderId, "ORD_99");
+    assert.ok(stored?.aliases?.includes(cashierId));
   });
 });
 

@@ -13,9 +13,11 @@ import {
 } from "./config";
 import { defaultStore, type FulfillmentStore, type InboxRecord, type PaidOrderRecord } from "./store";
 import {
+  collectOrderAliases,
   createCheckoutRef,
   createWaffoApiClient,
   extractCheckoutRef,
+  officialOrderIds,
   remoteOrderQualifies,
   type RemoteOrder,
   type WaffoClient,
@@ -46,6 +48,14 @@ export type WaffoEvent = {
 
 function asRecord(value: unknown): Record<string, unknown> {
   return value && typeof value === "object" ? (value as Record<string, unknown>) : {};
+}
+
+function safeJson(raw: string): unknown {
+  try {
+    return JSON.parse(raw);
+  } catch {
+    return null;
+  }
 }
 
 export function parseWaffoEvent(rawBody: string): WaffoEvent | null {
@@ -221,6 +231,10 @@ export async function handleWaffoWebhook(input: {
     source: "webhook",
     createdAt: pending.updatedAt,
     paidAt: pending.updatedAt,
+    aliases: officialOrderIds(
+      { orderId, ref, eventId: event.eventId },
+      collectOrderAliases(safeJson(input.rawBody), event, data),
+    ),
   });
   await store.markInboxRecorded({ ...pending, status: "recorded" });
   return { httpStatus: 200, outcome: "recorded" };
@@ -292,6 +306,9 @@ async function recordRemoteOrder(
     source: "graphql",
     createdAt: new Date(now).toISOString(),
     paidAt: new Date(now).toISOString(),
+    aliases: officialOrderIds(
+      { orderId: order.orderId, ref: order.ref || fallbackRef, aliases: order.aliases },
+    ),
   };
   await persistPaidOrder(store, record);
   return record;
@@ -343,16 +360,24 @@ export async function claimByOrderAndEmail(input: {
   if (!config.downloadSecret) return { status: "unknown" };
   const store = input.store ?? defaultStore(config);
 
-  const existing = await store.getOrder(orderId);
+  const existing = (await store.getOrder(orderId)) ?? (await store.getRef(orderId));
   if (existing?.status === "paid" && existing.email && emailsMatch(existing.email, email)) {
     return tokenForPaidRecord(store, config, existing, now);
   }
 
   const waffo = input.waffo ?? createWaffoApiClient(config);
   try {
-    const remote = await waffo.findCompletedOrderById(orderId);
+    const remote =
+      (await waffo.findCompletedOrderById(orderId)) ??
+      (await waffo.findCompletedOrderByRef(orderId));
     if (remote && emailsMatch(remote.email, email)) {
-      const recorded = await recordRemoteOrder(store, config, remote, existing?.ref ?? "", now);
+      const recorded = await recordRemoteOrder(
+        store,
+        config,
+        { ...remote, aliases: officialOrderIds(remote, [orderId, ...(remote.aliases ?? [])]) },
+        existing?.ref ?? remote.ref ?? "",
+        now,
+      );
       if (recorded) return tokenForPaidRecord(store, config, recorded, now);
     }
   } catch {

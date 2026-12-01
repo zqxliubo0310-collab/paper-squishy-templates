@@ -23,7 +23,22 @@ export type PaidOrderRecord = {
   source?: "webhook" | "graphql" | "checkout";
   createdAt: string;
   paidAt?: string;
+  /** Official identifiers a buyer may present: Waffo order id, payment id, merchant external id, cashier confirmation number. */
+  aliases?: string[];
 };
+
+function orderLookupKeys(record: PaidOrderRecord): string[] {
+  const keys = new Set<string>();
+  const add = (value?: string) => {
+    const trimmed = value?.trim();
+    if (trimmed) keys.add(trimmed);
+  };
+  add(record.orderId);
+  add(record.ref);
+  add(record.eventId);
+  for (const alias of record.aliases ?? []) add(alias);
+  return [...keys];
+}
 
 export type PackSource = {
   stream: ReadableStream<Uint8Array> | Buffer;
@@ -120,7 +135,7 @@ export function createMemoryStore(opts?: {
     },
     async putPaidOrder(record) {
       if (record.ref) refs.set(record.ref, record);
-      if (record.orderId) orders.set(record.orderId, record);
+      for (const key of orderLookupKeys(record)) orders.set(key, record);
     },
     async getOrder(orderId) {
       return orders.get(orderId) ?? null;
@@ -232,7 +247,9 @@ export function createBlobStore(opts: {
     },
     async putPaidOrder(record) {
       if (record.ref) await writeJson(refPath(record.ref), record, true);
-      if (record.orderId) await writeJson(orderPath(record.orderId), record, true);
+      for (const key of orderLookupKeys(record)) {
+        await writeJson(orderPath(key), record, true);
+      }
     },
     async getOrder(orderId) {
       try {
