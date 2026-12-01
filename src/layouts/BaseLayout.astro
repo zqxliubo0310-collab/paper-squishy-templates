@@ -8,9 +8,10 @@ interface Props {
   description: string;
   path: string;
   jsonLd?: unknown[];
+  noindex?: boolean;
 }
 
-const { title, description, path, jsonLd = [] } = Astro.props;
+const { title, description, path, jsonLd = [], noindex = false } = Astro.props;
 const canonical = absoluteUrl(path);
 const pageTitle = title.includes(siteConfig.name)
   ? title
@@ -26,6 +27,7 @@ const current = path;
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />

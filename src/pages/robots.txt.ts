@@ -4,6 +4,8 @@ import { absoluteUrl } from "../config";
 export const GET: APIRoute = () => {
   const body = `User-agent: *
 Allow: /
+Disallow: /download/
+Disallow: /api/
 
 Sitemap: ${absoluteUrl("/sitemap.xml")}
 `;

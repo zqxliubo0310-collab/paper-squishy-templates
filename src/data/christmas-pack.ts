@@ -42,3 +42,15 @@ export const featuredPackSlugs = [
 
 export const packPreviewPath = (slug: string) =>
   `/images/pack-previews/${slug}.png`;
+
+export function withSuccessUrl(checkout: string, successUrl: string): string {
+  try {
+    const url = new URL(checkout);
+    if (!url.searchParams.get("success_url")) {
+      url.searchParams.set("success_url", successUrl);
+    }
+    return url.toString();
+  } catch {
+    return checkout;
+  }
+}

@@ -7,13 +7,18 @@ import {
   packTemplates,
   featuredPackSlugs,
   packPreviewPath,
+  withSuccessUrl,
 } from "../data/christmas-pack";
+import { absoluteUrl } from "../config";
 
 const title = "Christmas Complete Pack — 20 Paper Squishy Templates";
 const description =
   "A one-time $9.99 pack of 20 original Christmas paper squishy templates. Color and coloring pages, matching front and back, A4 and US Letter. Instant download.";
 
-const checkoutUrl = (import.meta.env.PUBLIC_CHECKOUT_URL_CHRISTMAS_PACK || "").trim();
+const checkoutRaw = (import.meta.env.PUBLIC_CHECKOUT_URL_CHRISTMAS_PACK || "").trim();
+const checkoutUrl = checkoutRaw
+  ? withSuccessUrl(checkoutRaw, absoluteUrl("/christmas-pack/thanks/"))
+  : "";
 const featured = featuredPackSlugs
   .map((slug) => packTemplates.find((item) => item.slug === slug))
   .filter((item): item is (typeof packTemplates)[number] => Boolean(item));
@@ -110,7 +115,8 @@ const featured = featuredPackSlugs
       <ul>
         <li>This is a one-time payment of ${PACK_PRICE_USD} USD.</li>
         <li>There is no subscription and no account on this site.</li>
-        <li>The pack is meant as an instant download once checkout is connected.</li>
+        <li>After a verified payment, a download link is emailed to the address used at checkout.</li>
+        <li>The thank-you page does not unlock the files by itself.</li>
         <li>Print at 100% / Actual size, then cut, tape and stuff like the free templates.</li>
         <li>For personal, family, and classroom use. Please do not resell the files.</li>
       </ul>

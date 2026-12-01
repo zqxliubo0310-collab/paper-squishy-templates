@@ -1,0 +1,33 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const title = "Thank you — check your email";
+const description =
+  "Thanks for your purchase. If payment completed, a download link will be sent to the email you used at checkout. This page does not unlock the files.";
+---
+
+<BaseLayout title={title} description={description} path="/christmas-pack/thanks/" noindex={true}>
+  <p class="crumb">
+    <a href="/">Home</a> /
+    <a href="/christmas-pack/">Christmas Complete Pack</a> /
+    Thank you
+  </p>
+  <span class="kicker">Purchase</span>
+  <h1>Check your email for the download link</h1>
+  <p class="lede">
+    If your payment went through, we will email a download link to the address
+    you used at checkout. Please wait a minute and check your inbox and spam
+    folder.
+  </p>
+  <div class="print-note">
+    <strong>This page does not unlock the pack.</strong> A return from checkout,
+    extra words in the URL, or a browser cookie is not proof of payment. The
+    files are only released after the server has verified the payment, and only
+    through the emailed link.
+  </div>
+  <p>
+    <a href="/christmas-pack/">Back to the pack page</a>
+    ·
+    <a href="/how-to-make-a-paper-squishy/">How to make a paper squishy</a>
+  </p>
+</BaseLayout>
