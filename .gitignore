@@ -1,0 +1,21 @@
+# dependencies
+node_modules/
+
+# build and caches
+dist/
+.astro/
+.cache/
+.vercel/
+
+# env and OS
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+
+# logs and temp
+*.log
+npm-debug.log*
+tmp/
+scripts/.tmp/

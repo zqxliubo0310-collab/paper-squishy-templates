@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Christmas tree paper squishy, back, color">
+  <title>Christmas tree paper squishy, back, color</title>
+  <g transform="translate(360, 0) scale(-1, 1)">
+    <g fill="none" stroke="#2A241C" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="152" y="390" width="56" height="58" rx="8" fill="#8B5A2B" stroke-width="4.2"/>
+      <path d="M180 252 L328 402 Q180 376 32 402 Z" fill="#246646" stroke-width="4.2"/>
+      <path d="M180 168 L292 308 Q180 286 68 308 Z" fill="#2F7D54" stroke-width="4.2"/>
+      <path d="M180 86 L250 188 Q180 172 110 188 Z" fill="#3E9A68" stroke-width="4.2"/>
+      <path d="M 180.00 26.00 L 187.94 47.08 L 210.43 48.11 L 192.84 62.17 L 198.81 83.89 L 180.00 71.50 L 161.19 83.89 L 167.16 62.17 L 149.57 48.11 L 172.06 47.08 Z" fill="#E8B84A" stroke-width="4.2"/>
+    </g>
+    <circle cx="142" cy="250" r="11" fill="#C44536" stroke="#2A241C" stroke-width="3.5"/><circle cx="138.7" cy="246.7" r="2.42" fill="#fff" opacity="0.75"/>
+    <circle cx="218" cy="268" r="10" fill="#E8B84A" stroke="#2A241C" stroke-width="3.5"/><circle cx="215" cy="265" r="2.2" fill="#fff" opacity="0.75"/>
+    <circle cx="168" cy="330" r="12" fill="#F7E7C6" stroke="#2A241C" stroke-width="3.5"/><circle cx="164.4" cy="326.4" r="2.64" fill="#fff" opacity="0.75"/>
+    <circle cx="236" cy="348" r="11" fill="#C44536" stroke="#2A241C" stroke-width="3.5"/><circle cx="232.7" cy="344.7" r="2.42" fill="#fff" opacity="0.75"/>
+    <circle cx="112" cy="360" r="10" fill="#E8B84A" stroke="#2A241C" stroke-width="3.5"/><circle cx="109" cy="357" r="2.2" fill="#fff" opacity="0.75"/>
+    <circle cx="156" cy="160" r="8" fill="#C44536" stroke="#2A241C" stroke-width="3.5"/><circle cx="153.6" cy="157.6" r="1.76" fill="#fff" opacity="0.75"/>
+    <circle cx="208" cy="176" r="7.5" fill="#F7E7C6" stroke="#2A241C" stroke-width="3.5"/><circle cx="205.75" cy="173.75" r="1.65" fill="#fff" opacity="0.75"/>
+    
+  </g>
+</svg>

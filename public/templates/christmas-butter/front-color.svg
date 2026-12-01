@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" role="img" aria-label="Christmas butter paper squishy, front, color">
+  <title>Christmas butter paper squishy, front, color</title>
+  
+    <rect x="28" y="54" width="424" height="192" rx="36" fill="#F3E29A" stroke="#2A241C" stroke-width="5"/>
+    <rect x="84" y="54" width="312" height="192" fill="#DFF3E6" stroke="#2A241C" stroke-width="5"/>
+    <rect x="84" y="54" width="22" height="192" fill="#C44536" stroke="#2A241C" stroke-width="3.5"/>
+    <rect x="374" y="54" width="22" height="192" fill="#C44536" stroke="#2A241C" stroke-width="3.5"/>
+    
+    <ellipse cx="133" cy="86" rx="9" ry="5" transform="rotate(-28 133 86)" fill="#2F7A58" stroke="#2A241C" stroke-width="2.4"/>
+    <ellipse cx="147" cy="86" rx="9" ry="5" transform="rotate(28 147 86)" fill="#2F7A58" stroke="#2A241C" stroke-width="2.4"/>
+    <circle cx="140" cy="89" r="3.2" fill="#C44536" stroke="#2A241C" stroke-width="2"/>
+  
+    
+    <ellipse cx="333" cy="86" rx="9" ry="5" transform="rotate(-28 333 86)" fill="#2F7A58" stroke="#2A241C" stroke-width="2.4"/>
+    <ellipse cx="347" cy="86" rx="9" ry="5" transform="rotate(28 347 86)" fill="#2F7A58" stroke="#2A241C" stroke-width="2.4"/>
+    <circle cx="340" cy="89" r="3.2" fill="#C44536" stroke="#2A241C" stroke-width="2"/>
+  
+    
+    <ellipse cx="133" cy="214" rx="9" ry="5" transform="rotate(-28 133 214)" fill="#2F7A58" stroke="#2A241C" stroke-width="2.4"/>
+    <ellipse cx="147" cy="214" rx="9" ry="5" transform="rotate(28 147 214)" fill="#2F7A58" stroke="#2A241C" stroke-width="2.4"/>
+    <circle cx="140" cy="217" r="3.2" fill="#C44536" stroke="#2A241C" stroke-width="2"/>
+  
+    
+    <ellipse cx="333" cy="214" rx="9" ry="5" transform="rotate(-28 333 214)" fill="#2F7A58" stroke="#2A241C" stroke-width="2.4"/>
+    <ellipse cx="347" cy="214" rx="9" ry="5" transform="rotate(28 347 214)" fill="#2F7A58" stroke="#2A241C" stroke-width="2.4"/>
+    <circle cx="340" cy="217" r="3.2" fill="#C44536" stroke="#2A241C" stroke-width="2"/>
+  
+    <rect x="156" y="168" width="168" height="48" rx="10" fill="#FFF9F0" stroke="#2A241C" stroke-width="3.4"/>
+    
+    <ellipse cx="220.8" cy="135.2" rx="9.6" ry="6" fill="#F4A8A0" opacity="0.85"/>
+       <ellipse cx="259.2" cy="135.2" rx="9.6" ry="6" fill="#F4A8A0" opacity="0.85"/>
+    <circle cx="230.4" cy="122" r="5.04" fill="#2A241C"/>
+    <circle cx="249.6" cy="122" r="5.04" fill="#2A241C"/>
+    <circle cx="228.6" cy="118.4" r="2.64" fill="#fff"/>
+       <circle cx="247.8" cy="118.4" r="2.64" fill="#fff"/>
+    <path d="M 229.2 137.6 Q 240 147.2 250.8 137.6" fill="none" stroke="#2A241C" stroke-width="3.12" stroke-linecap="round"/>
+  
+  <text x="240" y="198" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="16" font-weight="700" fill="#2A241C" letter-spacing="1.2">HOLIDAY BUTTER</text>
+</svg>

@@ -1,0 +1,163 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import {
+  templates,
+  getTemplate,
+  relatedTemplates,
+  templatePath,
+} from "../../../data/templates";
+import { absoluteUrl } from "../../../config";
+
+export function getStaticPaths() {
+  return templates.map((item) => ({ params: { slug: item.slug } }));
+}
+
+const { slug } = Astro.params;
+const item = getTemplate(slug!);
+if (!item) throw new Error(`Unknown template: ${slug}`);
+
+const path = templatePath(item.slug);
+const title = `${item.name} Paper Squishy Template (Free Printable)`;
+const description = `Download a free ${item.name.toLowerCase()} paper squishy template with matching front and back. Color or coloring page, A4 and US Letter. Print at 100%.`;
+const related = relatedTemplates(item.slug);
+const pdf = (mode: string, paper: string) =>
+  `/downloads/${item.slug}/${item.slug}-${mode}-${paper}.pdf`;
+
+const steps = [
+  "Print the PDF at 100% / Actual size. Turn off Fit to page, and pick the A4 or US Letter file that matches your paper.",
+  "If you chose the coloring version, color the front and back while the page is still flat. Let markers dry.",
+  "Optional: cover the printed side with clear packing tape so the finished squishy is shinier and stronger.",
+  "Cut out the front and the back along the solid outer line.",
+  "Place the pieces back to back, pictures facing out. Tape around the edge and leave a small gap.",
+  "Stuff it lightly with tissue, cotton, or small pieces of a clean plastic bag. Don't pack it tight.",
+  "Tape the gap shut and squish.",
+];
+
+const faqs = [
+  {
+    q: "Is this template free?",
+    a: "Yes. You can print it for home, family, and classroom use. Please don't resell or repost the files.",
+  },
+  {
+    q: "What paper should I use?",
+    a: "Plain printer paper works best. Cardstock is usually too stiff to squish.",
+  },
+  {
+    q: "Why don't the front and back line up?",
+    a: "Print at 100% / Actual size and turn off Fit to page. Use the file that matches the paper in your printer, and check the 50 mm scale bar before you cut.",
+  },
+  {
+    q: "How big is the finished squishy?",
+    a: "About 10 to 12 cm (4 to 5 inches) on the longest side, depending on the design. That's a comfortable size to cut and stuff.",
+  },
+];
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: `How to make a ${item.name.toLowerCase()} paper squishy`,
+    description,
+    supply: ["Printer paper", "Clear tape", "Tissue, cotton, or a clean plastic bag"],
+    tool: ["Printer", "Scissors"],
+    step: steps.map((text, index) => ({
+      "@type": "HowToStep",
+      position: index + 1,
+      text,
+    })),
+    url: absoluteUrl(path),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.q,
+      acceptedAnswer: { "@type": "Answer", text: faq.a },
+    })),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path={path} jsonLd={jsonLd}>
+  <p class="crumb">
+    <a href="/">Home</a> /
+    <a href="/templates/christmas/">Christmas</a> /
+    {item.name}
+  </p>
+  <h1>{item.name} paper squishy template</h1>
+  <p class="lede">{item.short} This printable includes a matching front and back, a color page and a coloring page, plus A4 and US Letter PDFs.</p>
+
+  <div class="preview-panel">
+    <img
+      src={`/images/previews/${item.slug}.png`}
+      alt={`${item.name} paper squishy template preview, front and back`}
+      width="1200"
+      height="900"
+    />
+  </div>
+
+  <div class="print-note">
+    <strong>Print at 100% / Actual size.</strong> Turn off Fit to page. Then check the 50 mm bar on the PDF with a ruler before you cut.
+  </div>
+
+  <h2>Download</h2>
+  <div class="downloads">
+    <a class="btn btn-download" href={pdf("color", "letter")}><strong>Color PDF</strong> · US Letter</a>
+    <a class="btn btn-download" href={pdf("color", "a4")}><strong>Color PDF</strong> · A4</a>
+    <a class="btn btn-download" href={pdf("coloring", "letter")}><strong>Coloring PDF</strong> · US Letter</a>
+    <a class="btn btn-download" href={pdf("coloring", "a4")}><strong>Coloring PDF</strong> · A4</a>
+  </div>
+
+  <div class="split split-2 section">
+    <div class="steps">
+      <h2>Step by step</h2>
+      <ol>
+        {steps.map((step) => <li>{step}</li>)}
+      </ol>
+      <p><a href="/how-to-make-a-paper-squishy/">See the full how-to</a></p>
+    </div>
+    <div class="materials">
+      <h2>Materials</h2>
+      <ul>
+        <li>Plain printer paper (not cardstock)</li>
+        <li>Scissors, with grown-up help if needed</li>
+        <li>Clear tape or packing tape</li>
+        <li>Stuffing: tissue, cotton balls, or bits of a clean plastic bag</li>
+        <li>Markers or colored pencils, if you use the coloring page</li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="faq section">
+    <h2>FAQ</h2>
+    {faqs.map((faq) => (
+      <details>
+        <summary>{faq.q}</summary>
+        <p>{faq.a}</p>
+      </details>
+    ))}
+  </section>
+
+  <section class="section">
+    <h2>More Christmas templates</h2>
+    <div class="grid">
+      {related.map((other) => (
+        <a class="card" href={templatePath(other.slug)}>
+          <div class="card-art">
+            <img
+              src={`/images/previews/${other.slug}.png`}
+              alt={`${other.name} paper squishy template`}
+              width="600"
+              height="450"
+            />
+          </div>
+          <div class="card-body">
+            <h3>{other.name}</h3>
+            <p>{other.short}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

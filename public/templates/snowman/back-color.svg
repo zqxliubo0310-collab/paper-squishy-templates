@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Snowman paper squishy, back, color">
+  <title>Snowman paper squishy, back, color</title>
+  <g transform="translate(360, 0) scale(-1, 1)">
+    <circle cx="180" cy="360" r="108" fill="#FFFBFF" stroke="#2A241C" stroke-width="5"/>
+    <circle cx="180" cy="208" r="80" fill="#FFFBFF" stroke="#2A241C" stroke-width="5"/>
+    <path d="M108 168 C108 112 140 78 180 78 C220 78 252 112 252 168 L248 176 C248 176 112 176 112 176 Z" fill="#2F7A58" stroke="#2A241C" stroke-width="4.5" stroke-linejoin="round"/>
+    <rect x="108" y="160" width="144" height="26" rx="10" fill="#E8F3EA" stroke="#2A241C" stroke-width="4"/>
+    <circle cx="180" cy="70" r="16" fill="#E8B84A" stroke="#2A241C" stroke-width="4"/>
+    <path d="M108 248 C120 276 240 276 252 248 C246 292 114 292 108 248 Z" fill="#C44536" stroke="#2A241C" stroke-width="4.2" stroke-linejoin="round"/>
+    <path d="M210 268 L236 350 Q222 360 206 344 L200 276 Z" fill="#9E2F24" stroke="#2A241C" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M222 300 L248 312" fill="none" stroke="#F7E7C6" stroke-width="4" stroke-linecap="round"/>
+    <path d="M218 324 L244 334" fill="none" stroke="#F7E7C6" stroke-width="4" stroke-linecap="round"/>
+    
+    
+  </g>
+</svg>

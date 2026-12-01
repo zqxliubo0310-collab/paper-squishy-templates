@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Gingerbread cookie paper squishy, front, coloring">
+  <title>Gingerbread cookie paper squishy, front, coloring</title>
+  
+    <path d="
+    M 180 36
+    C 224 36 254 70 254 112
+    C 254 136 242 156 224 168
+    C 268 170 302 184 310 210
+    C 316 230 300 246 278 244
+    C 250 242 228 228 220 212
+    C 228 248 232 282 230 312
+    C 266 316 284 356 282 402
+    C 280 436 252 456 224 452
+    C 198 448 196 416 200 376
+    C 190 376 170 376 160 376
+    C 164 416 162 448 136 452
+    C 108 456 80 436 78 402
+    C 76 356 94 316 130 312
+    C 128 282 132 248 140 212
+    C 132 228 110 242 82 244
+    C 60 246 44 230 50 210
+    C 58 184 92 170 136 168
+    C 118 156 106 136 106 112
+    C 106 70 136 36 180 36
+    Z" fill="#fff" stroke="#2A241C" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M138 86 Q180 58 222 86" fill="none" stroke="#2A241C" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M70 214 Q96 200 122 214" fill="none" stroke="#2A241C" stroke-width="4" stroke-linecap="round"/>
+    <path d="M238 214 Q264 200 290 214" fill="none" stroke="#2A241C" stroke-width="4" stroke-linecap="round"/>
+    <path d="M108 410 Q134 392 148 418" fill="none" stroke="#2A241C" stroke-width="4" stroke-linecap="round"/>
+    <path d="M212 418 Q226 392 252 410" fill="none" stroke="#2A241C" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="180" cy="210" r="7" fill="#fff" stroke="#2A241C" stroke-width="3"/>
+    <circle cx="180" cy="242" r="7" fill="#fff" stroke="#2A241C" stroke-width="3"/>
+    <circle cx="180" cy="274" r="7" fill="#fff" stroke="#2A241C" stroke-width="3"/>
+    
+    
+    <circle cx="170.8" cy="112.25" r="4.83" fill="#2A241C"/>
+    <circle cx="189.2" cy="112.25" r="4.83" fill="#2A241C"/>
+    
+    <path d="M 169.65 127.2 Q 180 136.4 190.35 127.2" fill="none" stroke="#2A241C" stroke-width="2.9899999999999998" stroke-linecap="round"/>
+  
+  
+</svg>

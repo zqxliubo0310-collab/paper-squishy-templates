@@ -1,0 +1,157 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { templates, templatePath } from "../data/templates";
+import { absoluteUrl } from "../config";
+
+const path = "/how-to-make-a-paper-squishy/";
+const title = "How to Make a Paper Squishy (Print, Cut, Tape and Stuff)";
+const description =
+  "Print a paper squishy template at 100%, cut out the front and back, tape the edges, stuff it lightly, and seal the gap. Tips for paper, tape, and stuffing.";
+
+const steps = [
+  {
+    name: "Print the template",
+    text: "Choose the A4 or US Letter file that matches your paper. Print at 100% or Actual size, and turn off Fit to page. Check the 50 mm scale bar with a ruler before you cut.",
+  },
+  {
+    name: "Color it, if you like",
+    text: "The color version is ready to cut. For the coloring version, decorate the front and back while the page is flat, then let the ink dry so it does not smear under tape.",
+  },
+  {
+    name: "Optional: add packing tape",
+    text: "Cover the printed side with clear packing tape before cutting. This makes the squishy shinier, stronger, and a little easier to wipe.",
+  },
+  {
+    name: "Cut out the pieces",
+    text: "Cut along the solid outer line of the front and the back. The back is a mirror of the front so the edges can line up.",
+  },
+  {
+    name: "Tape most of the edge",
+    text: "Place the pieces back to back, pictures facing out. Tape around the edge and leave a gap about two fingers wide.",
+  },
+  {
+    name: "Stuff, then seal",
+    text: "Push in tissue, pulled-apart cotton, or small pieces of a clean plastic bag. Stop while it still feels soft. Tape the gap shut and give it a gentle squeeze.",
+  },
+];
+
+const faqs = [
+  {
+    q: "Do I need special stuffing?",
+    a: "No. Tissues, cotton balls, or bits of a plastic grocery bag all work. Skip rice, beads, wet things, and anything a young child could swallow.",
+  },
+  {
+    q: "Can I use glue instead of tape?",
+    a: "Yes. Glue the edges, leave a gap, let it dry, then stuff and glue the last opening. Tape is usually faster and a bit stronger.",
+  },
+  {
+    q: "What age is this for?",
+    a: "It is a good craft for about age 6 and up with help on the scissors. Keep stuffing and small pieces away from children under 3.",
+  },
+  {
+    q: "Why is my squishy hard or torn?",
+    a: "It is usually overstuffed, or the paper was printed on cardstock. Use regular printer paper and fill it loosely.",
+  },
+];
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: "How to make a paper squishy",
+    description,
+    supply: ["Printer paper", "Clear tape", "Tissue, cotton, or a clean plastic bag"],
+    tool: ["Printer", "Scissors"],
+    step: steps.map((step, index) => ({
+      "@type": "HowToStep",
+      position: index + 1,
+      name: step.name,
+      text: step.text,
+    })),
+    url: absoluteUrl(path),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.q,
+      acceptedAnswer: { "@type": "Answer", text: faq.a },
+    })),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path={path} jsonLd={jsonLd}>
+  <p class="crumb"><a href="/">Home</a> / How to make a paper squishy</p>
+  <h1>How to make a paper squishy</h1>
+  <p class="lede">
+    A paper squishy is two matching paper shapes taped together and lightly stuffed. You only need a printer, scissors, tape, and a little soft filling.
+  </p>
+
+  <div class="steps section">
+    <h2>Step by step</h2>
+    <ol>
+      {steps.map((step) => (
+        <li>
+          <strong>{step.name}.</strong> {step.text}
+        </li>
+      ))}
+    </ol>
+  </div>
+
+  <div class="split split-2">
+    <div class="materials">
+      <h2>Materials</h2>
+      <ul>
+        <li>A free template from this site</li>
+        <li>Plain printer paper, about 80 gsm / 20 lb</li>
+        <li>Scissors</li>
+        <li>Clear tape or wide packing tape</li>
+        <li>Tissue, cotton, or a clean plastic bag cut into small pieces</li>
+        <li>Markers or pencils for the coloring pages</li>
+      </ul>
+    </div>
+    <div class="materials">
+      <h2>Printing tips</h2>
+      <ul>
+        <li>Match the file to your paper: A4 or US Letter.</li>
+        <li>Set the scale to 100% / Actual size, not Fit to page.</li>
+        <li>Measure the 50 mm bar. If it is short, the printer shrank the page.</li>
+        <li>Print one test page before you print a whole set.</li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="faq section">
+    <h2>FAQ</h2>
+    {faqs.map((faq) => (
+      <details>
+        <summary>{faq.q}</summary>
+        <p>{faq.a}</p>
+      </details>
+    ))}
+  </section>
+
+  <section class="section">
+    <h2>Start with a Christmas template</h2>
+    <div class="grid">
+      {templates.map((item) => (
+        <a class="card" href={templatePath(item.slug)}>
+          <div class="card-art">
+            <img
+              src={`/images/previews/${item.slug}.png`}
+              alt={`${item.name} paper squishy template`}
+              width="600"
+              height="450"
+            />
+          </div>
+          <div class="card-body">
+            <h3>{item.name}</h3>
+            <p>{item.short}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

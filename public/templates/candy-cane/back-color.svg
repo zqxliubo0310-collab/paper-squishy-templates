@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Candy cane paper squishy, back, color">
+  <title>Candy cane paper squishy, back, color</title>
+  <g transform="translate(360, 0) scale(-1, 1)">
+    <g transform="translate(-22, 0)">
+      <path d="M 118 430 L 118 175 C 118 88 202 52 258 96 C 304 132 304 200 250 214" fill="none" stroke="#2A241C" stroke-width="80" stroke-linecap="round"/>
+      <path d="M 118 430 L 118 175 C 118 88 202 52 258 96 C 304 132 304 200 250 214" fill="none" stroke="#FFF8F4" stroke-width="70" stroke-linecap="round"/>
+      <path d="M 118 430 L 118 175 C 118 88 202 52 258 96 C 304 132 304 200 250 214" fill="none" stroke="#D6453D" stroke-width="70" stroke-linecap="butt" stroke-dasharray="30 26" stroke-dashoffset="8"/>
+      <path d="M 86 348 C 70 330 70 304 92 300 C 108 298 118 316 118 334" fill="#2F7A58" stroke="#2A241C" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M 150 348 C 166 330 166 304 144 300 C 128 298 118 316 118 334" fill="#2F7A58" stroke="#2A241C" stroke-width="3.5" stroke-linejoin="round"/>
+      <circle cx="118" cy="338" r="12" fill="#2F7A58" stroke="#2A241C" stroke-width="3.5"/>
+      
+    </g>
+  </g>
+</svg>

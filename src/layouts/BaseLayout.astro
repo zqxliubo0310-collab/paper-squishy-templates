@@ -1,0 +1,59 @@
+---
+import Analytics from "@vercel/analytics/astro";
+import { siteConfig, absoluteUrl } from "../config";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  jsonLd?: unknown[];
+}
+
+const { title, description, path, jsonLd = [] } = Astro.props;
+const canonical = absoluteUrl(path);
+const pageTitle = title.includes(siteConfig.name)
+  ? title
+  : `${title} | ${siteConfig.name}`;
+const current = path;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
+    {jsonLd.map((item) => (
+      <script type="application/ld+json" set:html={JSON.stringify(item)} />
+    ))}
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="logo" href="/">{siteConfig.name}</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/templates/christmas/" aria-current={current.startsWith("/templates/christmas") ? "page" : undefined}>Christmas</a>
+        <a href="/how-to-make-a-paper-squishy/" aria-current={current.startsWith("/how-to-make-a-paper-squishy") ? "page" : undefined}>How to make one</a>
+      </nav>
+    </header>
+    <main class="wrap">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <p>
+        Free printable paper squishies for home and classroom use. Please do not
+        resell the files. This is a paper craft, not a foam toy. Grown-ups should
+        help with scissors, and stuffing should stay away from children under 3.
+      </p>
+      <p>© {new Date().getFullYear()} {siteConfig.name}</p>
+    </footer>
+    <Analytics />
+  </body>
+</html>

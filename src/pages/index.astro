@@ -1,0 +1,59 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { siteConfig } from "../config";
+import { templates, templatePath } from "../data/templates";
+
+const title = "Free Paper Squishy Templates to Print (Color + Coloring PDFs)";
+const description = siteConfig.defaultDescription;
+---
+
+<BaseLayout title={title} description={description} path="/">
+  <section class="hero">
+    <span class="kicker">Free printables</span>
+    <h1>Free paper squishy templates to print</h1>
+    <p class="lede">
+      Make a cute Christmas paper squishy at home. Each template has a matching
+      front and back, a ready-to-cut color page, a coloring page, and files for
+      both A4 and US Letter. No sign-up, no email.
+    </p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="/templates/christmas/">See Christmas templates</a>
+      <a class="btn btn-ghost" href="/how-to-make-a-paper-squishy/">How to make one</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Christmas templates</h2>
+    <div class="grid">
+      {templates.map((item) => (
+        <a class="card" href={templatePath(item.slug)}>
+          <div class="card-art">
+            <img
+              src={`/images/previews/${item.slug}.png`}
+              alt={`${item.name} paper squishy template, front and back`}
+              width="600"
+              height="450"
+            />
+          </div>
+          <div class="card-body">
+            <h3>{item.name}</h3>
+            <p>{item.short}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>How a paper squishy comes together</h2>
+    <div class="steps">
+      <ol>
+        <li>Print the PDF at 100% / Actual size. Turn off Fit to page.</li>
+        <li>Color the page if you picked the coloring version, then cut out the front and back.</li>
+        <li>Tape the edges together, pictures facing out, and leave a small gap.</li>
+        <li>Stuff it lightly with tissue, cotton, or bits of a clean plastic bag, then tape the gap shut.</li>
+      </ol>
+      <p><a href="/how-to-make-a-paper-squishy/">Read the full steps and printing tips</a></p>
+    </div>
+  </section>
+</BaseLayout>

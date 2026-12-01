@@ -1,0 +1,36 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { templates, templatePath } from "../../../data/templates";
+
+const title = "Christmas Paper Squishy Templates (Free Printable PDFs)";
+const description =
+  "Free Christmas paper squishy templates to print, color, cut and stuff. Tree, snowman, gingerbread, candy cane and holiday butter, in A4 and US Letter.";
+---
+
+<BaseLayout title={title} description={description} path="/templates/christmas/">
+  <p class="crumb"><a href="/">Home</a> / Christmas</p>
+  <span class="kicker">Holiday set</span>
+  <h1>Christmas paper squishy templates</h1>
+  <p class="lede">
+    Five original designs to print at home. Every template includes a front and
+    a back, a color version and a coloring version, plus A4 and US Letter PDFs.
+  </p>
+  <div class="grid">
+    {templates.map((item) => (
+      <a class="card" href={templatePath(item.slug)}>
+        <div class="card-art">
+          <img
+            src={`/images/previews/${item.slug}.png`}
+            alt={`${item.name} paper squishy template, front and back`}
+            width="600"
+            height="450"
+          />
+        </div>
+        <div class="card-body">
+          <h2>{item.name}</h2>
+          <p>{item.short}</p>
+        </div>
+      </a>
+    ))}
+  </div>
+</BaseLayout>
