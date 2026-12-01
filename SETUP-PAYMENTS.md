@@ -30,9 +30,10 @@ Set these on the Vercel project (Preview first). Public variables that change th
 | `WAFFO_PRIVATE_KEY` | Merchant private key (PEM) used to sign API requests. Not the webhook key. If you paste it as a single line, keep literal `\n` between PEM lines. |
 | `WAFFO_API_BASE` | Optional. Defaults to `https://api.waffo.ai`. |
 | `WAFFO_WEBHOOK_PUBLIC_KEY` | Webhook verification **public** key (PEM), not a shared secret. Copy the Test or Production "Webhook Public Key" from the dashboard. Use the key that matches `WAFFO_MODE`. |
-| `WAFFO_PRODUCT_ID_CHRISTMAS_PACK` | One-time product id (for example `PROD_...`). Official `order.completed` examples do not include `productId`; set this same id in the product's metadata key `productId` when you create the product. |
+| `WAFFO_PRODUCT_ID_CHRISTMAS_PACK` | One-time product id (for example `PROD_...`). Used when creating checkout sessions, and to reject another product if a product id is present on the webhook or GraphQL order. The Waffo dashboard may have no product metadata field; a missing product id is not a reason to reject the order. |
 | `WAFFO_MODE` | `test` or `prod`. Test events are ignored unless this is `test`. Keys are bound to test or prod; do not send `X-Environment` with an API key. |
 | `WAFFO_STORE_ID` | Store id. Required for GraphQL order lookup. If also present on a webhook event, events from any other store are ignored. |
+| `WAFFO_PRODUCT_NAME_CHRISTMAS_PACK` | Optional. Exact product name used when the payload has no product id. Default: `Christmas Paper Squishy Complete Pack`. |
 | `DOWNLOAD_TOKEN_SECRET` | Secret used to sign download links. Generate with: `openssl rand -hex 32`. This is not the Waffo webhook key. |
 | `DOWNLOAD_LINK_TTL_SECONDS` | How long a download link stays valid, in seconds. Default is 72 hours. |
 | `BLOB_READ_WRITE_TOKEN` | Vercel Blob store token (usually set automatically when you link a Blob store). |
@@ -54,10 +55,13 @@ Do this on **Preview** with `WAFFO_MODE=test` first. Do not turn on production p
 
 ### 2. Create the Waffo product (dashboard)
 
-1. Create a one-time product priced at **$9.99 USD**.
-2. Put the real product id in product metadata under the key `productId`. Official `order.completed` examples do not include `productId`; the webhook uses this metadata (and any `productId` field if Waffo later adds one).
+1. Create a one-time product priced at **$9.99 USD**, named exactly `Christmas Paper Squishy Complete Pack`.
+2. Do not rely on product metadata: the Waffo dashboard may have no metadata field. The webhook unlocks only if all of these pass:
+   - The order's `orderMerchantExternalId` or `metadata.downloadRef` matches a checkout ref this site created for the pack (the pending Blob record from `/api/checkout/`).
+   - The list price is $9.99 USD.
+   - If a product id is present in the payload, it must be this pack's id. If none is present, `productName` must match exactly `Christmas Paper Squishy Complete Pack`.
 3. Keep the product in Test / unpublished until the Preview flow works.
-4. Copy the product id (`PROD_...`) and store id (`STO_...`).
+4. Copy the product id (`PROD_...`) and store id (`STO_...`). An older product in the same store (for example a $49.90/mo subscription) must not unlock this pack.
 
 This repo does not create the product or change the Waffo dashboard.
 
@@ -99,7 +103,7 @@ Do not publish the product to production until Test payments, the webhook, the i
 
 Do this only after a successful Preview test, and not as part of this code change.
 
-1. Repeat Blob, product metadata, production API keys, and the production webhook public key.
+1. Repeat Blob, production API keys, and the production webhook public key. Use the production product id and store id.
 2. Register `https://<production-host>/api/waffo/webhook/` (trailing slash).
 3. Set Production env vars: `WAFFO_MODE=prod`, production `PUBLIC_SITE_URL`, `PUBLIC_PAYMENTS_ENABLED=true`, and a production `DOWNLOAD_TOKEN_SECRET`.
 4. Redeploy Production so the Buy button is built with the public flag.
@@ -117,7 +121,7 @@ Do this only after a successful Preview test, and not as part of this code chang
 - **Redirect after payment.** The checkout-session guide says the customer is redirected to `successUrl`. Other material has described a cashier success screen where the buyer clicks Done, with no automatic redirect. Buyers who do not return can still use Recover my download.
 - **`successUrl` placeholders are not replaced.** Do not use a static Purchase Link for delivery. Checkout must be created by this server so the unique `ref` can be placed in `successUrl`.
 - **Order status wording.** API order endpoints say `pending` / `completed` / `canceled`. Other pages say `pending` / `paid` / `canceled`. This site accepts both `completed` and `paid`.
-- **`productId` on `order.completed`.** Official examples include `productName` and `productMetadata`, not `productId`. The webhook requires a matching `productId` in metadata (or in `data.productId` / `data.product.id` if present) and will not fulfill on amount alone.
+- **`productId` on `order.completed` and missing dashboard metadata.** Official examples include `productName` and `productMetadata`, not `productId`. The dashboard may have no product metadata field at all. The webhook does not require `productMetadata.productId`. It requires a checkout ref this site created, a $9.99 USD list price, and then either a matching product id if one is present or an exact `productName` match. Another product in the same store, such as a $49.90/mo subscription, is rejected.
 - **Tax vs list price.** From 2026-09-21, `amount` / `chargedAmount` is what the channel charged and may include tax. This site matches `listPrice.subtotal` or `listPrice.total` to $9.99 USD, and only falls back to `amount` when `listPrice` is absent.
 - **Checkout session lookup.** Merchant API keys cannot query a `checkoutSession` through GraphQL. Order lookup is by `orderMerchantExternalId` or order `id`.
 - **Webhook secret vs public key.** Some informal examples mention `WAFFO_WEBHOOK_SECRET`. Official verification uses the webhook **public** key in `WAFFO_WEBHOOK_PUBLIC_KEY`.
@@ -126,7 +130,7 @@ Do this only after a successful Preview test, and not as part of this code chang
 
 ## Tests
 
-`npm test` covers signature checks, wrong product, wrong amount, duplicate events, unpaid refs (no unlock), webhook-recorded refs (token issued), GraphQL race fallback, recover match/mismatch, checkout session creation, and invalid or expired download tokens. It does not call Waffo or Blob.
+`npm test` covers signature checks, wrong product, missing product id with name match or mismatch, unknown checkout refs, an older subscription product, wrong amount, duplicate events, unpaid refs (no unlock), webhook-recorded refs (token issued), GraphQL race fallback, recover match/mismatch, checkout session creation, and invalid or expired download tokens. It does not call Waffo or Blob.
 
 ## What this repo does not do
 

@@ -2,6 +2,7 @@ import { createHash, createSign, randomBytes } from "node:crypto";
 import { normalizePem } from "./signature";
 import type { PaymentConfig } from "./config";
 import { amountMatches } from "./money";
+import { productMatches } from "./product";
 
 export type RemoteOrder = {
   orderId: string;
@@ -12,6 +13,7 @@ export type RemoteOrder = {
   amount?: unknown;
   listPrice?: { subtotal?: unknown; total?: unknown };
   productId?: string;
+  productName?: string;
   metadata?: Record<string, unknown>;
 };
 
@@ -58,25 +60,21 @@ function isPaidStatus(status: string): boolean {
 
 export function remoteOrderQualifies(
   order: RemoteOrder,
-  config: Pick<PaymentConfig, "expectedAmountCents" | "expectedCurrency" | "productId">,
+  config: Pick<PaymentConfig, "expectedAmountCents" | "expectedCurrency" | "productId" | "expectedProductName">,
 ): boolean {
   if (!isPaidStatus(order.status)) return false;
   const data: Record<string, unknown> = {
     currency: order.currency ?? config.expectedCurrency,
     amount: order.amount,
     listPrice: order.listPrice,
+    productId: order.productId,
+    productName: order.productName,
+    productMetadata: order.metadata,
   };
   if (!amountMatches(data, config.expectedAmountCents, config.expectedCurrency)) {
     return false;
   }
-  if (order.productId && order.productId !== config.productId) {
-    return false;
-  }
-  const meta = order.metadata ?? {};
-  if (typeof meta.productId === "string" && meta.productId && meta.productId !== config.productId) {
-    return false;
-  }
-  return true;
+  return productMatches(data, config.productId, config.expectedProductName).ok;
 }
 
 function signRequest(privateKeyPem: string, method: string, path: string, timestamp: string, body: string): string {

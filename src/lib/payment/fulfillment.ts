@@ -158,7 +158,16 @@ export async function handleWaffoWebhook(input: {
     return { httpStatus: 200, outcome: "rejected", reason: "payment_not_succeeded" };
   }
 
-  const product = productMatches(data, config.productId);
+  const ref = extractCheckoutRef(data);
+  if (!ref) {
+    return { httpStatus: 200, outcome: "rejected", reason: "unknown_checkout_ref" };
+  }
+  const checkout = await store.getRef(ref);
+  if (!checkout) {
+    return { httpStatus: 200, outcome: "rejected", reason: "unknown_checkout_ref" };
+  }
+
+  const product = productMatches(data, config.productId, config.expectedProductName);
   if (!product.ok) {
     return { httpStatus: 200, outcome: "rejected", reason: product.reason };
   }
@@ -188,7 +197,7 @@ export async function handleWaffoWebhook(input: {
     eventId: event.eventId,
     orderId,
     email,
-    ref: extractCheckoutRef(data) || undefined,
+    ref,
     status: "pending",
     updatedAt: new Date(now).toISOString(),
   };
@@ -205,7 +214,7 @@ export async function handleWaffoWebhook(input: {
 
   await persistPaidOrder(store, {
     status: "paid",
-    ref: pending.ref ?? "",
+    ref,
     orderId,
     email,
     eventId: event.eventId,

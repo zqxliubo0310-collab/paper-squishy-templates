@@ -1,11 +1,13 @@
 import { PACK_PRICE_USD } from "../../data/christmas-pack";
 import { moneyToCents } from "./money";
+import { DEFAULT_PACK_PRODUCT_NAME } from "./product";
 
 export type WaffoMode = "test" | "prod";
 
 export type PaymentConfig = {
   webhookPublicKey: string;
   productId: string;
+  expectedProductName: string;
   expectedAmountCents: number;
   expectedCurrency: string;
   mode: WaffoMode;
@@ -39,6 +41,7 @@ export function loadPaymentConfig(env: NodeJS.ProcessEnv = process.env): Payment
   return {
     webhookPublicKey: (env.WAFFO_WEBHOOK_PUBLIC_KEY ?? "").trim(),
     productId: (env.WAFFO_PRODUCT_ID_CHRISTMAS_PACK ?? "").trim(),
+    expectedProductName: (env.WAFFO_PRODUCT_NAME_CHRISTMAS_PACK ?? DEFAULT_PACK_PRODUCT_NAME).trim() || DEFAULT_PACK_PRODUCT_NAME,
     expectedAmountCents: expectedPackAmountCents(),
     expectedCurrency: "USD",
     mode: parseWaffoMode(env.WAFFO_MODE),

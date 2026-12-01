@@ -23,6 +23,7 @@ const privatePem = privateKey.export({ type: "pkcs8", format: "pem" }).toString(
 const config: PaymentConfig = {
   webhookPublicKey: publicPem,
   productId: "PROD_CHRISTMAS_PACK",
+  expectedProductName: "Christmas Paper Squishy Complete Pack",
   expectedAmountCents: 999,
   expectedCurrency: "USD",
   mode: "prod",
@@ -69,6 +70,16 @@ function eventBody(overrides: Record<string, unknown> = {}, dataOverrides: Recor
   return JSON.stringify(body);
 }
 
+
+async function seedPending(store: ReturnType<typeof createMemoryStore>, ref = PAID_REF) {
+  await store.putCheckoutRef(ref, {
+    status: "pending",
+    ref,
+    source: "checkout",
+    createdAt: new Date().toISOString(),
+  });
+}
+
 function signed(rawBody: string, at = Date.now()) {
   return { rawBody, signature: signWebhookPayload(rawBody, privatePem, at), now: at };
 }
@@ -110,6 +121,7 @@ describe("signature verification", () => {
 describe("webhook recording", () => {
   it("records a paid order after a valid webhook and does not require email", async () => {
     const store = createMemoryStore();
+    await seedPending(store);
     const result = await handleWaffoWebhook({ ...signed(eventBody()), config, store });
     assert.equal(result.outcome, "recorded");
     assert.equal(result.httpStatus, 200);
@@ -121,6 +133,7 @@ describe("webhook recording", () => {
 
   it("does not record a request with an invalid signature", async () => {
     const store = createMemoryStore();
+    await seedPending(store);
     const rawBody = eventBody();
     const result = await handleWaffoWebhook({
       rawBody,
@@ -131,11 +144,12 @@ describe("webhook recording", () => {
     });
     assert.equal(result.outcome, "invalid_signature");
     assert.equal(result.httpStatus, 401);
-    assert.equal(await store.getRef(PAID_REF), null);
+    assert.equal((await store.getRef(PAID_REF))?.status, "pending");
   });
 
   it("rejects the wrong product id and does not mark the order paid", async () => {
     const store = createMemoryStore();
+    await seedPending(store);
     const result = await handleWaffoWebhook({
       ...signed(eventBody({}, { productMetadata: { productId: "PROD_OTHER" } })),
       config,
@@ -144,23 +158,71 @@ describe("webhook recording", () => {
     assert.equal(result.outcome, "rejected");
     assert.equal(result.reason, "wrong_product");
     assert.equal(result.httpStatus, 200);
-    assert.equal(await store.getRef(PAID_REF), null);
+    assert.equal((await store.getRef(PAID_REF))?.status, "pending");
   });
 
-  it("rejects a payload with no product id at all", async () => {
+  it("records a paid order when product id is absent but productName matches exactly", async () => {
     const store = createMemoryStore();
+    await seedPending(store);
     const result = await handleWaffoWebhook({
-      ...signed(eventBody({}, { productMetadata: {} })),
+      ...signed(eventBody({}, {
+        productMetadata: {},
+        productName: "Christmas Paper Squishy Complete Pack",
+      })),
+      config,
+      store,
+    });
+    assert.equal(result.outcome, "recorded");
+    assert.equal((await store.getRef(PAID_REF))?.status, "paid");
+  });
+
+  it("rejects a payload with no product id and the wrong product name", async () => {
+    const store = createMemoryStore();
+    await seedPending(store);
+    const result = await handleWaffoWebhook({
+      ...signed(eventBody({}, { productMetadata: {}, productName: "Christmas Complete Pack" })),
       config,
       store,
     });
     assert.equal(result.outcome, "rejected");
-    assert.equal(result.reason, "product_id_missing_from_payload");
+    assert.equal(result.reason, "wrong_product_name");
+    assert.equal((await store.getRef(PAID_REF))?.status, "pending");
+  });
+
+  it("rejects an order that does not match a checkout ref created by this site", async () => {
+    const store = createMemoryStore();
+    const result = await handleWaffoWebhook({
+      ...signed(eventBody()),
+      config,
+      store,
+    });
+    assert.equal(result.outcome, "rejected");
+    assert.equal(result.reason, "unknown_checkout_ref");
     assert.equal(await store.getRef(PAID_REF), null);
+  });
+
+  it("rejects the older subscription product even when a checkout ref exists", async () => {
+    const store = createMemoryStore();
+    await seedPending(store);
+    const result = await handleWaffoWebhook({
+      ...signed(eventBody({}, {
+        productMetadata: { productId: "PROD_0Not3p7idGsVocNRAQXbIN" },
+        productName: "Older product",
+        amount: "49.90",
+        chargedAmount: "49.90",
+        listPrice: { total: "49.90", subtotal: "49.90" },
+      })),
+      config,
+      store,
+    });
+    assert.equal(result.outcome, "rejected");
+    assert.equal(result.reason, "wrong_product");
+    assert.equal((await store.getRef(PAID_REF))?.status, "pending");
   });
 
   it("rejects the wrong amount or currency", async () => {
     const store = createMemoryStore();
+    await seedPending(store);
     const wrongAmount = await handleWaffoWebhook({
       ...signed(eventBody({}, { amount: "19.99", chargedAmount: "19.99", listPrice: { total: "19.99", subtotal: "19.99" } })),
       config,
@@ -168,7 +230,7 @@ describe("webhook recording", () => {
     });
     assert.equal(wrongAmount.outcome, "rejected");
     assert.equal(wrongAmount.reason, "wrong_amount");
-    assert.equal(await store.getRef(PAID_REF), null);
+    assert.equal((await store.getRef(PAID_REF))?.status, "pending");
 
     const wrongCurrency = await handleWaffoWebhook({
       ...signed(eventBody({ eventId: "PAY_2" }, { currency: "EUR" })),
@@ -181,6 +243,7 @@ describe("webhook recording", () => {
 
   it("accepts 9.99 list price when tax makes chargedAmount higher", async () => {
     const store = createMemoryStore();
+    await seedPending(store);
     const result = await handleWaffoWebhook({
       ...signed(eventBody({}, { amount: "10.79", chargedAmount: "10.79", listPrice: { subtotal: "9.99", total: "10.79", taxAmount: "0.80" } })),
       config,
@@ -192,6 +255,7 @@ describe("webhook recording", () => {
 
   it("is idempotent when the same event is delivered twice", async () => {
     const store = createMemoryStore();
+    await seedPending(store);
     const request = { ...signed(eventBody()), config, store };
     const first = await handleWaffoWebhook(request);
     const second = await handleWaffoWebhook(request);
@@ -203,6 +267,7 @@ describe("webhook recording", () => {
 
   it("ignores test-mode events when WAFFO_MODE is prod", async () => {
     const store = createMemoryStore();
+    await seedPending(store);
     const result = await handleWaffoWebhook({
       ...signed(eventBody({ mode: "test" })),
       config,
@@ -210,11 +275,12 @@ describe("webhook recording", () => {
     });
     assert.equal(result.outcome, "ignored");
     assert.equal(result.reason, "test_event_in_prod");
-    assert.equal(await store.getRef(PAID_REF), null);
+    assert.equal((await store.getRef(PAID_REF))?.status, "pending");
   });
 
   it("marks an order revoked after refund.succeeded", async () => {
     const store = createMemoryStore();
+    await seedPending(store);
     await handleWaffoWebhook({ ...signed(eventBody()), config, store });
     const refundBody = JSON.stringify({
       eventType: "refund.succeeded",
@@ -284,6 +350,7 @@ describe("in-page purchase claim", () => {
       currency: "USD",
       amount: "9.99",
       listPrice: { subtotal: "9.99", total: "9.99" },
+      productName: "Christmas Paper Squishy Complete Pack",
     });
     const status = await claimByRef({ ref: PAID_REF, now: Date.now(), config, store, waffo });
     assert.equal(status.status, "paid");
@@ -315,6 +382,7 @@ describe("in-page purchase claim", () => {
   it("recovers a download when order id and email match a verified order", async () => {
     const store = createMemoryStore();
     const waffo = createMemoryWaffoClient();
+    await seedPending(store);
     await handleWaffoWebhook({ ...signed(eventBody()), config, store });
     const ok = await claimByOrderAndEmail({
       orderId: "ORD_1",
@@ -356,6 +424,7 @@ describe("in-page purchase claim", () => {
       ref: PAID_REF,
       currency: "USD",
       listPrice: { subtotal: "9.99", total: "9.99" },
+      productName: "Christmas Paper Squishy Complete Pack",
     });
     const ok = await claimByOrderAndEmail({
       orderId: "ORD_99",
