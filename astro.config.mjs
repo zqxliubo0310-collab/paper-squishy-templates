@@ -10,4 +10,10 @@ export default defineConfig({
   compressHTML: true,
   output: "static",
   adapter: vercel(),
+  // Trust Vercel forwarded hosts so Preview alias form POSTs pass Astro's
+  // same-origin check. Without this, Buy on the branch alias returns 403.
+  security: {
+    checkOrigin: true,
+    allowedDomains: [{ protocol: "https", hostname: "**.vercel.app" }],
+  },
 });
