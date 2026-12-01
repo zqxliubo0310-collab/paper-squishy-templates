@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
-import { generateKeyPairSync } from "node:crypto";
+import { createSign, generateKeyPairSync } from "node:crypto";
 import { describe, it } from "node:test";
 import { amountMatches, moneyToCents } from "./money.ts";
-import { signWebhookPayload, verifyWebhookSignature } from "./signature.ts";
+import { parsePrivateKey, signWebhookPayload, verifyWebhookSignature } from "./signature.ts";
 import { createDownloadToken, verifyDownloadToken } from "./token.ts";
 import {
   claimByOrderAndEmail,
@@ -511,6 +511,28 @@ describe("email matching", () => {
     assert.equal(normalizeEmail("  Buyer@Example.com "), "buyer@example.com");
     assert.equal(emailsMatch("Buyer@Example.com", "buyer@example.com"), true);
     assert.equal(emailsMatch("buyer@example.com", "other@example.com"), false);
+  });
+});
+
+
+describe("private key formats", () => {
+  it("signs the same payload with PEM, escaped-newline PEM, and raw PKCS#8 base64", () => {
+    const { privateKey } = generateKeyPairSync("rsa", { modulusLength: 2048 });
+    const pem = privateKey.export({ type: "pkcs8", format: "pem" }).toString();
+    const derB64 = privateKey.export({ type: "pkcs8", format: "der" }).toString("base64");
+    const escaped = pem.replace(/\n/g, "\\n");
+    const payload = "POST\n/v1/actions/checkout/create-session\n1\nabc";
+    const sign = (value: string) => {
+      const signer = createSign("RSA-SHA256");
+      signer.update(payload, "utf8");
+      signer.end();
+      return signer.sign(parsePrivateKey(value), "base64");
+    };
+    const fromPem = sign(pem);
+    assert.equal(sign(derB64), fromPem);
+    assert.equal(sign(escaped), fromPem);
+    assert.match(derB64, /^MIIE/);
+    assert.equal(derB64.includes("BEGIN"), false);
   });
 });
 

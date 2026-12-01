@@ -1,4 +1,4 @@
-import { createSign, createVerify } from "node:crypto";
+import { createPrivateKey, createSign, createVerify, type KeyObject } from "node:crypto";
 
 const DEFAULT_TOLERANCE_MS = 45 * 60 * 1000;
 
@@ -20,6 +20,30 @@ export function normalizePem(value: string): string {
     return trimmed.replace(/\\n/g, "\n");
   }
   return trimmed;
+}
+
+/**
+ * Accept Waffo merchant private keys in any of the forms the dashboard or
+ * Vercel env UI may store:
+ * - PEM with real newlines
+ * - PEM pasted as a single line with literal \n
+ * - raw single-line base64 PKCS#8 DER (no BEGIN/END headers; often starts MIIEvQ)
+ */
+export function parsePrivateKey(value: string): KeyObject {
+  const normalized = normalizePem(value);
+  if (!normalized) {
+    throw new Error("private_key_missing");
+  }
+  if (normalized.includes("BEGIN")) {
+    return createPrivateKey(normalized);
+  }
+  const der = Buffer.from(normalized.replace(/\s+/g, ""), "base64");
+  try {
+    return createPrivateKey({ key: der, format: "der", type: "pkcs8" });
+  } catch {
+    const body = der.toString("base64").replace(/(.{64})/g, "$1\n").trim();
+    return createPrivateKey(`-----BEGIN PRIVATE KEY-----\n${body}\n-----END PRIVATE KEY-----\n`);
+  }
 }
 
 export type SignatureCheck =
@@ -69,6 +93,6 @@ export function signWebhookPayload(
   const signer = createSign("RSA-SHA256");
   signer.update(`${t}.${rawBody}`, "utf8");
   signer.end();
-  const v1 = signer.sign(privateKeyPem, "base64");
+  const v1 = signer.sign(parsePrivateKey(privateKeyPem), "base64");
   return `t=${t},v1=${v1}`;
 }

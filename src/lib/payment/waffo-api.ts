@@ -1,5 +1,5 @@
 import { createHash, createSign, randomBytes } from "node:crypto";
-import { normalizePem } from "./signature";
+import { parsePrivateKey } from "./signature";
 import type { PaymentConfig } from "./config";
 import { amountMatches } from "./money";
 import { productMatches } from "./product";
@@ -83,7 +83,7 @@ function signRequest(privateKeyPem: string, method: string, path: string, timest
   const signer = createSign("RSA-SHA256");
   signer.update(canonical, "utf8");
   signer.end();
-  return signer.sign(normalizePem(privateKeyPem), "base64");
+  return signer.sign(parsePrivateKey(privateKeyPem), "base64");
 }
 
 async function signedPost<T>(

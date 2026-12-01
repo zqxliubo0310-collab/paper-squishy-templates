@@ -27,7 +27,7 @@ Set these on the Vercel project (Preview first). Public variables that change th
 | `PUBLIC_SITE_URL` | Site origin. Used in `successUrl` and signed download links. Must be absolute `https://` (a `*.vercel.app` URL is fine). |
 | `PUBLIC_PAYMENTS_ENABLED` | Set to `true` (or `1` / `yes`) at build time to show the Buy button. Leave empty to keep "Coming soon". |
 | `WAFFO_MERCHANT_ID` | Merchant id for signed API requests. Required to create checkout sessions and look up orders. |
-| `WAFFO_PRIVATE_KEY` | Merchant private key (PEM) used to sign API requests. Not the webhook key. If you paste it as a single line, keep literal `\n` between PEM lines. |
+| `WAFFO_PRIVATE_KEY` | Merchant private key used to sign API requests. Not the webhook key. Accepted forms: PEM, PEM with literal `\n`, or raw single-line base64 PKCS#8 DER with no BEGIN/END headers (Waffo may generate a `MIIEvQ...` value in that form). |
 | `WAFFO_API_BASE` | Optional. Defaults to `https://api.waffo.ai`. |
 | `WAFFO_WEBHOOK_PUBLIC_KEY` | Webhook verification **public** key (PEM), not a shared secret. Copy the Test or Production "Webhook Public Key" from the dashboard. Use the key that matches `WAFFO_MODE`. |
 | `WAFFO_PRODUCT_ID_CHRISTMAS_PACK` | One-time product id (for example `PROD_...`). Used when creating checkout sessions, and to reject another product if a product id is present on the webhook or GraphQL order. The Waffo dashboard may have no product metadata field; a missing product id is not a reason to reject the order. |
@@ -67,7 +67,7 @@ This repo does not create the product or change the Waffo dashboard.
 
 ### 3. Add merchant API keys
 
-1. From the Waffo dashboard, copy the **test** Merchant ID and private key. See [Authentication](https://docs.waffo.ai/api-reference/authentication).
+1. From the Waffo dashboard, copy the **test** Merchant ID and private key. See [Authentication](https://docs.waffo.ai/api-reference/authentication). If Waffo gives a raw base64 PKCS#8 value with no PEM header, paste it as-is; the site will parse it.
 2. Set `WAFFO_MERCHANT_ID` and `WAFFO_PRIVATE_KEY` on the Vercel Preview environment.
 3. Set `WAFFO_STORE_ID` and `WAFFO_PRODUCT_ID_CHRISTMAS_PACK`.
 4. API keys are bound to test or production. Use the test pair while `WAFFO_MODE=test`.
