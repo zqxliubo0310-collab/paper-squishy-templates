@@ -1,0 +1,54 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const title = "Privacy (Draft)";
+const description =
+  "Draft privacy information for Paper Squishy Templates. This page still needs review and approval before it should be treated as a finished privacy policy.";
+---
+
+<BaseLayout title={title} description={description} path="/privacy/">
+  <p class="crumb"><a href="/">Home</a> / Privacy</p>
+  <span class="kicker">Draft</span>
+  <h1>Privacy</h1>
+
+  <aside class="draft-banner">
+    <strong>Draft — needs Nik's approval.</strong>
+    This is a starting draft so the site has a privacy page. It is not legal
+    advice, and it is not a finished privacy policy. Please review, edit, and
+    approve it before relying on it.
+  </aside>
+
+  <section class="section prose">
+    <h2>What this site collects</h2>
+    <p>
+      This website is a static site. It does not have user accounts, and you can
+      download the free templates without giving a name or email address.
+    </p>
+
+    <h2>Payments</h2>
+    <p>
+      If you buy the Christmas Complete Pack, payment is handled on the payment
+      provider's checkout, not on a card form on this website. The provider may
+      collect the details it needs to process the payment, typically an email
+      address and payment information. We do not collect card numbers on this
+      site. What the provider stores is governed by that provider's own terms and
+      privacy policy.
+    </p>
+
+    <h2>Analytics and advertising</h2>
+    <p>
+      The site is set up to use Vercel Web Analytics if that feature is turned on
+      in the hosting project. That tool is meant for aggregated traffic
+      measurement. This site does not add personalized advertising, marketing
+      pixels, or extra tracking beyond Vercel Analytics. That matters because
+      children may use the craft pages with a parent or teacher.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      A public contact email has not been added yet. This section should be
+      completed when a contact address is ready, including how someone can ask
+      about personal data.
+    </p>
+  </section>
+</BaseLayout>

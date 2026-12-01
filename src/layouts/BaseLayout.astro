@@ -40,6 +40,7 @@ const current = path;
       <a class="logo" href="/">{siteConfig.name}</a>
       <nav class="nav" aria-label="Primary">
         <a href="/templates/christmas/" aria-current={current.startsWith("/templates/christmas") ? "page" : undefined}>Christmas</a>
+        <a href="/christmas-pack/" aria-current={current.startsWith("/christmas-pack") ? "page" : undefined}>Christmas pack</a>
         <a href="/how-to-make-a-paper-squishy/" aria-current={current.startsWith("/how-to-make-a-paper-squishy") ? "page" : undefined}>How to make one</a>
       </nav>
     </header>
@@ -51,6 +52,13 @@ const current = path;
         Free printable paper squishies for home and classroom use. Please do not
         resell the files. This is a paper craft, not a foam toy. Grown-ups should
         help with scissors, and stuffing should stay away from children under 3.
+      </p>
+      <p>
+        <a href="/christmas-pack/">Christmas Complete Pack</a>
+        ·
+        <a href="/terms/">Terms (draft)</a>
+        ·
+        <a href="/privacy/">Privacy (draft)</a>
       </p>
       <p>© {new Date().getFullYear()} {siteConfig.name}</p>
     </footer>

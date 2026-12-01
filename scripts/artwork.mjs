@@ -1,6 +1,6 @@
-const INK = "#2A241C";
+export const INK = "#2A241C";
 
-function starPath(cx, cy, outer, inner, rotation = -Math.PI / 2) {
+export function starPath(cx, cy, outer, inner, rotation = -Math.PI / 2) {
   const pts = [];
   for (let i = 0; i < 10; i++) {
     const r = i % 2 === 0 ? outer : inner;
@@ -10,7 +10,7 @@ function starPath(cx, cy, outer, inner, rotation = -Math.PI / 2) {
   return `M ${pts.map((p) => p.map((n) => n.toFixed(2)).join(" ")).join(" L ")} Z`;
 }
 
-function face(cx, cy, scale, mode) {
+export function face(cx, cy, scale, mode) {
   const s = scale;
   const blush = mode === "color"
     ? `<ellipse cx="${cx - 16 * s}" cy="${cy + 6 * s}" rx="${8 * s}" ry="${5 * s}" fill="#F4A8A0" opacity="0.85"/>
@@ -29,7 +29,7 @@ function face(cx, cy, scale, mode) {
   `;
 }
 
-function svgDoc(width, height, title, inner) {
+export function svgDoc(width, height, title, inner) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="${title}">
   <title>${title}</title>
@@ -38,14 +38,14 @@ function svgDoc(width, height, title, inner) {
 `;
 }
 
-function wrapSide(width, side, body, extras = "") {
+export function wrapSide(width, side, body, extras = "") {
   if (side === "back") {
     return `<g transform="translate(${width}, 0) scale(-1, 1)">${body}</g>${extras}`;
   }
   return `${body}${extras}`;
 }
 
-function bauble(cx, cy, r, fill, mode) {
+export function bauble(cx, cy, r, fill, mode) {
   const body = mode === "color" ? fill : "#fff";
   const glint = mode === "color"
     ? `<circle cx="${cx - r * 0.3}" cy="${cy - r * 0.3}" r="${r * 0.22}" fill="#fff" opacity="0.75"/>`

@@ -2,7 +2,7 @@
 
 A simple static site with free Christmas paper squishy printables. Each template has a front and back, a color version and a coloring version, and PDFs for A4 and US Letter.
 
-This is version 1: five Christmas designs, a how-to page, and no accounts or ads.
+This started as version 1: five free Christmas designs, a how-to page, and no accounts or ads. It also has a sales page for a paid Christmas Complete Pack of 20 extra templates. The paid PDFs are not stored in `public/` or `dist/`.
 
 ## Pages
 
@@ -14,6 +14,8 @@ This is version 1: five Christmas designs, a how-to page, and no accounts or ads
 - `/templates/christmas/candy-cane/`
 - `/templates/christmas/christmas-butter/`
 - `/how-to-make-a-paper-squishy/`
+- `/christmas-pack/` — paid pack sales page ($9.99, one-time)
+- `/terms/` and `/privacy/` — drafts that still need review
 - `/sitemap.xml` and `/robots.txt`
 
 ## Setup
@@ -24,18 +26,23 @@ npm install
 
 Optional: copy `.env.example` to `.env` and set `PUBLIC_SITE_URL` to the real site origin. Canonical URLs, the sitemap, and `robots.txt` use this value. The fallback is `https://paper-squishy-templates.vercel.app`.
 
+Set `PUBLIC_CHECKOUT_URL_CHRISTMAS_PACK` to the hosted checkout link when it is ready. If it is empty, the pack sales page shows a disabled “Coming soon” button.
+
 Change the public site name in `src/config.ts` (`siteConfig.name`). Leave `contactEmail` empty until you have a public address; the footer will not show an email.
 
 ## Scripts
 
 ```bash
-npm run generate   # rebuild SVG pieces, preview PNGs, and PDFs
-npm run dev        # local preview at http://localhost:4321
-npm run build      # write static files to dist/
-npm run preview    # serve the production build
+npm run generate        # rebuild free SVG pieces, preview PNGs, and PDFs
+npm run generate:paid   # rebuild the paid pack ZIP and watermarked previews
+npm run dev             # local preview at http://localhost:4321
+npm run build           # write static files to dist/
+npm run preview         # serve the production build
 ```
 
-`npm run generate` needs Google Chrome (or Chromium) at `/usr/bin/google-chrome`, or set `CHROME_PATH`. Artwork lives in `scripts/artwork.mjs`. Generated files are committed under `public/`.
+`npm run generate` and `npm run generate:paid` need Google Chrome (or Chromium) at `/usr/bin/google-chrome`, or set `CHROME_PATH`. Free artwork lives in `scripts/artwork.mjs` and is committed under `public/`.
+
+Paid artwork lives in `scripts/paid-artwork.mjs`. `npm run generate:paid` writes print-ready PDFs and a ZIP to `../paid-pack/` (override with `PAID_PACK_DIR`). That folder is outside the deployed site on purpose. Only watermarked, low-resolution previews are written to `public/images/pack-previews/`.
 
 ## Deploy on Vercel
 

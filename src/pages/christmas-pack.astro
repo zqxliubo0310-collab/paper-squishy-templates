@@ -1,0 +1,136 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import {
+  PACK_NAME,
+  PACK_PATH,
+  PACK_PRICE_USD,
+  packTemplates,
+  featuredPackSlugs,
+  packPreviewPath,
+} from "../data/christmas-pack";
+
+const title = "Christmas Complete Pack — 20 Paper Squishy Templates";
+const description =
+  "A one-time $9.99 pack of 20 original Christmas paper squishy templates. Color and coloring pages, matching front and back, A4 and US Letter. Instant download.";
+
+const checkoutUrl = (import.meta.env.PUBLIC_CHECKOUT_URL_CHRISTMAS_PACK || "").trim();
+const featured = featuredPackSlugs
+  .map((slug) => packTemplates.find((item) => item.slug === slug))
+  .filter((item): item is (typeof packTemplates)[number] => Boolean(item));
+---
+
+<BaseLayout title={title} description={description} path={PACK_PATH}>
+  <p class="crumb"><a href="/">Home</a> / Christmas Complete Pack</p>
+  <span class="kicker">Paid pack · one-time purchase</span>
+  <h1>{PACK_NAME}</h1>
+  <p class="lede">
+    Twenty new Christmas paper squishy templates to print at home. Each one has a
+    matching front and back, a color page and a coloring page, plus files for A4
+    and US Letter. Pay once, then download the pack. No subscription.
+  </p>
+
+  <div class="price-box">
+    <div>
+      <div class="price">${PACK_PRICE_USD} <span>USD</span></div>
+      <p>One-time purchase · Instant download · Printable at home</p>
+    </div>
+    {checkoutUrl ? (
+      <a class="btn btn-primary" href={checkoutUrl}>Buy the pack — ${PACK_PRICE_USD}</a>
+    ) : (
+      <div>
+        <button class="btn btn-primary" type="button" disabled>Coming soon</button>
+        <p class="coming-soon-note">Checkout will be added once the payment link is ready. The price is ${PACK_PRICE_USD}, paid once.</p>
+      </div>
+    )}
+  </div>
+
+  <p class="meta-line">
+    The five free Christmas templates stay free. This pack is 20 extra designs,
+    not a reprint of the free set.
+  </p>
+
+  <h2>A look inside</h2>
+  <p>
+    These are watermarked, low-resolution previews. The paid files are print-ready
+    PDFs without a watermark.
+  </p>
+  <div class="preview-panel pack-overview">
+    <img
+      src="/images/pack-previews/pack-overview.png"
+      alt="Watermarked preview of all 20 Christmas Complete Pack paper squishy templates"
+      width="800"
+      height="1000"
+    />
+  </div>
+
+  <h2>Featured templates</h2>
+  <div class="grid grid-featured">
+    {featured.map((item) => (
+      <div class="card">
+        <div class="card-art">
+          <img
+            src={packPreviewPath(item.slug)}
+            alt={`Watermarked preview of the ${item.name} paper squishy template, front and back`}
+            width="720"
+            height="540"
+          />
+        </div>
+        <div class="card-body">
+          <h3>{item.name}</h3>
+          <p>{item.short}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <section class="section">
+    <h2>All 20 templates</h2>
+    <ol class="pack-list">
+      {packTemplates.map((item) => (
+        <li>
+          <strong>{item.name}.</strong> {item.short}
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <div class="split split-2 section">
+    <div class="steps">
+      <h2>What's included</h2>
+      <ul>
+        <li>20 original Christmas designs, not sold separately</li>
+        <li>Front and mirrored back on every sheet</li>
+        <li>Color version and coloring version</li>
+        <li>A4 and US Letter PDFs for each version</li>
+        <li>A short README with print and stuffing steps</li>
+      </ul>
+    </div>
+    <div class="materials">
+      <h2>After you buy</h2>
+      <ul>
+        <li>This is a one-time payment of ${PACK_PRICE_USD} USD.</li>
+        <li>There is no subscription and no account on this site.</li>
+        <li>The pack is meant as an instant download once checkout is connected.</li>
+        <li>Print at 100% / Actual size, then cut, tape and stuff like the free templates.</li>
+        <li>For personal, family, and classroom use. Please do not resell the files.</li>
+      </ul>
+    </div>
+  </div>
+
+  <aside class="draft-banner" aria-label="Refund policy placeholder">
+    <strong>TODO — refund policy (for Nik to approve).</strong>
+    This wording is a placeholder and is not in effect. We still need to decide
+    whether the pack can be refunded after the files have been downloaded, and
+    within what time window. Do not treat this box as a promise to buyers.
+  </aside>
+
+  <p>
+    <a href="/templates/christmas/">See the free Christmas templates</a>
+    ·
+    <a href="/how-to-make-a-paper-squishy/">How to make a paper squishy</a>
+    ·
+    <a href="/terms/">Terms (draft)</a>
+    ·
+    <a href="/privacy/">Privacy (draft)</a>
+  </p>
+</BaseLayout>
