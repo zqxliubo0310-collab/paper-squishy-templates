@@ -14,7 +14,7 @@ Do not put secrets in the repository. This document does not create a Waffo prod
 4. The webhook at `/api/waffo/webhook/` is the source of truth. After the signature, product, amount, and mode checks pass, the server writes a paid record in private Blob keyed by the checkout reference and every official identifier present in the payload: the Waffo order id (`ORD_…`), the payment id, the merchant external id (`psp_…` ref), and any cashier confirmation number (for example `A202612011213394533347`).
 5. If the buyer lands on the thank-you page before the webhook arrives, the status endpoint looks the order up in the Waffo GraphQL API by `orderMerchantExternalId` ([Orders and payments](https://docs.waffo.ai/api-reference/endpoints/graphql/orders-and-payments)). It only issues a link if the remote order is `completed` or `paid` and the list price is $9.99 USD. That paid record is then stored so later polls do not depend on another lookup.
 6. Only then does the page show a short-lived signed link to `/download/?token=...`.
-7. If the buyer closes the tab, they can recover the link on the same thank-you page by entering the order confirmation number shown on Waffo's payment confirmation (or the Waffo `ORD_…` id, or the checkout `psp_…` reference) and the checkout email. Both must match a verified order. The form uses a generic error when they do not.
+7. After payment is verified, the thank-you page shows the recoverable order id the buyer should keep (the official Waffo `ORD_…` id, and the checkout `psp_…` reference). If the buyer closes the tab, they can recover the link on the same page with that order id and the checkout email. The cashier confirmation number (starting with `A20…`) may not work for recover. The form uses a generic error when the id and email do not match.
 
 A custom domain is not required. A `https://…vercel.app` origin is a valid `successUrl` as long as it is absolute HTTPS.
 
@@ -95,7 +95,7 @@ Local `http://localhost` may be rejected by Waffo because `successUrl` must be a
 3. You should return to `/christmas-pack/thanks/?ref=...`. The page will poll for about 30 seconds.
 4. After the webhook (or a qualifying GraphQL lookup) the page shows a Download button. The URL alone must not start a download.
 5. Download the ZIP from the signed `/download/` link.
-6. Close the tab (or use a private window), open `/christmas-pack/thanks/`, and recover the link with the order confirmation number from the cashier (or the Waffo order id) and the checkout email. A wrong email must not reveal whether the order exists.
+6. Close the tab (or use a private window), open `/christmas-pack/thanks/`, and recover the link with the Waffo `ORD_…` order id shown after payment and the checkout email. A wrong email must not reveal whether the order exists. The cashier `A20…` confirmation number may not work.
 
 Do not publish the product to production until Test payments, the webhook, the in-page link, and recover have been checked.
 

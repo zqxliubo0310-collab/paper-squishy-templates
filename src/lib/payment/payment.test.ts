@@ -330,6 +330,8 @@ describe("in-page purchase claim", () => {
     if (status.status === "paid") {
       assert.match(status.downloadUrl, /\/download\/\?token=/);
       assert.ok(Date.parse(status.expiresAt) > Date.now());
+      assert.equal(status.orderId, "ORD_1");
+      assert.equal(status.ref, PAID_REF);
     }
   });
 
@@ -393,7 +395,10 @@ describe("in-page purchase claim", () => {
       waffo,
     });
     assert.equal(ok.status, "paid");
-    if (ok.status === "paid") assert.match(ok.downloadUrl, /\/download\/\?token=/);
+    if (ok.status === "paid") {
+      assert.match(ok.downloadUrl, /\/download\/\?token=/);
+      assert.equal(ok.orderId, "ORD_1");
+    }
 
     const wrongEmail = await claimByOrderAndEmail({
       orderId: "ORD_1",
@@ -435,7 +440,11 @@ describe("in-page purchase claim", () => {
       waffo,
     });
     assert.equal(byCashier.status, "paid");
-    if (byCashier.status === "paid") assert.match(byCashier.downloadUrl, /\/download\/\?token=/);
+    if (byCashier.status === "paid") {
+      assert.match(byCashier.downloadUrl, /\/download\/\?token=/);
+      assert.equal(byCashier.orderId, "ORD_1");
+      assert.equal(byCashier.ref, PAID_REF);
+    }
 
     const byOfficial = await claimByOrderAndEmail({
       orderId: "ORD_1",

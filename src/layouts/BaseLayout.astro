@@ -58,10 +58,16 @@ const current = path;
       <p>
         <a href="/christmas-pack/">Christmas Complete Pack</a>
         ·
-        <a href="/terms/">Terms (draft)</a>
+        <a href="/terms/">Terms</a>
         ·
-        <a href="/privacy/">Privacy (draft)</a>
+        <a href="/privacy/">Privacy</a>
       </p>
+      {siteConfig.contactEmail ? (
+        <p>
+          Contact:{" "}
+          <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>
+        </p>
+      ) : null}
       <p>© {new Date().getFullYear()} {siteConfig.name}</p>
     </footer>
     <Analytics />

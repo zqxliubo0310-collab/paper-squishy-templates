@@ -1,6 +1,6 @@
 export const siteConfig = {
   name: "Paper Squishy Templates",
-  contactEmail: "",
+  contactEmail: "zqx0310liubo@gmail.com",
   defaultDescription:
     "Free Christmas paper squishy templates to print at home. Color and coloring pages, matching front and back, A4 and US Letter. No sign-up.",
 };

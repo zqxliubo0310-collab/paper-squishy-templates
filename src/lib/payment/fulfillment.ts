@@ -273,7 +273,7 @@ export async function startCheckout(input: {
 }
 
 export type PurchaseStatus =
-  | { status: "paid"; downloadUrl: string; expiresAt: string }
+  | { status: "paid"; downloadUrl: string; expiresAt: string; orderId: string; ref?: string }
   | { status: "pending" }
   | { status: "unknown" }
   | { status: "revoked" };
@@ -287,7 +287,13 @@ async function tokenForPaidRecord(
   if (record.status !== "paid" || !record.orderId || !record.email) return { status: "pending" };
   if (await store.isRevoked(record.orderId)) return { status: "revoked" };
   const issued = issueToken(config, { orderId: record.orderId, email: record.email }, now);
-  return { status: "paid", downloadUrl: issued.downloadUrl, expiresAt: issued.expiresAt };
+  return {
+    status: "paid",
+    downloadUrl: issued.downloadUrl,
+    expiresAt: issued.expiresAt,
+    orderId: record.orderId,
+    ref: record.ref || undefined,
+  };
 }
 
 async function recordRemoteOrder(

@@ -1,22 +1,17 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { siteConfig } from "../config";
 
-const title = "Terms of Use (Draft)";
+const title = "Terms of Use";
 const description =
-  "Draft terms of use for Paper Squishy Templates. This page still needs review and approval before it should be treated as a finished legal document.";
+  "Terms of use for Paper Squishy Templates, including the Christmas Complete Pack and refund policy.";
 ---
 
 <BaseLayout title={title} description={description} path="/terms/">
   <p class="crumb"><a href="/">Home</a> / Terms</p>
-  <span class="kicker">Draft</span>
+  <span class="kicker">Legal</span>
   <h1>Terms of use</h1>
-
-  <aside class="draft-banner">
-    <strong>Draft — needs Nik's approval.</strong>
-    This is a starting draft so the site has a terms page. It is not legal advice,
-    and it is not a finished contract. Please review, edit, and approve it before
-    relying on it or pointing paying customers to it.
-  </aside>
+  <p>Effective 1 December 2026.</p>
 
   <section class="section prose">
     <h2>Who this site is for</h2>
@@ -45,9 +40,10 @@ const description =
 
     <h2>Refunds</h2>
     <p>
-      The refund policy is not finished. The sales page currently has a clearly
-      marked placeholder for Nik to approve. This draft does not promise a refund
-      window or a "no refunds" rule.
+      Digital downloads are not refundable once the file has been downloaded. If a
+      file is defective or cannot be opened, contact{" "}
+      <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>
+      {" "}within 7 days for a refund or replacement.
     </p>
 
     <h2>What we do not claim</h2>
@@ -60,8 +56,8 @@ const description =
 
     <h2>Contact</h2>
     <p>
-      A public contact email has not been added yet. This section should be
-      completed when a contact address is ready.
+      Questions about these terms:{" "}
+      <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>.
     </p>
   </section>
 </BaseLayout>

@@ -41,14 +41,29 @@ const description =
     <div class="btn-row" id="download-row" hidden>
       <a class="btn btn-primary" id="download-link" href="#">Download the ZIP</a>
     </div>
+    <aside class="print-note" id="keep-order" hidden>
+      <p>
+        <strong>Keep this order id to recover your download:</strong>
+        <code id="keep-order-id"></code>
+      </p>
+      <p id="keep-ref-row" hidden>
+        You can also use this checkout reference: <code id="keep-ref"></code>
+      </p>
+      <p>
+        Use the order id above (it starts with ORD_) and the email you used at
+        checkout. The confirmation number on the cashier screen (starting with
+        A20…) may not work for recover.
+      </p>
+    </aside>
   </div>
 
   <section class="section recover-block">
     <h2>Recover my download</h2>
     <p>
-      If you closed the tab after paying, enter the order confirmation number
-      shown on your Waffo payment confirmation (or the Waffo order id) and the
-      email address used at checkout. Both must match a verified order.
+      Enter the Waffo order id shown on this page after payment (it starts with
+      ORD_) and the email address used at checkout. Both must match a verified
+      order. The confirmation number on the cashier screen (starting with A20…)
+      may not work.
     </p>
     <form class="recover-form" id="recover-form" action="/api/purchase-status/" method="post">
       <label>
@@ -86,12 +101,31 @@ const description =
     status?: string;
     downloadUrl?: string;
     expiresAt?: string;
+    orderId?: string;
+    ref?: string;
   };
 
-  function showDownload(url: string) {
+  function showKeepOrder(orderId?: string, ref?: string) {
+    const box = document.getElementById("keep-order");
+    const orderEl = document.getElementById("keep-order-id");
+    const refRow = document.getElementById("keep-ref-row");
+    const refEl = document.getElementById("keep-ref");
+    if (!box) return;
+    if (orderId) {
+      if (orderEl) orderEl.textContent = orderId;
+      box.hidden = false;
+    }
+    if (ref && ref !== orderId) {
+      if (refEl) refEl.textContent = ref;
+      if (refRow) refRow.hidden = false;
+    }
+  }
+
+  function showDownload(url: string, orderId?: string, ref?: string) {
     if (statusMessage) statusMessage.textContent = "Payment verified. Your download is ready. This link will expire.";
     if (downloadLink instanceof HTMLAnchorElement) downloadLink.href = url;
     if (downloadRow) downloadRow.hidden = false;
+    showKeepOrder(orderId, ref);
   }
 
   function showMessage(text: string) {
@@ -100,7 +134,7 @@ const description =
 
   function applyStatus(data: StatusResponse, pendingMessage: string): boolean {
     if (data.status === "paid" && data.downloadUrl) {
-      showDownload(data.downloadUrl);
+      showDownload(data.downloadUrl, data.orderId, data.ref);
       return true;
     }
     if (data.status === "revoked") {
@@ -137,7 +171,7 @@ const description =
       }
     }
     showMessage(
-      "We have not been able to confirm this payment yet. Wait a moment and refresh, or recover the download below with your order id and checkout email.",
+      "We have not been able to confirm this payment yet. Wait a moment and refresh, or recover the download below with your Waffo order id and checkout email.",
     );
   }
 
@@ -159,7 +193,7 @@ const description =
       const data = (await response.json()) as StatusResponse;
       if (data.status === "paid" && data.downloadUrl) {
         if (recoverStatus) recoverStatus.textContent = "Payment verified. Your download is ready.";
-        showDownload(data.downloadUrl);
+        showDownload(data.downloadUrl, data.orderId, data.ref);
         return;
       }
       if (data.status === "revoked") {

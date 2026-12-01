@@ -17,7 +17,7 @@ This started as version 1: five free Christmas designs, a how-to page, and no ac
 - `/christmas-pack/` — paid pack sales page ($9.99, one-time)
 - `/christmas-pack/thanks/` — post-checkout thank-you page (issues a download link only after the server verifies payment)
 - `/download/` — signed download page after a verified payment
-- `/terms/` and `/privacy/` — drafts that still need review
+- `/terms/` and `/privacy/`
 - `/sitemap.xml` and `/robots.txt`
 
 ## Setup
@@ -32,7 +32,7 @@ Set `PUBLIC_PAYMENTS_ENABLED=true` at build time when checkout is ready. If it i
 
 Automatic delivery (Waffo checkout session, webhook, private Blob, in-page signed `/download/` link) is documented in `SETUP-PAYMENTS.md`. The thank-you page does not unlock the pack from the return URL alone. Do not put the paid ZIP in `public/` or `dist/`.
 
-Change the public site name in `src/config.ts` (`siteConfig.name`). Leave `contactEmail` empty until you have a public address; the footer will not show an email.
+Change the public site name in `src/config.ts` (`siteConfig.name`). The public contact email is `siteConfig.contactEmail` and is shown in the footer.
 
 ## Scripts
 

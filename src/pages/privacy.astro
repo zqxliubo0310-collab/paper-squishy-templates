@@ -1,22 +1,17 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { siteConfig } from "../config";
 
-const title = "Privacy (Draft)";
+const title = "Privacy";
 const description =
-  "Draft privacy information for Paper Squishy Templates. This page still needs review and approval before it should be treated as a finished privacy policy.";
+  "Privacy information for Paper Squishy Templates, including how payment and download recovery use your checkout email.";
 ---
 
 <BaseLayout title={title} description={description} path="/privacy/">
   <p class="crumb"><a href="/">Home</a> / Privacy</p>
-  <span class="kicker">Draft</span>
+  <span class="kicker">Legal</span>
   <h1>Privacy</h1>
-
-  <aside class="draft-banner">
-    <strong>Draft — needs Nik's approval.</strong>
-    This is a starting draft so the site has a privacy page. It is not legal
-    advice, and it is not a finished privacy policy. Please review, edit, and
-    approve it before relying on it.
-  </aside>
+  <p>Effective 1 December 2026.</p>
 
   <section class="section prose">
     <h2>What this site collects</h2>
@@ -48,9 +43,8 @@ const description =
 
     <h2>Contact</h2>
     <p>
-      A public contact email has not been added yet. This section should be
-      completed when a contact address is ready, including how someone can ask
-      about personal data.
+      Questions about privacy or personal data:{" "}
+      <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>.
     </p>
   </section>
 </BaseLayout>

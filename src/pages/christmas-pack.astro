@@ -1,4 +1,5 @@
 ---
+import { siteConfig } from "../config";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import {
   PACK_NAME,
@@ -118,28 +119,31 @@ const featured = featuredPackSlugs
         <li>There is no subscription and no account on this site.</li>
         <li>After a verified payment, a short-lived download link appears on the thank-you page.</li>
         <li>Returning from checkout, or a value in the URL, does not unlock the files by itself.</li>
-        <li>If you close the tab, you can recover the link with your order id and checkout email.</li>
+        <li>If you close the tab, you can recover the link with the Waffo order id shown on the thank-you page and your checkout email. Keep that order id. The confirmation number on the cashier screen (starting with A20…) may not work for recover.</li>
         <li>Print at 100% / Actual size, then cut, tape and stuff like the free templates.</li>
         <li>For personal, family, and classroom use. Please do not resell the files.</li>
       </ul>
     </div>
   </div>
 
-  <aside class="draft-banner" aria-label="Refund policy placeholder">
-    <strong>TODO — refund policy (for Nik to approve).</strong>
-    This wording is a placeholder and is not in effect. We still need to decide
-    whether the pack can be refunded after the files have been downloaded, and
-    within what time window. Do not treat this box as a promise to buyers.
-  </aside>
+  <section class="section prose" aria-label="Refund policy">
+    <h2>Refunds</h2>
+    <p>
+      Digital downloads are not refundable once the file has been downloaded. If a
+      file is defective or cannot be opened, contact{" "}
+      <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>
+      {" "}within 7 days for a refund or replacement.
+    </p>
+  </section>
 
   <p>
     <a href="/templates/christmas/">See the free Christmas templates</a>
     ·
     <a href="/how-to-make-a-paper-squishy/">How to make a paper squishy</a>
     ·
-    <a href="/terms/">Terms (draft)</a>
+    <a href="/terms/">Terms</a>
     ·
-    <a href="/privacy/">Privacy (draft)</a>
+    <a href="/privacy/">Privacy</a>
   </p>
 </BaseLayout>
 
