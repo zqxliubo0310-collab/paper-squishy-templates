@@ -13,15 +13,17 @@ export type PaymentConfig = {
   downloadSecret: string;
   downloadTtlSeconds: number;
   siteOrigin: string;
-  resendApiKey: string;
-  fromEmail: string;
   packFilename: string;
   blobPackPathname: string;
+  merchantId: string;
+  privateKey: string;
+  apiBase: string;
 };
 
 const DEFAULT_TTL = 72 * 60 * 60;
 const DEFAULT_FILENAME = "christmas-complete-pack.zip";
 const DEFAULT_BLOB_PATH = "paid-packs/christmas-complete-pack.zip";
+const DEFAULT_API_BASE = "https://api.waffo.ai";
 
 export function expectedPackAmountCents(): number {
   return moneyToCents(PACK_PRICE_USD) ?? 999;
@@ -44,24 +46,40 @@ export function loadPaymentConfig(env: NodeJS.ProcessEnv = process.env): Payment
     downloadSecret: (env.DOWNLOAD_TOKEN_SECRET ?? "").trim(),
     downloadTtlSeconds: Number.isFinite(ttl) && ttl > 0 ? ttl : DEFAULT_TTL,
     siteOrigin: origin,
-    resendApiKey: (env.RESEND_API_KEY ?? "").trim(),
-    fromEmail: (env.RESEND_FROM_EMAIL ?? "").trim(),
     packFilename: (env.PACK_DOWNLOAD_FILENAME ?? DEFAULT_FILENAME).trim() || DEFAULT_FILENAME,
     blobPackPathname: (env.BLOB_PACK_PATHNAME ?? DEFAULT_BLOB_PATH).trim() || DEFAULT_BLOB_PATH,
+    merchantId: (env.WAFFO_MERCHANT_ID ?? "").trim(),
+    privateKey: (env.WAFFO_PRIVATE_KEY ?? "").trim(),
+    apiBase: (env.WAFFO_API_BASE ?? DEFAULT_API_BASE).replace(/\/+$/, "") || DEFAULT_API_BASE,
   };
 }
 
-export function missingFulfillmentConfig(config: PaymentConfig): string[] {
+export function missingWebhookConfig(config: PaymentConfig): string[] {
   const missing: string[] = [];
   if (!config.webhookPublicKey) missing.push("WAFFO_WEBHOOK_PUBLIC_KEY");
   if (!config.productId) missing.push("WAFFO_PRODUCT_ID_CHRISTMAS_PACK");
   if (!config.downloadSecret) missing.push("DOWNLOAD_TOKEN_SECRET");
-  if (!config.resendApiKey) missing.push("RESEND_API_KEY");
-  if (!config.fromEmail) missing.push("RESEND_FROM_EMAIL");
   return missing;
+}
+
+export function missingCheckoutConfig(config: PaymentConfig): string[] {
+  const missing: string[] = [];
+  if (!config.merchantId) missing.push("WAFFO_MERCHANT_ID");
+  if (!config.privateKey) missing.push("WAFFO_PRIVATE_KEY");
+  if (!config.productId) missing.push("WAFFO_PRODUCT_ID_CHRISTMAS_PACK");
+  if (!config.downloadSecret) missing.push("DOWNLOAD_TOKEN_SECRET");
+  return missing;
+}
+
+export function paymentsEnabled(env: ImportMetaEnv | NodeJS.ProcessEnv = import.meta.env): boolean {
+  const value = String(env.PUBLIC_PAYMENTS_ENABLED ?? "").trim().toLowerCase();
+  return value === "1" || value === "true" || value === "yes";
 }
 
 export function downloadUrlForToken(config: PaymentConfig, token: string): string {
   return `${config.siteOrigin}/download/?token=${encodeURIComponent(token)}`;
 }
 
+export function thanksUrlForRef(config: PaymentConfig, ref: string): string {
+  return `${config.siteOrigin}/christmas-pack/thanks/?ref=${encodeURIComponent(ref)}`;
+}

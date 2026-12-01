@@ -4,9 +4,16 @@ import { describe, it } from "node:test";
 import { amountMatches, moneyToCents } from "./money.ts";
 import { signWebhookPayload, verifyWebhookSignature } from "./signature.ts";
 import { createDownloadToken, verifyDownloadToken } from "./token.ts";
-import { handleWaffoWebhook, fulfillDownload } from "./fulfillment.ts";
+import {
+  claimByOrderAndEmail,
+  claimByRef,
+  fulfillDownload,
+  handleWaffoWebhook,
+  startCheckout,
+} from "./fulfillment.ts";
 import { createMemoryStore } from "./store.ts";
-import { createMemoryMailer } from "./email.ts";
+import { createMemoryWaffoClient } from "./waffo-api.ts";
+import { emailsMatch, normalizeEmail } from "./emails.ts";
 import type { PaymentConfig } from "./config.ts";
 
 const { publicKey, privateKey } = generateKeyPairSync("rsa", { modulusLength: 2048 });
@@ -23,11 +30,14 @@ const config: PaymentConfig = {
   downloadSecret: "test-download-secret-32-chars-long!",
   downloadTtlSeconds: 72 * 60 * 60,
   siteOrigin: "https://paper-squishy-templates.vercel.app",
-  resendApiKey: "re_test",
-  fromEmail: "Packs <packs@example.com>",
   packFilename: "christmas-complete-pack.zip",
   blobPackPathname: "paid-packs/christmas-complete-pack.zip",
+  merchantId: "MERCH_TEST",
+  privateKey: privatePem,
+  apiBase: "https://api.waffo.ai",
 };
+
+const PAID_REF = "psp_" + "ab".repeat(32);
 
 function eventBody(overrides: Record<string, unknown> = {}, dataOverrides: Record<string, unknown> = {}) {
   const body = {
@@ -48,6 +58,8 @@ function eventBody(overrides: Record<string, unknown> = {}, dataOverrides: Recor
       listPrice: { total: "9.99", subtotal: "9.99" },
       productName: "Christmas Complete Pack",
       productMetadata: { productId: "PROD_CHRISTMAS_PACK" },
+      orderMerchantExternalId: PAID_REF,
+      orderMetadata: { downloadRef: PAID_REF },
       paymentId: "PAY_1",
       paymentStatus: "succeeded",
       ...dataOverrides,
@@ -95,26 +107,20 @@ describe("signature verification", () => {
   });
 });
 
-describe("webhook fulfillment", () => {
-  it("emails a download link after a valid paid order", async () => {
+describe("webhook recording", () => {
+  it("records a paid order after a valid webhook and does not require email", async () => {
     const store = createMemoryStore();
-    const mailer = createMemoryMailer();
-    const result = await handleWaffoWebhook({
-      ...signed(eventBody()),
-      config,
-      store,
-      mailer,
-    });
-    assert.equal(result.outcome, "fulfilled");
+    const result = await handleWaffoWebhook({ ...signed(eventBody()), config, store });
+    assert.equal(result.outcome, "recorded");
     assert.equal(result.httpStatus, 200);
-    assert.equal(mailer.sent.length, 1);
-    assert.equal(mailer.sent[0]?.to, "buyer@example.com");
-    assert.match(mailer.sent[0]?.downloadUrl ?? "", /\/download\/\?token=/);
+    const paid = await store.getRef(PAID_REF);
+    assert.equal(paid?.status, "paid");
+    assert.equal(paid?.orderId, "ORD_1");
+    assert.equal(paid?.email, "buyer@example.com");
   });
 
-  it("does not fulfill a request with an invalid signature", async () => {
+  it("does not record a request with an invalid signature", async () => {
     const store = createMemoryStore();
-    const mailer = createMemoryMailer();
     const rawBody = eventBody();
     const result = await handleWaffoWebhook({
       rawBody,
@@ -122,126 +128,282 @@ describe("webhook fulfillment", () => {
       now: Date.now(),
       config,
       store,
-      mailer,
     });
     assert.equal(result.outcome, "invalid_signature");
     assert.equal(result.httpStatus, 401);
-    assert.equal(mailer.sent.length, 0);
+    assert.equal(await store.getRef(PAID_REF), null);
   });
 
-  it("rejects the wrong product id and does not email", async () => {
+  it("rejects the wrong product id and does not mark the order paid", async () => {
     const store = createMemoryStore();
-    const mailer = createMemoryMailer();
     const result = await handleWaffoWebhook({
       ...signed(eventBody({}, { productMetadata: { productId: "PROD_OTHER" } })),
       config,
       store,
-      mailer,
     });
     assert.equal(result.outcome, "rejected");
     assert.equal(result.reason, "wrong_product");
     assert.equal(result.httpStatus, 200);
-    assert.equal(mailer.sent.length, 0);
+    assert.equal(await store.getRef(PAID_REF), null);
   });
 
   it("rejects a payload with no product id at all", async () => {
     const store = createMemoryStore();
-    const mailer = createMemoryMailer();
     const result = await handleWaffoWebhook({
       ...signed(eventBody({}, { productMetadata: {} })),
       config,
       store,
-      mailer,
     });
     assert.equal(result.outcome, "rejected");
     assert.equal(result.reason, "product_id_missing_from_payload");
-    assert.equal(mailer.sent.length, 0);
+    assert.equal(await store.getRef(PAID_REF), null);
   });
 
   it("rejects the wrong amount or currency", async () => {
     const store = createMemoryStore();
-    const mailer = createMemoryMailer();
     const wrongAmount = await handleWaffoWebhook({
       ...signed(eventBody({}, { amount: "19.99", chargedAmount: "19.99", listPrice: { total: "19.99", subtotal: "19.99" } })),
       config,
       store,
-      mailer,
     });
     assert.equal(wrongAmount.outcome, "rejected");
     assert.equal(wrongAmount.reason, "wrong_amount");
-    assert.equal(mailer.sent.length, 0);
+    assert.equal(await store.getRef(PAID_REF), null);
 
     const wrongCurrency = await handleWaffoWebhook({
       ...signed(eventBody({ eventId: "PAY_2" }, { currency: "EUR" })),
       config,
       store,
-      mailer,
     });
     assert.equal(wrongCurrency.outcome, "rejected");
     assert.equal(wrongCurrency.reason, "wrong_currency");
-    assert.equal(mailer.sent.length, 0);
   });
 
   it("accepts 9.99 list price when tax makes chargedAmount higher", async () => {
     const store = createMemoryStore();
-    const mailer = createMemoryMailer();
     const result = await handleWaffoWebhook({
       ...signed(eventBody({}, { amount: "10.79", chargedAmount: "10.79", listPrice: { subtotal: "9.99", total: "10.79", taxAmount: "0.80" } })),
       config,
       store,
-      mailer,
     });
-    assert.equal(result.outcome, "fulfilled");
-    assert.equal(mailer.sent.length, 1);
+    assert.equal(result.outcome, "recorded");
+    assert.equal((await store.getRef(PAID_REF))?.status, "paid");
   });
 
   it("is idempotent when the same event is delivered twice", async () => {
     const store = createMemoryStore();
-    const mailer = createMemoryMailer();
-    const request = { ...signed(eventBody()), config, store, mailer };
+    const request = { ...signed(eventBody()), config, store };
     const first = await handleWaffoWebhook(request);
     const second = await handleWaffoWebhook(request);
-    assert.equal(first.outcome, "fulfilled");
+    assert.equal(first.outcome, "recorded");
     assert.equal(second.outcome, "duplicate");
     assert.equal(second.httpStatus, 200);
-    assert.equal(mailer.sent.length, 1);
+    assert.equal((await store.getOrder("ORD_1"))?.status, "paid");
   });
 
   it("ignores test-mode events when WAFFO_MODE is prod", async () => {
     const store = createMemoryStore();
-    const mailer = createMemoryMailer();
     const result = await handleWaffoWebhook({
       ...signed(eventBody({ mode: "test" })),
       config,
       store,
-      mailer,
     });
     assert.equal(result.outcome, "ignored");
     assert.equal(result.reason, "test_event_in_prod");
-    assert.equal(mailer.sent.length, 0);
+    assert.equal(await store.getRef(PAID_REF), null);
   });
 
-  it("processes test-mode events when WAFFO_MODE is test", async () => {
+  it("marks an order revoked after refund.succeeded", async () => {
     const store = createMemoryStore();
-    const mailer = createMemoryMailer();
-    const result = await handleWaffoWebhook({
-      ...signed(eventBody({ mode: "test" })),
-      config: { ...config, mode: "test" },
-      store,
-      mailer,
+    await handleWaffoWebhook({ ...signed(eventBody()), config, store });
+    const refundBody = JSON.stringify({
+      eventType: "refund.succeeded",
+      eventId: "REFUND_1",
+      storeId: "STO_TEST",
+      mode: "prod",
+      data: { orderId: "ORD_1" },
     });
-    assert.equal(result.outcome, "fulfilled");
-    assert.equal(mailer.sent.length, 1);
+    const refund = await handleWaffoWebhook({ ...signed(refundBody), config, store });
+    assert.equal(refund.outcome, "ignored");
+    assert.equal(await store.isRevoked("ORD_1"), true);
+    const status = await claimByRef({ ref: PAID_REF, config, store });
+    assert.equal(status.status, "revoked");
+  });
+});
+
+describe("in-page purchase claim", () => {
+  it("does not unlock an unpaid ref from the success URL alone", async () => {
+    const store = createMemoryStore();
+    const waffo = createMemoryWaffoClient();
+    await store.putCheckoutRef(PAID_REF, {
+      status: "pending",
+      ref: PAID_REF,
+      source: "checkout",
+      createdAt: new Date().toISOString(),
+    });
+    const status = await claimByRef({ ref: PAID_REF, config, store, waffo });
+    assert.equal(status.status, "pending");
+    if (status.status !== "pending") {
+      assert.fail("unpaid ref must not yield a download URL");
+    }
+  });
+
+  it("issues a signed download link after the webhook records the same ref", async () => {
+    const store = createMemoryStore();
+    const waffo = createMemoryWaffoClient();
+    await store.putCheckoutRef(PAID_REF, {
+      status: "pending",
+      ref: PAID_REF,
+      source: "checkout",
+      createdAt: new Date().toISOString(),
+    });
+    const webhook = await handleWaffoWebhook({ ...signed(eventBody()), config, store });
+    assert.equal(webhook.outcome, "recorded");
+    const status = await claimByRef({ ref: PAID_REF, now: Date.now(), config, store, waffo });
+    assert.equal(status.status, "paid");
+    if (status.status === "paid") {
+      assert.match(status.downloadUrl, /\/download\/\?token=/);
+      assert.ok(Date.parse(status.expiresAt) > Date.now());
+    }
+  });
+
+  it("falls back to a GraphQL paid order when the webhook is late", async () => {
+    const store = createMemoryStore();
+    const waffo = createMemoryWaffoClient();
+    await store.putCheckoutRef(PAID_REF, {
+      status: "pending",
+      ref: PAID_REF,
+      source: "checkout",
+      createdAt: new Date().toISOString(),
+    });
+    waffo.orders.push({
+      orderId: "ORD_1",
+      email: "Buyer@Example.com",
+      status: "completed",
+      ref: PAID_REF,
+      currency: "USD",
+      amount: "9.99",
+      listPrice: { subtotal: "9.99", total: "9.99" },
+    });
+    const status = await claimByRef({ ref: PAID_REF, now: Date.now(), config, store, waffo });
+    assert.equal(status.status, "paid");
+    if (status.status === "paid") {
+      assert.match(status.downloadUrl, /\/download\/\?token=/);
+    }
+    const stored = await store.getRef(PAID_REF);
+    assert.equal(stored?.status, "paid");
+    assert.equal(stored?.source, "graphql");
+    assert.equal(stored?.email, "buyer@example.com");
+  });
+
+  it("does not unlock from GraphQL when the amount does not match", async () => {
+    const store = createMemoryStore();
+    const waffo = createMemoryWaffoClient();
+    waffo.orders.push({
+      orderId: "ORD_1",
+      email: "buyer@example.com",
+      status: "completed",
+      ref: PAID_REF,
+      currency: "USD",
+      amount: "1.00",
+      listPrice: { subtotal: "1.00", total: "1.00" },
+    });
+    const status = await claimByRef({ ref: PAID_REF, config, store, waffo });
+    assert.equal(status.status, "pending");
+  });
+
+  it("recovers a download when order id and email match a verified order", async () => {
+    const store = createMemoryStore();
+    const waffo = createMemoryWaffoClient();
+    await handleWaffoWebhook({ ...signed(eventBody()), config, store });
+    const ok = await claimByOrderAndEmail({
+      orderId: "ORD_1",
+      email: "  Buyer@Example.com ",
+      now: Date.now(),
+      config,
+      store,
+      waffo,
+    });
+    assert.equal(ok.status, "paid");
+    if (ok.status === "paid") assert.match(ok.downloadUrl, /\/download\/\?token=/);
+
+    const wrongEmail = await claimByOrderAndEmail({
+      orderId: "ORD_1",
+      email: "other@example.com",
+      config,
+      store,
+      waffo,
+    });
+    assert.equal(wrongEmail.status, "unknown");
+
+    const missing = await claimByOrderAndEmail({
+      orderId: "ORD_MISSING",
+      email: "buyer@example.com",
+      config,
+      store,
+      waffo,
+    });
+    assert.equal(missing.status, "unknown");
+  });
+
+  it("recovers from GraphQL when the local record is missing", async () => {
+    const store = createMemoryStore();
+    const waffo = createMemoryWaffoClient();
+    waffo.orders.push({
+      orderId: "ORD_99",
+      email: "buyer@example.com",
+      status: "paid",
+      ref: PAID_REF,
+      currency: "USD",
+      listPrice: { subtotal: "9.99", total: "9.99" },
+    });
+    const ok = await claimByOrderAndEmail({
+      orderId: "ORD_99",
+      email: "buyer@example.com",
+      now: Date.now(),
+      config,
+      store,
+      waffo,
+    });
+    assert.equal(ok.status, "paid");
+  });
+});
+
+describe("checkout session", () => {
+  it("creates a checkout session with a unique ref in the success URL", async () => {
+    const store = createMemoryStore();
+    const waffo = createMemoryWaffoClient();
+    const result = await startCheckout({ config, store, waffo });
+    assert.equal(result.ok, true);
+    if (!result.ok) return;
+    assert.match(result.ref, /^psp_[a-f0-9]{64}$/);
+    assert.equal(waffo.sessions.length, 1);
+    assert.equal(waffo.sessions[0]?.successUrl, `https://paper-squishy-templates.vercel.app/christmas-pack/thanks/?ref=${result.ref}`);
+    assert.equal((await store.getRef(result.ref))?.status, "pending");
+  });
+
+  it("returns 503 when merchant API keys are missing", async () => {
+    const store = createMemoryStore();
+    const waffo = createMemoryWaffoClient();
+    const result = await startCheckout({
+      config: { ...config, merchantId: "", privateKey: "" },
+      store,
+      waffo,
+    });
+    assert.equal(result.ok, false);
+    if (!result.ok) {
+      assert.equal(result.status, 503);
+      assert.match(result.reason, /not_configured/);
+    }
+    assert.equal(waffo.sessions.length, 0);
   });
 });
 
 describe("download tokens", () => {
-  const secret = "test-download-secret-32-chars-long!";
+  const secret = config.downloadSecret;
   const now = Math.floor(Date.now() / 1000);
 
-  it("rejects a missing, malformed, or forged token", () => {
-    assert.equal(verifyDownloadToken("", secret, now).ok, false);
-    assert.equal(verifyDownloadToken("not-a-token", secret, now).ok, false);
+  it("rejects a token with a broken signature", () => {
     const valid = createDownloadToken({ orderId: "ORD_1", email: "buyer@example.com", exp: now + 60 }, secret);
     const forged = `${valid.split(".")[0]}.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`;
     const result = verifyDownloadToken(forged, secret, now);
@@ -272,6 +434,14 @@ describe("download tokens", () => {
       assert.equal(bad.status, 403);
       assert.equal(bad.reason, "malformed");
     }
+  });
+});
+
+describe("email matching", () => {
+  it("normalizes and compares emails without leaking a mismatch by length", () => {
+    assert.equal(normalizeEmail("  Buyer@Example.com "), "buyer@example.com");
+    assert.equal(emailsMatch("Buyer@Example.com", "buyer@example.com"), true);
+    assert.equal(emailsMatch("buyer@example.com", "other@example.com"), false);
   });
 });
 

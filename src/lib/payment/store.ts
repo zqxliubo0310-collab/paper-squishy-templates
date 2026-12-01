@@ -2,15 +2,27 @@ import { get as blobGet, put as blobPut } from "@vercel/blob";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
-export type InboxStatus = "pending" | "fulfilled";
+export type InboxStatus = "pending" | "recorded";
 
 export type InboxRecord = {
   eventType: string;
   eventId: string;
   orderId: string;
   email: string;
+  ref?: string;
   status: InboxStatus;
   updatedAt: string;
+};
+
+export type PaidOrderRecord = {
+  status: "pending" | "paid";
+  ref: string;
+  orderId?: string;
+  email?: string;
+  eventId?: string;
+  source?: "webhook" | "graphql" | "checkout";
+  createdAt: string;
+  paidAt?: string;
 };
 
 export type PackSource = {
@@ -23,10 +35,14 @@ export type PackSource = {
 export interface FulfillmentStore {
   getInbox(eventType: string, eventId: string): Promise<InboxRecord | null>;
   claimInbox(record: InboxRecord): Promise<"created" | "exists">;
-  markFulfilled(record: InboxRecord): Promise<void>;
+  markInboxRecorded(record: InboxRecord): Promise<void>;
   isRevoked(orderId: string): Promise<boolean>;
   markRevoked(orderId: string): Promise<void>;
   getPack(): Promise<PackSource | null>;
+  putCheckoutRef(ref: string, record: PaidOrderRecord): Promise<void>;
+  getRef(ref: string): Promise<PaidOrderRecord | null>;
+  putPaidOrder(record: PaidOrderRecord): Promise<void>;
+  getOrder(orderId: string): Promise<PaidOrderRecord | null>;
 }
 
 function inboxPath(eventType: string, eventId: string): string {
@@ -37,21 +53,35 @@ function revokedPath(orderId: string): string {
   return `payment/revoked/${encodeURIComponent(orderId)}.json`;
 }
 
+function refPath(ref: string): string {
+  return `payment/refs/${encodeURIComponent(ref)}.json`;
+}
+
+function orderPath(orderId: string): string {
+  return `payment/orders/${encodeURIComponent(orderId)}.json`;
+}
+
 export function createMemoryStore(opts?: {
   pack?: Buffer;
   filename?: string;
 }): FulfillmentStore & {
   inbox: Map<string, InboxRecord>;
   revoked: Set<string>;
+  refs: Map<string, PaidOrderRecord>;
+  orders: Map<string, PaidOrderRecord>;
 } {
   const inbox = new Map<string, InboxRecord>();
   const revoked = new Set<string>();
+  const refs = new Map<string, PaidOrderRecord>();
+  const orders = new Map<string, PaidOrderRecord>();
   const keyOf = (eventType: string, eventId: string) => `${eventType}:${eventId}`;
   const filename = opts?.filename ?? "christmas-complete-pack.zip";
   const pack = opts?.pack ?? Buffer.from("PK\u0003\u0004-test-zip");
   return {
     inbox,
     revoked,
+    refs,
+    orders,
     async getInbox(eventType, eventId) {
       return inbox.get(keyOf(eventType, eventId)) ?? null;
     },
@@ -61,10 +91,10 @@ export function createMemoryStore(opts?: {
       inbox.set(key, { ...record, status: "pending" });
       return "created";
     },
-    async markFulfilled(record) {
+    async markInboxRecorded(record) {
       inbox.set(keyOf(record.eventType, record.eventId), {
         ...record,
-        status: "fulfilled",
+        status: "recorded",
         updatedAt: new Date().toISOString(),
       });
     },
@@ -82,6 +112,19 @@ export function createMemoryStore(opts?: {
         size: pack.byteLength,
       };
     },
+    async putCheckoutRef(ref, record) {
+      refs.set(ref, record);
+    },
+    async getRef(ref) {
+      return refs.get(ref) ?? null;
+    },
+    async putPaidOrder(record) {
+      if (record.ref) refs.set(record.ref, record);
+      if (record.orderId) orders.set(record.orderId, record);
+    },
+    async getOrder(orderId) {
+      return orders.get(orderId) ?? null;
+    },
   };
 }
 
@@ -95,6 +138,20 @@ async function readJsonBlob<T>(pathname: string): Promise<T | null> {
 function isAlreadyExistsError(error: unknown): boolean {
   const message = error instanceof Error ? error.message : String(error);
   return /already exists|already exist|conflict|precondition/i.test(message);
+}
+
+async function writeJson(pathname: string, data: unknown, overwrite: boolean): Promise<void> {
+  try {
+    await blobPut(pathname, JSON.stringify(data), {
+      access: "private",
+      addRandomSuffix: false,
+      allowOverwrite: overwrite,
+      contentType: "application/json",
+    });
+  } catch (error) {
+    if (!overwrite && isAlreadyExistsError(error)) return;
+    throw error;
+  }
 }
 
 export function createBlobStore(opts: {
@@ -124,16 +181,11 @@ export function createBlobStore(opts: {
         throw error;
       }
     },
-    async markFulfilled(record) {
-      await blobPut(
+    async markInboxRecorded(record) {
+      await writeJson(
         inboxPath(record.eventType, record.eventId),
-        JSON.stringify({ ...record, status: "fulfilled", updatedAt: new Date().toISOString() }),
-        {
-          access: "private",
-          addRandomSuffix: false,
-          allowOverwrite: true,
-          contentType: "application/json",
-        },
+        { ...record, status: "recorded", updatedAt: new Date().toISOString() },
+        true,
       );
     },
     async isRevoked(orderId) {
@@ -145,16 +197,7 @@ export function createBlobStore(opts: {
       }
     },
     async markRevoked(orderId) {
-      await blobPut(
-        revokedPath(orderId),
-        JSON.stringify({ orderId, revokedAt: new Date().toISOString() }),
-        {
-          access: "private",
-          addRandomSuffix: false,
-          allowOverwrite: true,
-          contentType: "application/json",
-        },
-      );
+      await writeJson(revokedPath(orderId), { orderId, revokedAt: new Date().toISOString() }, true);
     },
     async getPack() {
       const result = await blobGet(opts.packPathname, { access: "private", useCache: false });
@@ -176,6 +219,27 @@ export function createBlobStore(opts: {
         };
       }
       return null;
+    },
+    async putCheckoutRef(ref, record) {
+      await writeJson(refPath(ref), record, false);
+    },
+    async getRef(ref) {
+      try {
+        return await readJsonBlob<PaidOrderRecord>(refPath(ref));
+      } catch {
+        return null;
+      }
+    },
+    async putPaidOrder(record) {
+      if (record.ref) await writeJson(refPath(record.ref), record, true);
+      if (record.orderId) await writeJson(orderPath(record.orderId), record, true);
+    },
+    async getOrder(orderId) {
+      try {
+        return await readJsonBlob<PaidOrderRecord>(orderPath(orderId));
+      } catch {
+        return null;
+      }
     },
   };
 }

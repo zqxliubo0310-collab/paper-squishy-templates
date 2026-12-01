@@ -15,7 +15,7 @@ This started as version 1: five free Christmas designs, a how-to page, and no ac
 - `/templates/christmas/christmas-butter/`
 - `/how-to-make-a-paper-squishy/`
 - `/christmas-pack/` — paid pack sales page ($9.99, one-time)
-- `/christmas-pack/thanks/` — post-checkout thank-you page (does not unlock files)
+- `/christmas-pack/thanks/` — post-checkout thank-you page (issues a download link only after the server verifies payment)
 - `/download/` — signed download page after a verified payment
 - `/terms/` and `/privacy/` — drafts that still need review
 - `/sitemap.xml` and `/robots.txt`
@@ -28,9 +28,9 @@ npm install
 
 Optional: copy `.env.example` to `.env` and set `PUBLIC_SITE_URL` to the real site origin. Canonical URLs, the sitemap, and `robots.txt` use this value. The fallback is `https://paper-squishy-templates.vercel.app`.
 
-Set `PUBLIC_CHECKOUT_URL_CHRISTMAS_PACK` to the hosted checkout link when it is ready. If it is empty, the pack sales page shows a disabled “Coming soon” button.
+Set `PUBLIC_PAYMENTS_ENABLED=true` at build time when checkout is ready. If it is empty, the pack sales page shows a disabled “Coming soon” button. A custom domain and an email provider are not required.
 
-Automatic delivery (Waffo webhook, private Blob, Resend email, signed `/download/` link) is documented in `SETUP-PAYMENTS.md`. The thank-you page does not unlock the pack. Do not put the paid ZIP in `public/` or `dist/`.
+Automatic delivery (Waffo checkout session, webhook, private Blob, in-page signed `/download/` link) is documented in `SETUP-PAYMENTS.md`. The thank-you page does not unlock the pack from the return URL alone. Do not put the paid ZIP in `public/` or `dist/`.
 
 Change the public site name in `src/config.ts` (`siteConfig.name`). Leave `contactEmail` empty until you have a public address; the footer will not show an email.
 
@@ -42,7 +42,7 @@ npm run generate:paid   # rebuild the paid pack ZIP and watermarked previews
 npm run dev             # local preview at http://localhost:4321
 npm run build           # write static files to dist/
 npm run preview         # serve the production build
-npm test                # payment webhook and download-token tests
+npm test                # payment webhook, status, recover, and download-token tests
 ```
 
 `npm run generate` and `npm run generate:paid` need Google Chrome (or Chromium) at `/usr/bin/google-chrome`, or set `CHROME_PATH`. Free artwork lives in `scripts/artwork.mjs` and is committed under `public/`.

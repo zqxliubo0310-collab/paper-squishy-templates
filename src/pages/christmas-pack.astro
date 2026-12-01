@@ -7,18 +7,14 @@ import {
   packTemplates,
   featuredPackSlugs,
   packPreviewPath,
-  withSuccessUrl,
 } from "../data/christmas-pack";
-import { absoluteUrl } from "../config";
+import { paymentsEnabled } from "../lib/payment/config";
 
 const title = "Christmas Complete Pack — 20 Paper Squishy Templates";
 const description =
   "A one-time $9.99 pack of 20 original Christmas paper squishy templates. Color and coloring pages, matching front and back, A4 and US Letter. Instant download.";
 
-const checkoutRaw = (import.meta.env.PUBLIC_CHECKOUT_URL_CHRISTMAS_PACK || "").trim();
-const checkoutUrl = checkoutRaw
-  ? withSuccessUrl(checkoutRaw, absoluteUrl("/christmas-pack/thanks/"))
-  : "";
+const buyEnabled = paymentsEnabled();
 const featured = featuredPackSlugs
   .map((slug) => packTemplates.find((item) => item.slug === slug))
   .filter((item): item is (typeof packTemplates)[number] => Boolean(item));
@@ -39,12 +35,17 @@ const featured = featuredPackSlugs
       <div class="price">${PACK_PRICE_USD} <span>USD</span></div>
       <p>One-time purchase · Instant download · Printable at home</p>
     </div>
-    {checkoutUrl ? (
-      <a class="btn btn-primary" href={checkoutUrl}>Buy the pack — ${PACK_PRICE_USD}</a>
+    {buyEnabled ? (
+      <div>
+        <form class="checkout-form" action="/api/checkout/" method="post">
+          <button class="btn btn-primary" type="submit">Buy the pack — ${PACK_PRICE_USD}</button>
+        </form>
+        <p class="coming-soon-note" id="checkout-error" hidden>Checkout could not be started just now. Please try again in a moment.</p>
+      </div>
     ) : (
       <div>
         <button class="btn btn-primary" type="button" disabled>Coming soon</button>
-        <p class="coming-soon-note">Checkout will be added once the payment link is ready. The price is ${PACK_PRICE_USD}, paid once.</p>
+        <p class="coming-soon-note">Checkout will be added once payments are enabled. The price is ${PACK_PRICE_USD}, paid once.</p>
       </div>
     )}
   </div>
@@ -115,8 +116,9 @@ const featured = featuredPackSlugs
       <ul>
         <li>This is a one-time payment of ${PACK_PRICE_USD} USD.</li>
         <li>There is no subscription and no account on this site.</li>
-        <li>After a verified payment, a download link is emailed to the address used at checkout.</li>
-        <li>The thank-you page does not unlock the files by itself.</li>
+        <li>After a verified payment, a short-lived download link appears on the thank-you page.</li>
+        <li>Returning from checkout, or a value in the URL, does not unlock the files by itself.</li>
+        <li>If you close the tab, you can recover the link with your order id and checkout email.</li>
         <li>Print at 100% / Actual size, then cut, tape and stuff like the free templates.</li>
         <li>For personal, family, and classroom use. Please do not resell the files.</li>
       </ul>
@@ -140,3 +142,10 @@ const featured = featuredPackSlugs
     <a href="/privacy/">Privacy (draft)</a>
   </p>
 </BaseLayout>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const error = document.getElementById("checkout-error");
+  if (error && params.get("checkout") === "error") error.hidden = false;
+</script>
+

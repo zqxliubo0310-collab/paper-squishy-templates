@@ -8,7 +8,7 @@ const token = Astro.url.searchParams.get("token") ?? "";
 let errorMessage = "";
 let canDownload = false;
 if (!token) {
-  errorMessage = "This page needs a download link from your email. Paying or visiting a thank-you page is not enough to unlock the files.";
+  errorMessage = "This page needs a signed download link issued after the server verifies payment. Paying or visiting a thank-you page is not enough on its own.";
 } else {
   const access = await authorizeDownload({ token });
   if (access.ok) {
@@ -19,7 +19,7 @@ if (!token) {
 }
 
 const title = canDownload ? "Download your Christmas Complete Pack" : "Download link";
-const description = "Download the Christmas Complete Pack after a verified purchase. This page only works with a signed link from your email.";
+const description = "Download the Christmas Complete Pack after a verified purchase. This page only works with a short-lived signed link.";
 ---
 
 <BaseLayout title={title} description={description} path="/download/" noindex={true}>

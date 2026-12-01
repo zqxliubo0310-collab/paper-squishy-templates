@@ -3,7 +3,7 @@
 
 interface ImportMetaEnv {
   readonly PUBLIC_SITE_URL?: string;
-  readonly PUBLIC_CHECKOUT_URL_CHRISTMAS_PACK?: string;
+  readonly PUBLIC_PAYMENTS_ENABLED?: string;
 }
 
 interface ImportMeta {

@@ -363,3 +363,49 @@ a:hover { color: var(--pine-hover); }
 @media (min-width: 900px) {
   .grid-featured { grid-template-columns: repeat(3, 1fr); }
 }
+
+
+button.btn {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.checkout-form { margin: 0; }
+
+.recover-block { max-width: 28rem; }
+
+.recover-form {
+  display: grid;
+  gap: 0.85rem;
+  margin: 1rem 0 0;
+}
+
+.recover-form label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 650;
+}
+
+.recover-form input {
+  font: inherit;
+  padding: 0.65rem 0.75rem;
+  border: 1.5px solid var(--line);
+  border-radius: 0.7rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.recover-form input:focus {
+  outline: 2px solid var(--pine);
+  outline-offset: 1px;
+}
+
+.form-status {
+  margin: 0;
+  color: var(--muted);
+}

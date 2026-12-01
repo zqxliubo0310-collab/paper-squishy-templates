@@ -1,9 +1,12 @@
 ---
+export const prerender = false;
+
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
-const title = "Thank you — check your email";
+const ref = (Astro.url.searchParams.get("ref") ?? "").trim();
+const title = "Thank you";
 const description =
-  "Thanks for your purchase. If payment completed, a download link will be sent to the email you used at checkout. This page does not unlock the files.";
+  "After payment is verified on the server, a short-lived download link appears on this page. Returning from checkout is not enough to unlock the files.";
 ---
 
 <BaseLayout title={title} description={description} path="/christmas-pack/thanks/" noindex={true}>
@@ -13,21 +16,166 @@ const description =
     Thank you
   </p>
   <span class="kicker">Purchase</span>
-  <h1>Check your email for the download link</h1>
+  <h1>Thank you</h1>
   <p class="lede">
-    If your payment went through, we will email a download link to the address
-    you used at checkout. Please wait a minute and check your inbox and spam
-    folder.
+    If your payment went through, a download link will appear here after the
+    server has verified it. This can take a few seconds.
   </p>
+
   <div class="print-note">
-    <strong>This page does not unlock the pack.</strong> A return from checkout,
-    extra words in the URL, or a browser cookie is not proof of payment. The
-    files are only released after the server has verified the payment, and only
-    through the emailed link.
+    <strong>This page does not unlock the pack by itself.</strong>
+    A return from checkout, a reference in the URL, or a browser cookie is not
+    proof of payment. The files are only released after the server has verified
+    the order.
   </div>
+
+  <div id="status-box" data-ref={ref} data-has-ref={ref ? "true" : "false"}>
+    {ref ? (
+      <p id="status-message">Checking payment…</p>
+    ) : (
+      <p id="status-message">
+        If you just paid, wait on this page after checkout so the download link
+        can appear. If you already closed that tab, use the form below.
+      </p>
+    )}
+    <div class="btn-row" id="download-row" hidden>
+      <a class="btn btn-primary" id="download-link" href="#">Download the ZIP</a>
+    </div>
+  </div>
+
+  <section class="section recover-block">
+    <h2>Recover my download</h2>
+    <p>
+      If you closed the tab after paying, enter the order id from your Waffo
+      payment confirmation and the email address used at checkout. Both must
+      match a verified order.
+    </p>
+    <form class="recover-form" id="recover-form" action="/api/purchase-status/" method="post">
+      <label>
+        Order id
+        <input type="text" name="orderId" id="recover-order-id" autocomplete="off" required />
+      </label>
+      <label>
+        Checkout email
+        <input type="email" name="email" id="recover-email" autocomplete="email" required />
+      </label>
+      <button class="btn btn-primary" type="submit">Get my download link</button>
+      <p class="form-status" id="recover-status" hidden></p>
+    </form>
+  </section>
+
   <p>
     <a href="/christmas-pack/">Back to the pack page</a>
     ·
     <a href="/how-to-make-a-paper-squishy/">How to make a paper squishy</a>
   </p>
 </BaseLayout>
+
+<script>
+  const statusBox = document.getElementById("status-box");
+  const statusMessage = document.getElementById("status-message");
+  const downloadRow = document.getElementById("download-row");
+  const downloadLink = document.getElementById("download-link");
+  const recoverForm = document.getElementById("recover-form");
+  const recoverStatus = document.getElementById("recover-status");
+  const ref = statusBox?.dataset.ref ?? "";
+  const pollLimit = 15;
+  const pollMs = 2000;
+
+  type StatusResponse = {
+    status?: string;
+    downloadUrl?: string;
+    expiresAt?: string;
+  };
+
+  function showDownload(url: string) {
+    if (statusMessage) statusMessage.textContent = "Payment verified. Your download is ready. This link will expire.";
+    if (downloadLink instanceof HTMLAnchorElement) downloadLink.href = url;
+    if (downloadRow) downloadRow.hidden = false;
+  }
+
+  function showMessage(text: string) {
+    if (statusMessage) statusMessage.textContent = text;
+  }
+
+  function applyStatus(data: StatusResponse, pendingMessage: string): boolean {
+    if (data.status === "paid" && data.downloadUrl) {
+      showDownload(data.downloadUrl);
+      return true;
+    }
+    if (data.status === "revoked") {
+      showMessage("This download is no longer available.");
+      return true;
+    }
+    showMessage(pendingMessage);
+    return false;
+  }
+
+  async function checkRef(): Promise<boolean> {
+    const response = await fetch(`/api/purchase-status/?ref=${encodeURIComponent(ref)}`, {
+      method: "GET",
+      headers: { Accept: "application/json" },
+      cache: "no-store",
+    });
+    const data = (await response.json()) as StatusResponse;
+    return applyStatus(data, "Still confirming your payment…");
+  }
+
+  async function pollRef() {
+    if (!ref) return;
+    try {
+      if (await checkRef()) return;
+    } catch {
+      showMessage("Still confirming your payment…");
+    }
+    for (let i = 1; i < pollLimit; i += 1) {
+      await new Promise((resolve) => window.setTimeout(resolve, pollMs));
+      try {
+        if (await checkRef()) return;
+      } catch {
+        showMessage("Still confirming your payment…");
+      }
+    }
+    showMessage(
+      "We have not been able to confirm this payment yet. Wait a moment and refresh, or recover the download below with your order id and checkout email.",
+    );
+  }
+
+  recoverForm?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const orderId = (document.getElementById("recover-order-id") as HTMLInputElement | null)?.value ?? "";
+    const email = (document.getElementById("recover-email") as HTMLInputElement | null)?.value ?? "";
+    if (recoverStatus) {
+      recoverStatus.hidden = false;
+      recoverStatus.textContent = "Checking…";
+    }
+    try {
+      const response = await fetch("/api/purchase-status/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        cache: "no-store",
+        body: JSON.stringify({ orderId, email }),
+      });
+      const data = (await response.json()) as StatusResponse;
+      if (data.status === "paid" && data.downloadUrl) {
+        if (recoverStatus) recoverStatus.textContent = "Payment verified. Your download is ready.";
+        showDownload(data.downloadUrl);
+        return;
+      }
+      if (data.status === "revoked") {
+        if (recoverStatus) recoverStatus.textContent = "This download is no longer available.";
+        return;
+      }
+      if (recoverStatus) {
+        recoverStatus.textContent =
+          "We could not match that order id and email to a verified payment. Check both and try again.";
+      }
+    } catch {
+      if (recoverStatus) {
+        recoverStatus.textContent = "Something went wrong. Please try again in a moment.";
+      }
+    }
+  });
+
+  void pollRef();
+</script>
