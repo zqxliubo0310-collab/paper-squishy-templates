@@ -12,11 +12,23 @@ const description = siteConfig.defaultDescription;
   <section class="hero">
     <span class="kicker">Free printables</span>
     <h1>Free paper squishy templates to print</h1>
-    <p class="lede">
-      Make a cute Christmas paper squishy at home. Each template has a matching
-      front and back, a ready-to-cut color page, a coloring page, and files for
-      both A4 and US Letter. No sign-up, no email.
-    </p>
+    <div class="lede answer-lede">
+      <p>
+        Paper Squishy Templates gives you free printable Christmas paper squishy
+        templates. A paper squishy is two matching paper shapes taped together
+        and lightly stuffed so it can be squeezed.
+      </p>
+      <p>
+        Five Christmas templates are free: Christmas Tree, Gingerbread Cookie,
+        Snowman, Candy Cane, and Christmas Butter. Each free template has a
+        matching front and back, a color page, a coloring page, and A4 and US
+        Letter PDFs. No sign-up and no email.
+      </p>
+      <p>
+        The Christmas Complete Pack is 20 extra Christmas templates for a
+        one-time ${PACK_PRICE_USD} USD. It does not repeat the five free designs.
+      </p>
+    </div>
     <div class="btn-row">
       <a class="btn btn-primary" href="/templates/christmas/">See free Christmas templates</a>
       <a class="btn btn-ghost" href="/christmas-pack/">Christmas pack — ${PACK_PRICE_USD}</a>
@@ -24,24 +36,77 @@ const description = siteConfig.defaultDescription;
     </div>
   </section>
 
+
   <section class="section">
+    <h2>Free templates and the Christmas pack</h2>
+    <div class="compare-wrap">
+      <table class="compare">
+        <caption>What is free, and what the Christmas Complete Pack adds</caption>
+        <thead>
+          <tr>
+            <th scope="col"></th>
+            <th scope="col">Free Christmas templates</th>
+            <th scope="col">Christmas Complete Pack</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Price</th>
+            <td data-label="Free Christmas templates">Free</td>
+            <td data-label="Christmas Complete Pack">${PACK_PRICE_USD} USD, one time</td>
+          </tr>
+          <tr>
+            <th scope="row">Designs</th>
+            <td data-label="Free Christmas templates">5: Christmas Tree, Gingerbread Cookie, Snowman, Candy Cane, and Christmas Butter</td>
+            <td data-label="Christmas Complete Pack">20 extra designs, including stocking, reindeer, hot cocoa, gingerbread house, and penguin</td>
+          </tr>
+          <tr>
+            <th scope="row">Files</th>
+            <td data-label="Free Christmas templates">Matching front and back, color page, coloring page, A4 and US Letter</td>
+            <td data-label="Christmas Complete Pack">Same file types</td>
+          </tr>
+          <tr>
+            <th scope="row">Sign-up</th>
+            <td data-label="Free Christmas templates">No</td>
+            <td data-label="Christmas Complete Pack">No account on this site</td>
+          </tr>
+          <tr>
+            <th scope="row">Use</th>
+            <td data-label="Free Christmas templates">Personal, family, and classroom. Do not resell the files.</td>
+            <td data-label="Christmas Complete Pack">Personal, family, and classroom. Do not resell the files.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="free-downloads">
     <h2>Christmas templates</h2>
     <div class="grid">
       {templates.map((item) => (
-        <a class="card" href={templatePath(item.slug)}>
-          <div class="card-art">
-            <img
-              src={`/images/previews/${item.slug}.png`}
-              alt={`${item.name} paper squishy template, front and back`}
-              width="600"
-              height="450"
-            />
+        <article class="card">
+          <a class="card-link" href={templatePath(item.slug)}>
+            <div class="card-art">
+              <img
+                src={`/images/previews/${item.slug}.png`}
+                alt={`${item.name} paper squishy template, front and back`}
+                width="600"
+                height="450"
+              />
+            </div>
+            <div class="card-body">
+              <h3>{item.name}</h3>
+              <p>{item.short}</p>
+            </div>
+          </a>
+          <div class="card-downloads">
+            <p class="card-downloads-label">Free PDF download</p>
+            <a href={`/downloads/${item.slug}/${item.slug}-color-letter.pdf`}>Color PDF · US Letter</a>
+            <a href={`/downloads/${item.slug}/${item.slug}-color-a4.pdf`}>Color PDF · A4</a>
+            <a href={`/downloads/${item.slug}/${item.slug}-coloring-letter.pdf`}>Coloring PDF · US Letter</a>
+            <a href={`/downloads/${item.slug}/${item.slug}-coloring-a4.pdf`}>Coloring PDF · A4</a>
           </div>
-          <div class="card-body">
-            <h3>{item.name}</h3>
-            <p>{item.short}</p>
-          </div>
-        </a>
+        </article>
       ))}
     </div>
     <p class="pack-link"><a href="/christmas-pack/">Want more designs? The Christmas Complete Pack adds 20 new templates for ${PACK_PRICE_USD}, one-time.</a></p>
