@@ -1,5 +1,5 @@
 ---
-import { siteConfig } from "../config";
+import { siteConfig, absoluteUrl } from "../config";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import {
   PACK_NAME,
@@ -19,9 +19,46 @@ const buyEnabled = paymentsEnabled();
 const featured = featuredPackSlugs
   .map((slug) => packTemplates.find((item) => item.slug === slug))
   .filter((item): item is (typeof packTemplates)[number] => Boolean(item));
+
+const packFaqs = [
+  {
+    q: "What is in the Christmas Complete Pack?",
+    a: "Twenty extra original Christmas paper squishy templates. Each design has a matching front and back, a color page and a coloring page, plus A4 and US Letter PDFs. It does not repeat the five free templates.",
+  },
+  {
+    q: "How much does it cost?",
+    a: `$${PACK_PRICE_USD} USD, paid once. There is no subscription.`,
+  },
+  {
+    q: "Can I get a refund?",
+    a: `Digital downloads are not refundable once the file has been downloaded. If a file is defective or cannot be opened, contact ${siteConfig.contactEmail} within 7 days for a refund or replacement.`,
+  },
+];
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: PACK_NAME,
+    description,
+    url: absoluteUrl(PACK_PATH),
+    brand: {
+      "@type": "Brand",
+      name: siteConfig.name,
+    },
+    offers: {
+      "@type": "Offer",
+      url: absoluteUrl(PACK_PATH),
+      price: PACK_PRICE_USD,
+      priceCurrency: "USD",
+      availability: "https://schema.org/InStock",
+      name: "One-time purchase",
+    },
+  },
+];
 ---
 
-<BaseLayout title={title} description={description} path={PACK_PATH}>
+<BaseLayout title={title} description={description} path={PACK_PATH} jsonLd={jsonLd}>
   <p class="crumb"><a href="/">Home</a> / Christmas Complete Pack</p>
   <span class="kicker">Paid pack · one-time purchase</span>
   <h1>{PACK_NAME}</h1>
@@ -55,6 +92,16 @@ const featured = featuredPackSlugs
     The five free Christmas templates stay free. This pack is 20 extra designs,
     not a reprint of the free set.
   </p>
+
+  <section class="faq section" aria-labelledby="pack-answers">
+    <h2 id="pack-answers">Quick answers</h2>
+    {packFaqs.map((faq) => (
+      <details>
+        <summary>{faq.q}</summary>
+        <p>{faq.a}</p>
+      </details>
+    ))}
+  </section>
 
   <h2>A look inside</h2>
   <p>
