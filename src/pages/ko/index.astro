@@ -2,7 +2,18 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { siteConfig, absoluteUrl } from "../../config";
 import { templates, templatePath } from "../../data/templates";
-import { PACK_PRICE_USD } from "../../data/christmas-pack";
+import {
+  PACK_OFFER_LINE_KO,
+  PACK_PRICE_USD,
+  packTemplates,
+  featuredPackSlugsKo,
+  packPreviewPath,
+} from "../../data/christmas-pack";
+
+const featuredPack = featuredPackSlugsKo
+  .map((slug) => packTemplates.find((item) => item.slug === slug))
+  .filter((item): item is (typeof packTemplates)[number] => Boolean(item));
+
 
 const title = "종이 스퀴시 도안 무료 다운로드 | 크리스마스 만들기 · 프린트 놀이 도안";
 const description =
@@ -114,7 +125,7 @@ const linkify = (text: string) =>
           <tr>
             <th scope="row">디자인</th>
             <td data-label="무료 크리스마스 도안">5종: 트리, 진저브레드 쿠키, 눈사람, 캔디케인, 크리스마스 버터</td>
-            <td data-label="크리스마스 컴플리트 팩">추가 20종 (양말, 순록, 핫코코아, 진저브레드 하우스, 펭귄 등)</td>
+            <td data-label="크리스마스 컴플리트 팩">추가 20종 (루돌프, 핫초코, 진저브레드 하우스, 펭귄 등)</td>
           </tr>
           <tr>
             <th scope="row">파일</th>
@@ -176,6 +187,25 @@ const linkify = (text: string) =>
       무료 5종에 더해, 오리지널 크리스마스 만들기 도안 20종을 한 번 ${PACK_PRICE_USD} USD에
       받을 수 있어요.
     </p>
+    <p class="pack-offer-line">{PACK_OFFER_LINE_KO}</p>
+    <div class="grid grid-featured grid-featured-favorites">
+      {featuredPack.map((item) => (
+        <a class="card" href="/ko/christmas-pack/">
+          <div class="card-art">
+            <img
+              src={packPreviewPath(item.slug)}
+              alt={`${item.nameKo} 미리보기`}
+              width="720"
+              height="540"
+            />
+          </div>
+          <div class="card-body">
+            <h3>{item.nameKo}</h3>
+            <p>{item.shortKo}</p>
+          </div>
+        </a>
+      ))}
+    </div>
     <a class="btn btn-primary" href="/ko/christmas-pack/">팩 내용 보기</a>
   </section>
 
