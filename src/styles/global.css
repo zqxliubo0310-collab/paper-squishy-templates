@@ -659,3 +659,18 @@ table.compare tbody th {
 }
 
 .download-prompt .btn-row { margin-top: 0.35rem; }
+
+
+.pack-offer-line {
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0.7rem 0 1rem;
+  max-width: 42rem;
+  font-size: 1.02rem;
+}
+
+.featured-favorites { margin-top: 0.4rem; }
+
+@media (min-width: 900px) {
+  .grid-featured-favorites { grid-template-columns: repeat(4, 1fr); }
+}

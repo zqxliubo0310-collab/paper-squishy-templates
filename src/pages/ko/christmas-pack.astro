@@ -3,9 +3,10 @@ import { siteConfig, absoluteUrl } from "../../config";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import {
   PACK_NAME_KO,
+  PACK_OFFER_LINE_KO,
   PACK_PRICE_USD,
   packTemplates,
-  featuredPackSlugs,
+  featuredPackSlugsKo,
   packPreviewPath,
 } from "../../data/christmas-pack";
 import { paymentsEnabled } from "../../lib/payment/config";
@@ -16,7 +17,7 @@ const description =
   `크리스마스 만들기 도안 20종을 한 번 $${PACK_PRICE_USD} USD에. 컬러·색칠, 앞·뒷면, A4·Letter. 결제 확인 후 감사 페이지에서 ZIP 바로 받기.`;
 
 const buyEnabled = paymentsEnabled();
-const featured = featuredPackSlugs
+const featured = featuredPackSlugsKo
   .map((slug) => packTemplates.find((item) => item.slug === slug))
   .filter((item): item is (typeof packTemplates)[number] => Boolean(item));
 
@@ -89,6 +90,33 @@ const jsonLd = [
     주문번호와 결제 이메일로 링크를 다시 찾을 수 있습니다. 이 사이트에는 계정이
     없어요.
   </p>
+  <p class="pack-offer-line">{PACK_OFFER_LINE_KO}</p>
+
+  <section class="section featured-favorites" aria-labelledby="featured-ko">
+    <h2 id="featured-ko">인기 도안 미리보기</h2>
+    <p class="pack-collage-note">
+      루돌프와 핫초코를 맨 앞에, 이어서 진저브레드 하우스와 펭귄입니다. 실제 팩 미리보기 이미지예요.
+    </p>
+    <div class="grid grid-featured grid-featured-favorites">
+      {featured.map((item) => (
+        <div class="card">
+          <div class="card-art">
+            <img
+              src={packPreviewPath(item.slug)}
+              alt={`${item.nameKo} 미리보기`}
+              width="720"
+              height="540"
+            />
+          </div>
+          <div class="card-body">
+            <h3>{item.nameKo}</h3>
+            <p>{item.shortKo}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+    <p class="pack-offer-line">{PACK_OFFER_LINE_KO}</p>
+  </section>
 
   <p class="meta-line">
     무료 크리스마스 도안 5종은 그대로 무료예요. 이 팩은 추가 20종이며 무료 세트를 다시 팔지 않습니다.
@@ -116,26 +144,6 @@ const jsonLd = [
       </details>
     ))}
   </section>
-
-  <h2>대표 도안</h2>
-  <div class="grid grid-featured">
-    {featured.map((item) => (
-      <div class="card">
-        <div class="card-art">
-          <img
-            src={packPreviewPath(item.slug)}
-            alt={`${item.nameKo} 미리보기`}
-            width="720"
-            height="540"
-          />
-        </div>
-        <div class="card-body">
-          <h3>{item.nameKo}</h3>
-          <p>{item.shortKo}</p>
-        </div>
-      </div>
-    ))}
-  </div>
 
   <section class="section">
     <h2>전체 20종</h2>
