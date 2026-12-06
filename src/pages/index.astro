@@ -1,14 +1,49 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { siteConfig } from "../config";
+import { siteConfig, absoluteUrl } from "../config";
 import { templates, templatePath } from "../data/templates";
 import { PACK_PRICE_USD } from "../data/christmas-pack";
 
 const title = "Free Paper Squishy Templates to Print (Color + Coloring PDFs)";
 const description = siteConfig.defaultDescription;
+const howToUrl = absoluteUrl("/how-to-make-a-paper-squishy/");
+
+const faqs = [
+  {
+    q: "What is a paper squishy?",
+    a: "A paper squishy is two matching paper shapes taped together and lightly stuffed so it can be squeezed. It is a paper craft, not a foam toy.",
+  },
+  {
+    q: "Where can I get free paper squishy templates?",
+    a: "This site has five free Christmas paper squishy templates: Christmas Tree, Gingerbread Cookie, Snowman, Candy Cane, and Christmas Butter. Each one has a matching front and back, a color page, a coloring page, and A4 and US Letter PDFs. No sign-up and no email.",
+  },
+  {
+    q: "How do you make a paper squishy?",
+    a: `Print the PDF at 100% / Actual size, cut out the front and back, tape the edges and leave a small gap, stuff it lightly, then tape the gap shut. The full steps are on the how-to page: ${howToUrl}`,
+  },
+  {
+    q: "How much is the Christmas Complete Pack?",
+    a: `The Christmas Complete Pack is a one-time $${PACK_PRICE_USD} USD download of 20 extra Christmas templates. The five templates on this page stay free.`,
+  },
+];
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.q,
+      acceptedAnswer: { "@type": "Answer", text: faq.a },
+    })),
+  },
+];
+
+const linkify = (text: string) =>
+  text.replace(/(https:\/\/[^\s]+)/g, '<a href="$1">$1</a>');
 ---
 
-<BaseLayout title={title} description={description} path="/">
+<BaseLayout title={title} description={description} path="/" jsonLd={jsonLd}>
   <section class="hero">
     <span class="kicker">Free printables</span>
     <h1>Free paper squishy templates to print</h1>
@@ -36,6 +71,15 @@ const description = siteConfig.defaultDescription;
     </div>
   </section>
 
+  <section class="faq section" aria-labelledby="quick-answers">
+    <h2 id="quick-answers">Quick answers</h2>
+    {faqs.map((faq) => (
+      <details>
+        <summary>{faq.q}</summary>
+        <p set:html={linkify(faq.a)} />
+      </details>
+    ))}
+  </section>
 
   <section class="section">
     <h2>Free templates and the Christmas pack</h2>

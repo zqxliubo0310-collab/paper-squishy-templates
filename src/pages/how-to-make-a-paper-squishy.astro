@@ -52,6 +52,10 @@ const faqs = [
     q: "Why is my squishy hard or torn?",
     a: "It is usually overstuffed, or the paper was printed on cardstock. Use regular printer paper and fill it loosely.",
   },
+  {
+    q: "Where can I download a free template?",
+    a: `The five free Christmas templates are on ${absoluteUrl("/templates/christmas/")}. No sign-up is required.`,
+  },
 ];
 
 const jsonLd = [
@@ -128,7 +132,7 @@ const jsonLd = [
     {faqs.map((faq) => (
       <details>
         <summary>{faq.q}</summary>
-        <p>{faq.a}</p>
+        <p set:html={faq.a.replace(/(https:\/\/[^\s]+)/g, '<a href="$1">$1</a>')} />
       </details>
     ))}
   </section>
