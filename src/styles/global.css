@@ -587,3 +587,75 @@ table.compare tbody th {
 .ko-first .downloads {
   margin-top: 0.15rem;
 }
+
+.lang-switch {
+  font-weight: 700;
+  padding: 0.15rem 0.55rem;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+}
+
+.lang-hint {
+  margin: 0 auto 0.75rem;
+  padding: 0.7rem 1rem;
+  background: #fff7ea;
+  border: 1px solid #e4d5c1;
+  border-radius: 1rem;
+  font-size: 0.98rem;
+}
+
+.lang-hint p { margin: 0; }
+
+.trust-line {
+  margin: 0.75rem 0 1.1rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  max-width: 40rem;
+  line-height: 1.45;
+}
+
+.pack-collage-note {
+  color: var(--muted);
+  margin: 0 0 0.75rem;
+}
+
+.download-prompt {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 40;
+  width: min(22rem, calc(100vw - 2rem));
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: 1.1rem;
+  box-shadow: var(--shadow);
+  padding: 0.95rem 1rem 1.05rem;
+}
+
+.download-prompt[hidden] { display: none !important; }
+
+.download-prompt-close {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.55rem;
+  border: 0;
+  background: transparent;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.download-prompt-title {
+  font-weight: 750;
+  margin: 0 0 0.45rem;
+  padding-right: 1.2rem;
+}
+
+.download-prompt p {
+  margin: 0 0 0.55rem;
+  font-size: 0.95rem;
+}
+
+.download-prompt .btn-row { margin-top: 0.35rem; }

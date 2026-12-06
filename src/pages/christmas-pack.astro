@@ -58,7 +58,7 @@ const jsonLd = [
 ];
 ---
 
-<BaseLayout title={title} description={description} path={PACK_PATH} jsonLd={jsonLd}>
+<BaseLayout title={title} description={description} path={PACK_PATH} jsonLd={jsonLd} lang="en">
   <p class="crumb"><a href="/">Home</a> / Christmas Complete Pack</p>
   <span class="kicker">Paid pack · one-time purchase</span>
   <h1>{PACK_NAME}</h1>
@@ -87,11 +87,27 @@ const jsonLd = [
       </div>
     )}
   </div>
+  <p class="trust-line">
+    Instant ZIP download on the thank-you page after checkout. Keep your Waffo order id and checkout email to recover the link if you close the tab. No account on this site.
+  </p>
 
   <p class="meta-line">
     The five free Christmas templates stay free. This pack is 20 extra designs,
     not a reprint of the free set.
   </p>
+
+  <h2>All 20 designs at a glance</h2>
+  <p class="pack-collage-note">
+    Watermarked preview of every design in the pack. Print-ready PDFs have no watermark.
+  </p>
+  <div class="preview-panel pack-overview">
+    <img
+      src="/images/pack-previews/pack-overview.png"
+      alt="Watermarked preview collage of all 20 Christmas Complete Pack paper squishy templates"
+      width="1600"
+      height="1280"
+    />
+  </div>
 
   <section class="faq section" aria-labelledby="pack-answers">
     <h2 id="pack-answers">Quick answers</h2>
@@ -102,20 +118,6 @@ const jsonLd = [
       </details>
     ))}
   </section>
-
-  <h2>A look inside</h2>
-  <p>
-    These are watermarked, low-resolution previews. The paid files are print-ready
-    PDFs without a watermark.
-  </p>
-  <div class="preview-panel pack-overview">
-    <img
-      src="/images/pack-previews/pack-overview.png"
-      alt="Watermarked preview of all 20 Christmas Complete Pack paper squishy templates"
-      width="800"
-      height="1000"
-    />
-  </div>
 
   <h2>Featured templates</h2>
   <div class="grid grid-featured">

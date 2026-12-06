@@ -8,32 +8,8 @@ const description =
   "Free Christmas paper squishy templates to print, color, cut and stuff. Tree, snowman, gingerbread, candy cane and holiday butter, in A4 and US Letter.";
 ---
 
-<BaseLayout title={title} description={description} path="/templates/christmas/">
+<BaseLayout title={title} description={description} path="/templates/christmas/" lang="en">
   <p class="crumb"><a href="/">Home</a> / Christmas</p>
-  <aside class="ko-first" lang="ko" aria-label="한국어 안내">
-    <span class="kicker">한국어</span>
-    <p class="ko-title">무료 크리스마스 종이 스퀴시 도안 5종</p>
-    <p>
-      트리, 진저브레드 쿠키, 눈사람, 캔디케인, 크리스마스 버터.
-      각 도안은 앞·뒷면, 컬러본·색칠본, A4·US Letter PDF를 포함해요.
-      가입 없이 바로 받을 수 있습니다.
-    </p>
-    <p>
-      만드는 순서: 인쇄 → 색칠 → 오리기 → 테이프로 붙이기 → 솜 넣기.
-      인쇄는 실제 크기(100%), 「페이지에 맞춤」 끄기. 약 6세 이상,
-      가위질은 보호자와 함께.
-    </p>
-    <ul class="ko-template-links">
-      {templates.map((item) => (
-        <li>
-          <a href={templatePath(item.slug)}>{item.nameKo}</a>
-          <span aria-hidden="true"> · </span>
-          <span lang="en">{item.name}</span>
-        </li>
-      ))}
-    </ul>
-  </aside>
-
   <span class="kicker">Holiday set</span>
   <h1>Christmas paper squishy templates</h1>
   <p class="lede">
@@ -69,7 +45,6 @@ const description =
         </div>
         <div class="card-body">
           <h2>{item.name}</h2>
-          <p class="name-ko" lang="ko">{item.nameKo}</p>
           <p>{item.short}</p>
         </div>
       </a>

@@ -1,0 +1,201 @@
+---
+import { siteConfig, absoluteUrl } from "../../config";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import {
+  PACK_NAME_KO,
+  PACK_PRICE_USD,
+  packTemplates,
+  featuredPackSlugs,
+  packPreviewPath,
+} from "../../data/christmas-pack";
+import { paymentsEnabled } from "../../lib/payment/config";
+
+const path = "/ko/christmas-pack/";
+const title = `크리스마스 컴플리트 팩 — 만들기 도안 20종 · $${PACK_PRICE_USD}`;
+const description =
+  `크리스마스 만들기 도안 20종을 한 번 $${PACK_PRICE_USD} USD에. 컬러·색칠, 앞·뒷면, A4·Letter. 결제 확인 후 감사 페이지에서 ZIP 바로 받기.`;
+
+const buyEnabled = paymentsEnabled();
+const featured = featuredPackSlugs
+  .map((slug) => packTemplates.find((item) => item.slug === slug))
+  .filter((item): item is (typeof packTemplates)[number] => Boolean(item));
+
+const packFaqs = [
+  {
+    q: "팩에 무엇이 들어 있나요?",
+    a: "오리지널 크리스마스 만들기 도안 20종입니다. 각 디자인은 앞·뒷면, 컬러본·색칠본, A4·US Letter PDF를 포함하며 무료 5종과 겹치지 않습니다.",
+  },
+  {
+    q: "가격은?",
+    a: `$${PACK_PRICE_USD} USD, 한 번만 결제합니다. 구독이 아닙니다.`,
+  },
+  {
+    q: "환불이 되나요?",
+    a: `파일을 이미 받은 뒤에는 디지털 다운로드 환불이 어렵습니다. 파일이 손상되었거나 열리지 않으면 ${siteConfig.contactEmail} 로 7일 안에 연락해 주세요.`,
+  },
+];
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: PACK_NAME_KO,
+    description,
+    url: absoluteUrl(path),
+    brand: { "@type": "Brand", name: siteConfig.name },
+    offers: {
+      "@type": "Offer",
+      url: absoluteUrl(path),
+      price: PACK_PRICE_USD,
+      priceCurrency: "USD",
+      availability: "https://schema.org/InStock",
+      name: "1회 구매",
+    },
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path={path} jsonLd={jsonLd} lang="ko" ogTitle={title} ogDescription={description} ogImage="/images/pack-previews/pack-overview.png">
+  <p class="crumb"><a href="/ko/">홈</a> / 크리스마스 컴플리트 팩</p>
+  <span class="kicker">유료 팩 · 1회 결제</span>
+  <h1>{PACK_NAME_KO}</h1>
+  <p class="lede">
+    집에서 인쇄하는 크리스마스 만들기 도안 20종입니다. 각 도안은 앞·뒷면,
+    컬러본·색칠본, A4·US Letter 파일을 포함해요. 한 번 결제하고 ZIP을 받으세요.
+    구독이 아닙니다.
+  </p>
+
+  <div class="price-box">
+    <div>
+      <div class="price">${PACK_PRICE_USD} <span>USD</span></div>
+      <p>1회 결제 · 감사 페이지에서 ZIP 바로 받기 · 집에서 인쇄</p>
+    </div>
+    {buyEnabled ? (
+      <div>
+        <form class="checkout-form" action="/api/checkout/" method="post">
+          <button class="btn btn-primary" type="submit">팩 구매하기 — ${PACK_PRICE_USD}</button>
+        </form>
+        <p class="coming-soon-note" id="checkout-error" hidden>지금은 결제를 시작하지 못했어요. 잠시 후 다시 시도해 주세요.</p>
+      </div>
+    ) : (
+      <div>
+        <button class="btn btn-primary" type="button" disabled>준비 중</button>
+        <p class="coming-soon-note">결제 연결이 켜지면 구매할 수 있어요. 가격은 ${PACK_PRICE_USD}, 1회입니다.</p>
+      </div>
+    )}
+  </div>
+  <p class="trust-line">
+    결제 확인 후 감사 페이지에서 ZIP을 바로 받을 수 있어요. 탭을 닫아도 Waffo
+    주문번호와 결제 이메일로 링크를 다시 찾을 수 있습니다. 이 사이트에는 계정이
+    없어요.
+  </p>
+
+  <p class="meta-line">
+    무료 크리스마스 도안 5종은 그대로 무료예요. 이 팩은 추가 20종이며 무료 세트를 다시 팔지 않습니다.
+  </p>
+
+  <h2>20종 한눈에 보기</h2>
+  <p class="pack-collage-note">
+    워터마크가 있는 미리보기입니다. 결제 후 PDF에는 워터마크가 없습니다.
+  </p>
+  <div class="preview-panel pack-overview">
+    <img
+      src="/images/pack-previews/pack-overview.png"
+      alt="크리스마스 컴플리트 팩 20종 미리보기 콜라주"
+      width="1600"
+      height="1280"
+    />
+  </div>
+
+  <section class="faq section" aria-labelledby="pack-answers-ko">
+    <h2 id="pack-answers-ko">빠른 답변</h2>
+    {packFaqs.map((faq) => (
+      <details>
+        <summary>{faq.q}</summary>
+        <p>{faq.a}</p>
+      </details>
+    ))}
+  </section>
+
+  <h2>대표 도안</h2>
+  <div class="grid grid-featured">
+    {featured.map((item) => (
+      <div class="card">
+        <div class="card-art">
+          <img
+            src={packPreviewPath(item.slug)}
+            alt={`${item.nameKo} 미리보기`}
+            width="720"
+            height="540"
+          />
+        </div>
+        <div class="card-body">
+          <h3>{item.nameKo}</h3>
+          <p>{item.shortKo}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <section class="section">
+    <h2>전체 20종</h2>
+    <ol class="pack-list">
+      {packTemplates.map((item) => (
+        <li>
+          <strong>{item.nameKo}.</strong> {item.shortKo}
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <div class="split split-2 section">
+    <div class="steps">
+      <h2>포함 내용</h2>
+      <ul>
+        <li>따로 팔지 않는 오리지널 크리스마스 도안 20종</li>
+        <li>모든 시트에 앞면과 거울상 뒷면</li>
+        <li>컬러본과 색칠본</li>
+        <li>각 버전의 A4·US Letter PDF</li>
+        <li>인쇄·충전 안내 README</li>
+      </ul>
+    </div>
+    <div class="materials">
+      <h2>구매 후</h2>
+      <ul>
+        <li>${PACK_PRICE_USD} USD 1회 결제입니다.</li>
+        <li>구독이 없고, 이 사이트에는 계정이 없습니다.</li>
+        <li>결제 확인 후 감사 페이지에 짧은 다운로드 링크가 나타납니다.</li>
+        <li>결제 화면에서 돌아오거나 URL 값만으로는 파일이 열리지 않습니다.</li>
+        <li>탭을 닫으면 감사 페이지의 Waffo 주문번호(ORD_)와 결제 이메일로 링크를 다시 찾을 수 있어요. 계산대 확인번호(A20…)는 복구에 안 될 수 있습니다.</li>
+        <li>실제 크기(100%)로 인쇄한 뒤, 무료 도안과 같이 오리고 붙이고 솜을 넣으세요.</li>
+        <li>개인·가족·교실용. 파일 재판매는 금지입니다.</li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="section prose" aria-label="환불 안내">
+    <h2>환불</h2>
+    <p>
+      파일을 이미 받은 뒤에는 디지털 다운로드 환불이 어렵습니다. 파일이
+      손상되었거나 열리지 않으면{" "}
+      <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>
+      {" "}로 7일 안에 연락해 주세요.
+    </p>
+  </section>
+
+  <p>
+    <a href="/ko/templates/christmas/">무료 크리스마스 도안 보기</a>
+    ·
+    <a href="/ko/how-to-make-a-paper-squishy/">만드는 방법</a>
+    ·
+    <a href="/terms/">이용약관</a>
+    ·
+    <a href="/privacy/">개인정보</a>
+  </p>
+</BaseLayout>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const error = document.getElementById("checkout-error");
+  if (error && params.get("checkout") === "error") error.hidden = false;
+</script>
