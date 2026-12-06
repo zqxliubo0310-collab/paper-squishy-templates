@@ -583,3 +583,7 @@ table.compare tbody th {
   font-weight: 650;
   opacity: 0.92;
 }
+
+.ko-first .downloads {
+  margin-top: 0.15rem;
+}
