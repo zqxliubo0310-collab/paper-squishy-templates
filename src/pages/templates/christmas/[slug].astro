@@ -17,8 +17,11 @@ const item = getTemplate(slug!);
 if (!item) throw new Error(`Unknown template: ${slug}`);
 
 const path = templatePath(item.slug);
-const title = `${item.name} Paper Squishy Template (Free Printable)`;
+const title = `${item.nameKo} 종이 스퀴시 무료 도안 | ${item.name} Paper Squishy Template (Free Printable)`;
 const description = `Download a free ${item.name.toLowerCase()} paper squishy template with matching front and back. Color or coloring page, A4 and US Letter. Print at 100%.`;
+const ogTitle = `${item.nameKo} 종이 스퀴시 무료 도안 (${item.name})`;
+const ogDescription = `${item.shortKo} 같은 모양의 종이 두 장을 테이프로 붙이고 솜을 살짝 넣어 만드는 무료 인쇄 도안이에요. 앞·뒷면, 컬러본·색칠본, A4·US Letter PDF를 가입 없이 받을 수 있어요. 인쇄는 실제 크기(100%)로 하고 「페이지에 맞춤」은 끄세요.`;
+const ogImage = `/images/previews/${item.slug}.png`;
 const related = relatedTemplates(item.slug);
 const pdf = (mode: string, paper: string) =>
   `/downloads/${item.slug}/${item.slug}-${mode}-${paper}.pdf`;
@@ -79,12 +82,45 @@ const jsonLd = [
 ];
 ---
 
-<BaseLayout title={title} description={description} path={path} jsonLd={jsonLd}>
+<BaseLayout
+  title={title}
+  description={description}
+  path={path}
+  jsonLd={jsonLd}
+  ogTitle={ogTitle}
+  ogDescription={ogDescription}
+  ogImage={ogImage}
+>
   <p class="crumb">
     <a href="/">Home</a> /
     <a href="/templates/christmas/">Christmas</a> /
     {item.name}
   </p>
+  <aside class="ko-first" lang="ko" aria-label="한국어 안내">
+    <span class="kicker">한국어</span>
+    <p class="ko-title">{item.nameKo} 종이 스퀴시 무료 도안</p>
+    <p>
+      {item.shortKo} 같은 모양의 종이 두 장을 테이프로 붙이고, 안에 솜을 살짝
+      넣어 말랑하게 만드는 종이 공예예요. 폼 장난감이 아니라, 집에서 바로 인쇄해
+      만드는 무료 도안입니다. 가입이나 이메일은 필요 없어요.
+    </p>
+    <p>
+      만드는 순서: <strong>인쇄 → 색칠 → 오리기 → 테이프로 붙이기 → 솜 넣기</strong>.
+      인쇄는 <strong>실제 크기(100%)</strong>로 하고 「페이지에 맞춤」은 끄세요.
+      도안에 50&nbsp;mm 눈금이 있으니, 자르기 전에 자로 한 번 확인해 주세요.
+      약 6세 이상, 가위질은 보호자와 함께 해주세요.
+    </p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="#ko-downloads">무료 PDF 받기</a>
+    </div>
+    <div class="downloads" id="ko-downloads">
+      <a class="btn btn-download" href={pdf("color", "a4")}><strong>컬러 PDF</strong> · A4</a>
+      <a class="btn btn-download" href={pdf("coloring", "a4")}><strong>색칠용 PDF</strong> · A4</a>
+      <a class="btn btn-download" href={pdf("color", "letter")}><strong>컬러 PDF</strong> · US Letter</a>
+      <a class="btn btn-download" href={pdf("coloring", "letter")}><strong>색칠용 PDF</strong> · US Letter</a>
+    </div>
+  </aside>
+
   <h1>{item.name} paper squishy template</h1>
   <p class="lede">{item.short} This printable includes a matching front and back, a color page and a coloring page, plus A4 and US Letter PDFs.</p>
 
@@ -154,6 +190,7 @@ const jsonLd = [
           </div>
           <div class="card-body">
             <h3>{other.name}</h3>
+            <p class="name-ko" lang="ko">{other.nameKo}</p>
             <p>{other.short}</p>
           </div>
         </a>

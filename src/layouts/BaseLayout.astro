@@ -9,13 +9,19 @@ interface Props {
   path: string;
   jsonLd?: unknown[];
   noindex?: boolean;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogImage?: string;
 }
 
-const { title, description, path, jsonLd = [], noindex = false } = Astro.props;
+const { title, description, path, jsonLd = [], noindex = false, ogTitle, ogDescription, ogImage } = Astro.props;
 const canonical = absoluteUrl(path);
 const pageTitle = title.includes(siteConfig.name)
   ? title
   : `${title} | ${siteConfig.name}`;
+const shareTitle = ogTitle || pageTitle;
+const shareDescription = ogDescription || description;
+const shareImage = ogImage ? absoluteUrl(ogImage) : undefined;
 const current = path;
 ---
 
@@ -28,10 +34,11 @@ const current = path;
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
-    <meta property="og:title" content={pageTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={shareTitle} />
+    <meta property="og:description" content={shareDescription} />
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
+    {shareImage && <meta property="og:image" content={shareImage} />}
     <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
     {jsonLd.map((item) => (
       <script type="application/ld+json" set:html={JSON.stringify(item)} />
