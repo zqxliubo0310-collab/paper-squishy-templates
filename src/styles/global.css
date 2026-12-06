@@ -517,3 +517,69 @@ table.compare tbody th {
     margin-bottom: 0.1rem;
   }
 }
+
+/* Korean first-screen helper for Naver / KR visitors — English remains canonical */
+.ko-first {
+  background: var(--paper);
+  border: 1.5px solid #d7c4a6;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.05rem 1.15rem 1.15rem;
+  margin: 0 0 1.5rem;
+  max-width: 42rem;
+}
+
+.ko-first .ko-title {
+  font-size: 1.28rem;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  margin: 0 0 0.55rem;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.ko-first p {
+  margin: 0 0 0.7rem;
+  color: var(--ink);
+  font-size: 1.02rem;
+}
+
+.ko-first .btn-row {
+  margin: 0.85rem 0 0.75rem;
+}
+
+.ko-template-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.85rem;
+  font-size: 0.98rem;
+}
+
+.ko-template-links a {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ko-template-links a:hover {
+  text-decoration: underline;
+}
+
+.ko-template-links span[lang="en"] {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.name-ko {
+  margin: 0 0 0.2rem !important;
+  color: var(--pine) !important;
+  font-weight: 650;
+  font-size: 0.95rem !important;
+}
+
+.btn-ko {
+  font-weight: 650;
+  opacity: 0.92;
+}

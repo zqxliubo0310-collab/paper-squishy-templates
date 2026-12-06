@@ -45,6 +45,35 @@ const linkify = (text: string) =>
 
 <BaseLayout title={title} description={description} path="/" jsonLd={jsonLd}>
   <section class="hero">
+    <aside class="ko-first" lang="ko" aria-label="한국어 안내">
+      <span class="kicker">한국어</span>
+      <p class="ko-title">종이 스퀴시(페이퍼 스퀴시) 무료 도안</p>
+      <p>
+        같은 모양의 종이 두 장을 테이프로 붙이고, 안에 솜을 살짝 넣어 말랑하게
+        만든 종이 공예예요. 폼 장난감이 아니라 집에서 인쇄해 만드는 도안입니다.
+      </p>
+      <p>
+        <strong>크리스마스 도안 5종은 무료</strong>예요. 회원가입·이메일 없이
+        PDF를 바로 받을 수 있어요. 만드는 순서: 인쇄 → 색칠 → 오리기 → 테이프로
+        붙이기 → 솜 넣기. 인쇄는 <strong>실제 크기(100%)</strong>로 하고
+        「페이지에 맞춤」은 끄세요. 도안에 50&nbsp;mm 눈금이 있습니다. 약 6세
+        이상, 가위질은 보호자와 함께 해주세요.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/templates/christmas/">무료 크리스마스 도안 보기</a>
+        <a class="btn btn-ghost" href="#free-downloads">5종 바로 고르기</a>
+      </div>
+      <ul class="ko-template-links">
+        {templates.map((item) => (
+          <li>
+            <a href={templatePath(item.slug)}>{item.nameKo}</a>
+            <span aria-hidden="true"> · </span>
+            <span lang="en">{item.name}</span>
+          </li>
+        ))}
+      </ul>
+    </aside>
+
     <span class="kicker">Free printables</span>
     <h1>Free paper squishy templates to print</h1>
     <div class="lede answer-lede">
@@ -65,7 +94,7 @@ const linkify = (text: string) =>
       </p>
     </div>
     <div class="btn-row">
-      <a class="btn btn-primary" href="/templates/christmas/">See free Christmas templates</a>
+      <a class="btn btn-primary" href="/templates/christmas/">See free Christmas templates <span class="btn-ko" lang="ko">· 무료 도안</span></a>
       <a class="btn btn-ghost" href="/christmas-pack/">Christmas pack — ${PACK_PRICE_USD}</a>
       <a class="btn btn-ghost" href="/how-to-make-a-paper-squishy/">How to make one</a>
     </div>
@@ -140,6 +169,7 @@ const linkify = (text: string) =>
             </div>
             <div class="card-body">
               <h3>{item.name}</h3>
+              <p class="name-ko" lang="ko">{item.nameKo}</p>
               <p>{item.short}</p>
             </div>
           </a>
