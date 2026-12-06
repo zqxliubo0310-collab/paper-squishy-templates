@@ -1,0 +1,180 @@
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import {
+  templates,
+  getTemplate,
+  relatedTemplates,
+  templatePath,
+} from "../../../../data/templates";
+import { absoluteUrl } from "../../../../config";
+
+export function getStaticPaths() {
+  return templates.map((item) => ({ params: { slug: item.slug } }));
+}
+
+const { slug } = Astro.params;
+const item = getTemplate(slug!);
+if (!item) throw new Error(`Unknown template: ${slug}`);
+
+const path = `/ko${templatePath(item.slug)}`;
+const title = `${item.nameKo} 종이 스퀴시 도안 무료 다운로드 | 크리스마스 만들기 도안`;
+const description = `${item.shortKo} 종이 스퀴시 도안 무료 다운로드. 프린트 놀이 도안 · 앞·뒷면 · 컬러·색칠 PDF · A4/Letter. 실제 크기(100%)로 인쇄하세요.`;
+const related = relatedTemplates(item.slug);
+const pdf = (mode: string, paper: string) =>
+  `/downloads/${item.slug}/${item.slug}-${mode}-${paper}.pdf`;
+
+const steps = [
+  "PDF를 실제 크기(100%)로 인쇄하세요. 「페이지에 맞춤」은 끄고, 용지에 맞는 A4 또는 US Letter 파일을 고르세요.",
+  "색칠용을 골랐다면 종이가 평평할 때 앞뒤를 색칠하고, 마커가 마를 때까지 기다리세요.",
+  "선택: 인쇄면에 투명 포장 테이프를 붙이면 더 반짝이고 튼튼해져요.",
+  "앞면과 뒷면의 바깥 실선을 따라 오려 주세요.",
+  "그림이 바깥으로 오게 맞추고 가장자리를 테이프로 붙이되, 손가락 두 개 정도 틈을 남기세요.",
+  "티슈·솜·깨끗한 비닐 조각을 살짝 넣으세요. 너무 가득 채우지 마세요.",
+  "틈을 막고 살살 눌러 보세요.",
+];
+
+const faqs = [
+  {
+    q: "이 도안은 무료인가요?",
+    a: "네. 집·가족·교실에서 쓰는 종이 스퀴시 도안 무료 다운로드입니다. 파일을 재판매하거나 그대로 재업로드하지는 말아 주세요.",
+  },
+  {
+    q: "어떤 종이를 쓰면 좋나요?",
+    a: "일반 복사용지가 가장 좋아요. 두꺼운 카드지는 말랑함이 떨어질 수 있어요.",
+  },
+  {
+    q: "앞뒤가 안 맞아요.",
+    a: "실제 크기(100%)로 인쇄하고 「페이지에 맞춤」을 끄세요. 프린터 용지에 맞는 파일을 쓰고, 자르기 전에 50 mm 눈금을 자로 확인하세요.",
+  },
+  {
+    q: "완성 크기는?",
+    a: "디자인에 따라 가장 긴 쪽이 약 10~12 cm(4~5인치) 정도예요.",
+  },
+];
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    inLanguage: "ko",
+    name: `${item.nameKo} 종이 스퀴시 만드는 방법`,
+    description,
+    supply: ["복사용지", "투명 테이프", "티슈·솜 또는 깨끗한 비닐"],
+    tool: ["프린터", "가위"],
+    step: steps.map((text, index) => ({
+      "@type": "HowToStep",
+      position: index + 1,
+      text,
+    })),
+    url: absoluteUrl(path),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    inLanguage: "ko",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.q,
+      acceptedAnswer: { "@type": "Answer", text: faq.a },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path={path}
+  jsonLd={jsonLd}
+  lang="ko"
+  ogTitle={title}
+  ogDescription={description}
+  ogImage={`/images/previews/${item.slug}.png`}
+>
+  <p class="crumb">
+    <a href="/ko/">홈</a> /
+    <a href="/ko/templates/christmas/">크리스마스</a> /
+    {item.nameKo}
+  </p>
+  <span class="kicker">크리스마스 만들기 도안</span>
+  <h1>{item.nameKo} 종이 스퀴시 도안 무료 다운로드</h1>
+  <p class="lede">
+    {item.shortKo} 앞·뒷면이 맞는 프린트 놀이 도안이에요. 컬러본과 색칠본,
+    A4·US Letter PDF를 가입 없이 받을 수 있습니다.
+  </p>
+
+  <div class="preview-panel">
+    <img
+      src={`/images/previews/${item.slug}.png`}
+      alt={`${item.nameKo} 종이 스퀴시 도안 미리보기`}
+      width="1200"
+      height="900"
+    />
+  </div>
+
+  <div class="print-note">
+    <strong>실제 크기(100%)로 인쇄하세요.</strong> 「페이지에 맞춤」은 끄고,
+    자르기 전에 PDF의 50&nbsp;mm 눈금을 자로 확인하세요.
+  </div>
+
+  <h2>종이 스퀴시 도안 무료 다운로드</h2>
+  <p class="meta-line">프린트 놀이 도안 · 컬러 / 색칠용</p>
+  <div class="downloads">
+    <a class="btn btn-download" href={pdf("color", "a4")}><strong>컬러 PDF</strong> · A4</a>
+    <a class="btn btn-download" href={pdf("coloring", "a4")}><strong>색칠용 PDF</strong> · A4</a>
+    <a class="btn btn-download" href={pdf("color", "letter")}><strong>컬러 PDF</strong> · US Letter</a>
+    <a class="btn btn-download" href={pdf("coloring", "letter")}><strong>색칠용 PDF</strong> · US Letter</a>
+  </div>
+
+  <div class="split split-2 section">
+    <div class="steps">
+      <h2>만드는 순서</h2>
+      <ol>
+        {steps.map((step) => <li>{step}</li>)}
+      </ol>
+      <p><a href="/ko/how-to-make-a-paper-squishy/">전체 튜토리얼 보기</a></p>
+    </div>
+    <div class="materials">
+      <h2>준비물</h2>
+      <ul>
+        <li>일반 복사용지 (카드지보다 일반지가 좋아요)</li>
+        <li>가위 (필요하면 보호자와 함께)</li>
+        <li>투명 테이프 또는 포장 테이프</li>
+        <li>충전재: 티슈, 솜, 깨끗한 비닐 조각</li>
+        <li>색칠용을 쓸 때는 마커나 색연필</li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="faq section">
+    <h2>자주 묻는 질문</h2>
+    {faqs.map((faq) => (
+      <details>
+        <summary>{faq.q}</summary>
+        <p>{faq.a}</p>
+      </details>
+    ))}
+  </section>
+
+  <section class="section">
+    <h2>다른 크리스마스 만들기 도안</h2>
+    <div class="grid">
+      {related.map((other) => (
+        <a class="card" href={`/ko${templatePath(other.slug)}`}>
+          <div class="card-art">
+            <img
+              src={`/images/previews/${other.slug}.png`}
+              alt={`${other.nameKo} 종이 스퀴시 도안`}
+              width="600"
+              height="450"
+            />
+          </div>
+          <div class="card-body">
+            <h3>{other.nameKo}</h3>
+            <p>{other.shortKo}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

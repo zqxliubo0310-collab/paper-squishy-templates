@@ -1,6 +1,8 @@
 ---
 import Analytics from "@vercel/analytics/astro";
 import { siteConfig, absoluteUrl } from "../config";
+import { counterpartPath, hasKoreanCounterpart, hreflangLinks, isKoreanPath, type SiteLang } from "../lib/i18n";
+import DownloadPrompt from "../components/DownloadPrompt.astro";
 import "../styles/global.css";
 
 interface Props {
@@ -12,9 +14,24 @@ interface Props {
   ogTitle?: string;
   ogDescription?: string;
   ogImage?: string;
+  lang?: SiteLang;
+  showKoHint?: boolean;
 }
 
-const { title, description, path, jsonLd = [], noindex = false, ogTitle, ogDescription, ogImage } = Astro.props;
+const {
+  title,
+  description,
+  path,
+  jsonLd = [],
+  noindex = false,
+  ogTitle,
+  ogDescription,
+  ogImage,
+  lang: langProp,
+  showKoHint = false,
+} = Astro.props;
+
+const lang: SiteLang = langProp ?? (isKoreanPath(path) ? "ko" : "en");
 const canonical = absoluteUrl(path);
 const pageTitle = title.includes(siteConfig.name)
   ? title
@@ -23,60 +40,119 @@ const shareTitle = ogTitle || pageTitle;
 const shareDescription = ogDescription || description;
 const shareImage = ogImage ? absoluteUrl(ogImage) : undefined;
 const current = path;
+const alternate = hasKoreanCounterpart(path)
+  ? counterpartPath(path, lang === "ko" ? "en" : "ko")
+  : lang === "ko"
+    ? "/"
+    : "/ko/";
+const alts = hreflangLinks(path);
+const homeHref = lang === "ko" ? "/ko/" : "/";
+const christmasHref = lang === "ko" ? "/ko/templates/christmas/" : "/templates/christmas/";
+const packHref = lang === "ko" ? "/ko/christmas-pack/" : "/christmas-pack/";
+const howToHref = lang === "ko" ? "/ko/how-to-make-a-paper-squishy/" : "/how-to-make-a-paper-squishy/";
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {alts.map((item) => (
+      <link rel="alternate" hreflang={item.lang} href={item.href} />
+    ))}
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta property="og:title" content={shareTitle} />
     <meta property="og:description" content={shareDescription} />
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content={lang === "ko" ? "ko_KR" : "en_US"} />
     {shareImage && <meta property="og:image" content={shareImage} />}
     <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
     {jsonLd.map((item) => (
       <script type="application/ld+json" set:html={JSON.stringify(item)} />
     ))}
   </head>
-  <body>
+  <body data-site-lang={lang}>
     <header class="site-header">
-      <a class="logo" href="/">{siteConfig.name}</a>
-      <nav class="nav" aria-label="Primary">
-        <a href="/templates/christmas/" aria-current={current.startsWith("/templates/christmas") ? "page" : undefined}>Christmas</a>
-        <a href="/christmas-pack/" aria-current={current.startsWith("/christmas-pack") ? "page" : undefined}>Christmas pack</a>
-        <a href="/how-to-make-a-paper-squishy/" aria-current={current.startsWith("/how-to-make-a-paper-squishy") ? "page" : undefined}>How to make one</a>
+      <a class="logo" href={homeHref}>{siteConfig.name}</a>
+      <nav class="nav" aria-label={lang === "ko" ? "주요 메뉴" : "Primary"}>
+        {lang === "ko" ? (
+          <>
+            <a href={christmasHref} aria-current={current.includes("/templates/christmas") ? "page" : undefined}>크리스마스 도안</a>
+            <a href={packHref} aria-current={current.includes("/christmas-pack") ? "page" : undefined}>컴플리트 팩</a>
+            <a href={howToHref} aria-current={current.includes("/how-to-make-a-paper-squishy") ? "page" : undefined}>만드는 방법</a>
+          </>
+        ) : (
+          <>
+            <a href={christmasHref} aria-current={current.startsWith("/templates/christmas") ? "page" : undefined}>Christmas</a>
+            <a href={packHref} aria-current={current.startsWith("/christmas-pack") ? "page" : undefined}>Christmas pack</a>
+            <a href={howToHref} aria-current={current.startsWith("/how-to-make-a-paper-squishy") ? "page" : undefined}>How to make one</a>
+          </>
+        )}
+        <a class="lang-switch" href={alternate} lang={lang === "ko" ? "en" : "ko"}>
+          {lang === "ko" ? "English" : "한국어"}
+        </a>
       </nav>
     </header>
+    {showKoHint && lang === "en" ? (
+      <div class="lang-hint wrap" lang="ko">
+        <p>
+          한국어 페이지가 있어요.
+          <a href="/ko/">종이 스퀴시 도안 무료 다운로드 · 한국어로 보기</a>
+        </p>
+      </div>
+    ) : null}
     <main class="wrap">
       <slot />
     </main>
     <footer class="site-footer">
-      <p>
-        Free printable paper squishies for home and classroom use. Please do not
-        resell the files. This is a paper craft, not a foam toy. Grown-ups should
-        help with scissors, and stuffing should stay away from children under 3.
-      </p>
-      <p>
-        <a href="/christmas-pack/">Christmas Complete Pack</a>
-        ·
-        <a href="/terms/">Terms</a>
-        ·
-        <a href="/privacy/">Privacy</a>
-      </p>
+      {lang === "ko" ? (
+        <>
+          <p>
+            집과 교실에서 쓸 수 있는 무료 인쇄용 종이 스퀴시 도안입니다. 파일을
+            재판매하지 말아 주세요. 폼 장난감이 아니라 종이 공예예요. 가위질은
+            보호자와 함께, 충전재는 3세 미만 아이 곁에 두지 마세요.
+          </p>
+          <p>
+            <a href="/ko/christmas-pack/">크리스마스 컴플리트 팩</a>
+            ·
+            <a href="/terms/">이용약관</a>
+            ·
+            <a href="/privacy/">개인정보</a>
+            ·
+            <a href={alternate} lang="en">English</a>
+          </p>
+        </>
+      ) : (
+        <>
+          <p>
+            Free printable paper squishies for home and classroom use. Please do not
+            resell the files. This is a paper craft, not a foam toy. Grown-ups should
+            help with scissors, and stuffing should stay away from children under 3.
+          </p>
+          <p>
+            <a href="/christmas-pack/">Christmas Complete Pack</a>
+            ·
+            <a href="/terms/">Terms</a>
+            ·
+            <a href="/privacy/">Privacy</a>
+            ·
+            <a href={alternate} lang="ko">한국어</a>
+          </p>
+        </>
+      )}
       {siteConfig.contactEmail ? (
         <p>
-          Contact:{" "}
+          {lang === "ko" ? "문의: " : "Contact: "}
           <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>
         </p>
       ) : null}
       <p>© {new Date().getFullYear()} {siteConfig.name}</p>
     </footer>
+    <DownloadPrompt lang={lang} />
     <Analytics />
   </body>
 </html>

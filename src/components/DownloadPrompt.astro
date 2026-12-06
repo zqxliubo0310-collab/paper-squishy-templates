@@ -1,0 +1,115 @@
+---
+interface Props {
+  lang?: "en" | "ko";
+}
+const { lang = "en" } = Astro.props;
+---
+
+<div
+  id="download-prompt"
+  class="download-prompt"
+  hidden
+  data-lang={lang}
+  role="dialog"
+  aria-live="polite"
+  aria-label={lang === "ko" ? "다운로드 안내" : "Download tip"}
+>
+  <button type="button" class="download-prompt-close" aria-label={lang === "ko" ? "닫기" : "Close"}>&times;</button>
+  <div class="download-prompt-body">
+    <p class="download-prompt-title" id="download-prompt-title"></p>
+    <p id="download-prompt-upsell" hidden></p>
+    <p id="download-prompt-share"></p>
+    <div class="btn-row" id="download-prompt-actions"></div>
+  </div>
+</div>
+
+<script>
+  const namesEn: Record<string, string> = {
+    "christmas-tree": "Christmas Tree",
+    "gingerbread-cookie": "Gingerbread Cookie",
+    snowman: "Snowman",
+    "candy-cane": "Candy Cane",
+    "christmas-butter": "Christmas Butter",
+  };
+  const namesKo: Record<string, string> = {
+    "christmas-tree": "크리스마스 트리",
+    "gingerbread-cookie": "진저브레드 쿠키",
+    snowman: "눈사람",
+    "candy-cane": "캔디케인",
+    "christmas-butter": "크리스마스 버터",
+  };
+
+  function parseDownload(href: string): { slug: string; mode: string; paper: string } | null {
+    try {
+      const url = new URL(href, window.location.origin);
+      const m = url.pathname.match(
+        /\/downloads\/([^/]+)\/\1-(color|coloring)-(a4|letter)\.pdf$/i,
+      );
+      if (!m) return null;
+      return { slug: m[1], mode: m[2].toLowerCase(), paper: m[3].toLowerCase() };
+    } catch {
+      return null;
+    }
+  }
+
+  function showPrompt(info: { slug: string; mode: string; paper: string }) {
+    const root = document.getElementById("download-prompt");
+    if (!root) return;
+    const lang = root.getAttribute("data-lang") === "ko" ? "ko" : "en";
+    const titleEl = document.getElementById("download-prompt-title");
+    const upsellEl = document.getElementById("download-prompt-upsell");
+    const shareEl = document.getElementById("download-prompt-share");
+    const actions = document.getElementById("download-prompt-actions");
+    if (!titleEl || !upsellEl || !shareEl || !actions) return;
+
+    const name = lang === "ko" ? namesKo[info.slug] || info.slug : namesEn[info.slug] || info.slug;
+    const packHref = lang === "ko" ? "/ko/christmas-pack/" : "/christmas-pack/";
+    const isColorA4 = info.mode === "color" && info.paper === "a4";
+
+    if (lang === "ko") {
+      titleEl.textContent = `${name} PDF 다운로드가 시작됐어요.`;
+      if (isColorA4) {
+        upsellEl.hidden = false;
+        upsellEl.textContent =
+          `${name} 도안이 마음에 드셨나요? $9.99에 진저브레드 하우스·핫코코아·펭귄을 포함한 크리스마스 만들기 도안 20종을 더 받을 수 있어요.`;
+      } else {
+        upsellEl.hidden = true;
+        upsellEl.textContent = "";
+      }
+      shareEl.textContent =
+        "완성작을 네이버 블로그나 Instagram에 올려 주세요. 추천 해시태그: #종이스퀴시 #종이스퀴시도안 #프린트놀이도안 #크리스마스만들기도안";
+      actions.innerHTML = `<a class="btn btn-primary" href="${packHref}">컴플리트 팩 보기 · $9.99</a>`;
+    } else {
+      titleEl.textContent = `Your ${name} PDF download should be starting.`;
+      if (isColorA4) {
+        upsellEl.hidden = false;
+        upsellEl.textContent =
+          `Liked the ${name}? For $9.99 you unlock 20 more Christmas designs, including a gingerbread house, hot cocoa mug, and holiday penguin.`;
+      } else {
+        upsellEl.hidden = true;
+        upsellEl.textContent = "";
+      }
+      shareEl.textContent =
+        "Share your finished piece on Naver Blog or Instagram. Suggested hashtags: #papersquishy #papersquishytemplates #printandplay #christmascraft";
+      actions.innerHTML = `<a class="btn btn-primary" href="${packHref}">See the Christmas pack — $9.99</a>`;
+    }
+
+    root.hidden = false;
+  }
+
+  document.addEventListener("click", (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const link = target.closest("a");
+    if (!(link instanceof HTMLAnchorElement)) return;
+    const info = parseDownload(link.href);
+    if (!info) return;
+    // Non-blocking: do not preventDefault; let the download proceed.
+    window.setTimeout(() => showPrompt(info), 120);
+  });
+
+  document.querySelector(".download-prompt-close")?.addEventListener("click", () => {
+    const root = document.getElementById("download-prompt");
+    if (root) root.hidden = true;
+  });
+</script>

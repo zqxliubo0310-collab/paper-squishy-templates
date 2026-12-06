@@ -1,0 +1,194 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { siteConfig, absoluteUrl } from "../../config";
+import { templates, templatePath } from "../../data/templates";
+import { PACK_PRICE_USD } from "../../data/christmas-pack";
+
+const title = "종이 스퀴시 도안 무료 다운로드 | 크리스마스 만들기 · 프린트 놀이 도안";
+const description =
+  "종이 스퀴시 도안 무료 다운로드. 크리스마스 만들기 도안 5종을 가입 없이 바로 받으세요. 프린트 놀이 도안 · 색칠용·컬러 PDF · A4/Letter.";
+const howToUrl = absoluteUrl("/ko/how-to-make-a-paper-squishy/");
+
+const faqs = [
+  {
+    q: "종이 스퀴시가 뭔가요?",
+    a: "같은 모양의 종이 두 장을 테이프로 붙이고, 안에 솜을 살짝 넣어 말랑하게 만든 종이 공예예요. 폼 장난감이 아닙니다.",
+  },
+  {
+    q: "종이 스퀴시 도안 무료 다운로드는 어디서 하나요?",
+    a: "이 사이트에서 크리스마스 만들기 도안 5종(트리, 진저브레드 쿠키, 눈사람, 캔디케인, 크리스마스 버터)을 무료로 받을 수 있어요. 앞·뒷면, 컬러본·색칠본, A4·US Letter PDF가 포함되며 가입·이메일이 필요 없습니다.",
+  },
+  {
+    q: "어떻게 만드나요?",
+    a: `PDF를 실제 크기(100%)로 인쇄하고, 앞뒤를 오려 테이프로 붙인 뒤 솜을 살짝 넣고 틈을 막으면 됩니다. 자세한 순서는 튜토리얼을 보세요: ${howToUrl}`,
+  },
+  {
+    q: "크리스마스 컴플리트 팩 가격은?",
+    a: `추가로 20종의 크리스마스 만들기 도안을 한 번 $${PACK_PRICE_USD} USD에 받을 수 있어요. 위의 무료 5종은 그대로 무료입니다.`,
+  },
+];
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    inLanguage: "ko",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.q,
+      acceptedAnswer: { "@type": "Answer", text: faq.a },
+    })),
+  },
+];
+
+const linkify = (text: string) =>
+  text.replace(/(https:\/\/[^\s]+)/g, '<a href="$1">$1</a>');
+---
+
+<BaseLayout title={title} description={description} path="/ko/" jsonLd={jsonLd} lang="ko" ogTitle={title} ogDescription={description}>
+  <section class="hero">
+    <span class="kicker">무료 프린트 놀이 도안</span>
+    <h1>종이 스퀴시 도안 무료 다운로드</h1>
+    <div class="lede answer-lede">
+      <p>
+        종이 스퀴시(페이퍼 스퀴시)는 같은 모양의 종이 두 장을 테이프로 붙이고,
+        안에 솜을 살짝 넣어 말랑하게 만든 종이 공예예요.
+      </p>
+      <p>
+        <strong>크리스마스 만들기 도안 5종</strong>을 무료로 받을 수 있어요.
+        트리, 진저브레드 쿠키, 눈사람, 캔디케인, 크리스마스 버터.
+        각 도안은 앞·뒷면, 컬러본·색칠본, A4·US Letter PDF를 포함합니다.
+        회원가입·이메일 없이 바로 다운로드하세요.
+      </p>
+      <p>
+        더 많은 도안이 필요하면 크리스마스 컴플리트 팩(${PACK_PRICE_USD} USD, 20종 추가)을
+        한 번만 결제하면 됩니다. 무료 5종은 그대로 무료예요.
+      </p>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="/ko/templates/christmas/">크리스마스 만들기 도안 보기</a>
+      <a class="btn btn-ghost" href="/ko/christmas-pack/">컴플리트 팩 · ${PACK_PRICE_USD}</a>
+      <a class="btn btn-ghost" href="/ko/how-to-make-a-paper-squishy/">만드는 방법</a>
+    </div>
+  </section>
+
+  <section class="faq section" aria-labelledby="quick-answers-ko">
+    <h2 id="quick-answers-ko">빠른 답변</h2>
+    {faqs.map((faq) => (
+      <details>
+        <summary>{faq.q}</summary>
+        <p set:html={linkify(faq.a)} />
+      </details>
+    ))}
+  </section>
+
+  <section class="section">
+    <h2>무료 도안과 컴플리트 팩</h2>
+    <p class="pack-collage-note">
+      아래는 컴플리트 팩 20종의 워터마크 미리보기예요. 결제 후 받는 PDF에는 워터마크가 없습니다.
+    </p>
+    <div class="preview-panel pack-overview">
+      <img
+        src="/images/pack-previews/pack-overview.png"
+        alt="크리스마스 컴플리트 팩 20종 미리보기 콜라주"
+        width="1600"
+        height="1280"
+      />
+    </div>
+    <div class="compare-wrap">
+      <table class="compare">
+        <caption>무료와 컴플리트 팩 비교</caption>
+        <thead>
+          <tr>
+            <th scope="col"></th>
+            <th scope="col">무료 크리스마스 도안</th>
+            <th scope="col">크리스마스 컴플리트 팩</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">가격</th>
+            <td data-label="무료 크리스마스 도안">무료</td>
+            <td data-label="크리스마스 컴플리트 팩">${PACK_PRICE_USD} USD, 1회</td>
+          </tr>
+          <tr>
+            <th scope="row">디자인</th>
+            <td data-label="무료 크리스마스 도안">5종: 트리, 진저브레드 쿠키, 눈사람, 캔디케인, 크리스마스 버터</td>
+            <td data-label="크리스마스 컴플리트 팩">추가 20종 (양말, 순록, 핫코코아, 진저브레드 하우스, 펭귄 등)</td>
+          </tr>
+          <tr>
+            <th scope="row">파일</th>
+            <td data-label="무료 크리스마스 도안">앞·뒷면, 컬러·색칠, A4·US Letter</td>
+            <td data-label="크리스마스 컴플리트 팩">같은 구성</td>
+          </tr>
+          <tr>
+            <th scope="row">가입</th>
+            <td data-label="무료 크리스마스 도안">없음</td>
+            <td data-label="크리스마스 컴플리트 팩">이 사이트 계정 없음</td>
+          </tr>
+          <tr>
+            <th scope="row">용도</th>
+            <td data-label="무료 크리스마스 도안">개인·가족·교실. 파일 재판매 금지.</td>
+            <td data-label="크리스마스 컴플리트 팩">개인·가족·교실. 파일 재판매 금지.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="free-downloads">
+    <h2>크리스마스 만들기 도안 · 무료</h2>
+    <p class="meta-line">종이 스퀴시 도안 무료 다운로드 · 프린트 놀이 도안</p>
+    <div class="grid">
+      {templates.map((item) => (
+        <article class="card">
+          <a class="card-link" href={`/ko${templatePath(item.slug)}`}>
+            <div class="card-art">
+              <img
+                src={`/images/previews/${item.slug}.png`}
+                alt={`${item.nameKo} 종이 스퀴시 도안 미리보기`}
+                width="600"
+                height="450"
+              />
+            </div>
+            <div class="card-body">
+              <h3>{item.nameKo}</h3>
+              <p>{item.shortKo}</p>
+            </div>
+          </a>
+          <div class="card-downloads">
+            <p class="card-downloads-label">무료 PDF 다운로드</p>
+            <a href={`/downloads/${item.slug}/${item.slug}-color-a4.pdf`}>컬러 PDF · A4</a>
+            <a href={`/downloads/${item.slug}/${item.slug}-coloring-a4.pdf`}>색칠용 PDF · A4</a>
+            <a href={`/downloads/${item.slug}/${item.slug}-color-letter.pdf`}>컬러 PDF · US Letter</a>
+            <a href={`/downloads/${item.slug}/${item.slug}-coloring-letter.pdf`}>색칠용 PDF · US Letter</a>
+          </div>
+        </article>
+      ))}
+    </div>
+    <p class="pack-link"><a href="/ko/christmas-pack/">더 많은 도안이 필요하면? 컴플리트 팩에서 20종을 ${PACK_PRICE_USD}에 받을 수 있어요.</a></p>
+  </section>
+
+  <section class="section pack-promo">
+    <span class="kicker">유료 팩</span>
+    <h2>크리스마스 컴플리트 팩</h2>
+    <p>
+      무료 5종에 더해, 오리지널 크리스마스 만들기 도안 20종을 한 번 ${PACK_PRICE_USD} USD에
+      받을 수 있어요.
+    </p>
+    <a class="btn btn-primary" href="/ko/christmas-pack/">팩 내용 보기</a>
+  </section>
+
+  <section class="section">
+    <h2>만드는 순서</h2>
+    <div class="steps">
+      <ol>
+        <li>PDF를 실제 크기(100%)로 인쇄하세요. 「페이지에 맞춤」은 끄세요.</li>
+        <li>색칠용을 골랐다면 색칠한 뒤, 앞면과 뒷면을 오려 주세요.</li>
+        <li>그림이 바깥으로 오게 맞추고 테이프로 붙이되, 작은 틈을 남겨 두세요.</li>
+        <li>티슈·솜·깨끗한 비닐 조각을 살짝 넣고 틈을 막으면 완성이에요.</li>
+      </ol>
+      <p><a href="/ko/how-to-make-a-paper-squishy/">전체 튜토리얼과 인쇄 팁 보기</a></p>
+    </div>
+  </section>
+</BaseLayout>

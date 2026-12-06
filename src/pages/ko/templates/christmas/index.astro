@@ -1,0 +1,52 @@
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import { templates, templatePath } from "../../../../data/templates";
+import { PACK_PRICE_USD } from "../../../../data/christmas-pack";
+
+const title = "크리스마스 만들기 도안 | 종이 스퀴시 도안 무료 다운로드";
+const description =
+  "크리스마스 만들기 도안 5종을 무료로 받으세요. 종이 스퀴시 도안 무료 다운로드 · 프린트 놀이 도안 · 컬러·색칠 PDF · A4/Letter.";
+---
+
+<BaseLayout title={title} description={description} path="/ko/templates/christmas/" lang="ko" ogTitle={title} ogDescription={description}>
+  <p class="crumb"><a href="/ko/">홈</a> / 크리스마스</p>
+  <span class="kicker">홀리데이 세트</span>
+  <h1>크리스마스 만들기 도안 · 무료</h1>
+  <p class="lede">
+    집에서 바로 인쇄하는 오리지널 도안 5종입니다. 각 도안은 앞·뒷면, 컬러본과
+    색칠본, A4·US Letter PDF를 포함해요. 종이 스퀴시 도안 무료 다운로드,
+    가입 없이 가능합니다.
+  </p>
+  <p>
+    트리, 진저브레드 쿠키, 눈사람, 캔디케인, 크리스마스 버터.
+    더 많은 프린트 놀이 도안이 필요하면 컴플리트 팩(${PACK_PRICE_USD} USD, 20종)을
+    한 번만 결제하세요.
+  </p>
+  <aside class="pack-promo">
+    <span class="kicker">유료 팩</span>
+    <h2>크리스마스 컴플리트 팩</h2>
+    <p>
+      무료 5종 외에 크리스마스 만들기 도안 20종을 ${PACK_PRICE_USD} USD에 받을 수 있어요.
+      결제 확인 후 감사 페이지에서 ZIP을 바로 받습니다.
+    </p>
+    <a class="btn btn-primary" href="/ko/christmas-pack/">팩 보기</a>
+  </aside>
+  <div class="grid">
+    {templates.map((item) => (
+      <a class="card" href={`/ko${templatePath(item.slug)}`}>
+        <div class="card-art">
+          <img
+            src={`/images/previews/${item.slug}.png`}
+            alt={`${item.nameKo} 종이 스퀴시 도안`}
+            width="600"
+            height="450"
+          />
+        </div>
+        <div class="card-body">
+          <h2>{item.nameKo}</h2>
+          <p>{item.shortKo}</p>
+        </div>
+      </a>
+    ))}
+  </div>
+</BaseLayout>

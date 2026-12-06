@@ -1,16 +1,8 @@
 import type { APIRoute } from "astro";
-import { templates, templatePath } from "../data/templates";
 import { absoluteUrl } from "../config";
+import { indexedPathsEn, indexedPathsKo } from "../lib/i18n";
 
-const pages = [
-  "/",
-  "/templates/christmas/",
-  "/christmas-pack/",
-  "/how-to-make-a-paper-squishy/",
-  "/terms/",
-  "/privacy/",
-  ...templates.map((item) => templatePath(item.slug)),
-];
+const pages = [...indexedPathsEn, ...indexedPathsKo];
 
 export const GET: APIRoute = () => {
   const body = `<?xml version="1.0" encoding="UTF-8"?>
