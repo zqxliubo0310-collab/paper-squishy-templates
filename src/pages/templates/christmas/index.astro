@@ -34,20 +34,29 @@ const description =
   </aside>
   <div class="grid">
     {templates.map((item) => (
-      <a class="card" href={templatePath(item.slug)}>
-        <div class="card-art">
-          <img
-            src={`/images/previews/${item.slug}.png`}
-            alt={`${item.name} paper squishy template, front and back`}
-            width="600"
-            height="450"
-          />
+      <article class="card">
+        <a class="card-link" href={templatePath(item.slug)}>
+          <div class="card-art">
+            <img
+              src={`/images/previews/${item.slug}.png`}
+              alt={`${item.name} paper squishy template, front and back`}
+              width="600"
+              height="450"
+            />
+          </div>
+          <div class="card-body">
+            <h2>{item.name}</h2>
+            <p>{item.short}</p>
+          </div>
+        </a>
+        <div class="card-downloads">
+          <p class="card-downloads-label">Free PDF download</p>
+          <a href={`/downloads/${item.slug}/${item.slug}-color-a4.pdf`}>Color PDF · A4</a>
+          <a href={`/downloads/${item.slug}/${item.slug}-coloring-a4.pdf`}>Coloring PDF · A4</a>
+          <a href={`/downloads/${item.slug}/${item.slug}-color-letter.pdf`}>Color PDF · US Letter</a>
+          <a href={`/downloads/${item.slug}/${item.slug}-coloring-letter.pdf`}>Coloring PDF · US Letter</a>
         </div>
-        <div class="card-body">
-          <h2>{item.name}</h2>
-          <p>{item.short}</p>
-        </div>
-      </a>
+      </article>
     ))}
   </div>
 </BaseLayout>
