@@ -33,20 +33,29 @@ const description =
   </aside>
   <div class="grid">
     {templates.map((item) => (
-      <a class="card" href={`/ko${templatePath(item.slug)}`}>
-        <div class="card-art">
-          <img
-            src={`/images/previews/${item.slug}.png`}
-            alt={`${item.nameKo} 종이 스퀴시 도안`}
-            width="600"
-            height="450"
-          />
+      <article class="card">
+        <a class="card-link" href={`/ko${templatePath(item.slug)}`}>
+          <div class="card-art">
+            <img
+              src={`/images/previews/${item.slug}.png`}
+              alt={`${item.nameKo} 종이 스퀴시 도안`}
+              width="600"
+              height="450"
+            />
+          </div>
+          <div class="card-body">
+            <h2>{item.nameKo}</h2>
+            <p>{item.shortKo}</p>
+          </div>
+        </a>
+        <div class="card-downloads">
+          <p class="card-downloads-label">무료 PDF 다운로드</p>
+          <a href={`/downloads/${item.slug}/${item.slug}-color-a4.pdf`}>A4 컬러 도안</a>
+          <a href={`/downloads/${item.slug}/${item.slug}-coloring-a4.pdf`}>A4 색칠 도안</a>
+          <a href={`/downloads/${item.slug}/${item.slug}-color-letter.pdf`}>US Letter 컬러 도안</a>
+          <a href={`/downloads/${item.slug}/${item.slug}-coloring-letter.pdf`}>US Letter 색칠 도안</a>
         </div>
-        <div class="card-body">
-          <h2>{item.nameKo}</h2>
-          <p>{item.shortKo}</p>
-        </div>
-      </a>
+      </article>
     ))}
   </div>
 </BaseLayout>
