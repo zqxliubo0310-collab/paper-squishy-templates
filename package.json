@@ -9,7 +9,7 @@
     "preview": "astro preview",
     "generate": "node scripts/generate-pdfs.mjs",
     "generate:paid": "node scripts/generate-paid-pack.mjs",
-    "test": "tsx --test src/lib/payment/*.test.ts"
+    "test": "tsx --test src/lib/payment/*.test.ts src/lib/geo-homepage-redirect.test.ts"
   },
   "dependencies": {
     "@astrojs/vercel": "^9.0.5",
