@@ -40,6 +40,14 @@ export function normalizePath(path: string): string {
   return withSlash.endsWith("/") ? withSlash : `${withSlash}/`;
 }
 
+/** Query flag so the English/Korean homepage switcher is not bounced by geo redirect. */
+export function languageSwitchHref(path: string): string {
+  const normalized = normalizePath(path);
+  if (normalized === "/") return "/?lang=en";
+  if (normalized === "/ko/") return "/ko/?lang=ko";
+  return normalized;
+}
+
 export function hasKoreanCounterpart(path: string): boolean {
   return bilingualExact.has(normalizePath(path));
 }

@@ -1,7 +1,7 @@
 ---
 import Analytics from "@vercel/analytics/astro";
 import { siteConfig, absoluteUrl } from "../config";
-import { counterpartPath, hasKoreanCounterpart, hreflangLinks, isKoreanPath, type SiteLang } from "../lib/i18n";
+import { counterpartPath, hasKoreanCounterpart, hreflangLinks, isKoreanPath, languageSwitchHref, type SiteLang } from "../lib/i18n";
 import DownloadPrompt from "../components/DownloadPrompt.astro";
 import "../styles/global.css";
 
@@ -45,6 +45,7 @@ const alternate = hasKoreanCounterpart(path)
   : lang === "ko"
     ? "/"
     : "/ko/";
+const switchHref = languageSwitchHref(alternate);
 const alts = hreflangLinks(path);
 const homeHref = lang === "ko" ? "/ko/" : "/";
 const christmasHref = lang === "ko" ? "/ko/templates/christmas/" : "/templates/christmas/";
@@ -93,7 +94,7 @@ const howToHref = lang === "ko" ? "/ko/how-to-make-a-paper-squishy/" : "/how-to-
             <a href={howToHref} aria-current={current.startsWith("/how-to-make-a-paper-squishy") ? "page" : undefined}>How to make one</a>
           </>
         )}
-        <a class="lang-switch" href={alternate} lang={lang === "ko" ? "en" : "ko"}>
+        <a class="lang-switch" href={switchHref} lang={lang === "ko" ? "en" : "ko"}>
           {lang === "ko" ? "English" : "한국어"}
         </a>
       </nav>
@@ -124,7 +125,7 @@ const howToHref = lang === "ko" ? "/ko/how-to-make-a-paper-squishy/" : "/how-to-
             ·
             <a href="/privacy/">개인정보</a>
             ·
-            <a href={alternate} lang="en">English</a>
+            <a href={switchHref} lang="en">English</a>
           </p>
         </>
       ) : (
@@ -141,7 +142,7 @@ const howToHref = lang === "ko" ? "/ko/how-to-make-a-paper-squishy/" : "/how-to-
             ·
             <a href="/privacy/">Privacy</a>
             ·
-            <a href={alternate} lang="ko">한국어</a>
+            <a href={switchHref} lang="ko">한국어</a>
           </p>
         </>
       )}
