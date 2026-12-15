@@ -3,9 +3,9 @@ import BaseLayout from "../../../../layouts/BaseLayout.astro";
 import { templates, templatePath } from "../../../../data/templates";
 import { PACK_PRICE_USD } from "../../../../data/christmas-pack";
 
-const title = "크리스마스 만들기 도안 | 종이 스퀴시 도안 무료 다운로드";
+const title = "크리스마스 트리·눈사람 스퀴시 만들기 무료 도안 모음 (A4 PDF 다운로드)";
 const description =
-  "크리스마스 만들기 도안 5종을 무료로 받으세요. 종이 스퀴시 도안 무료 다운로드 · 프린트 놀이 도안 · 컬러·색칠 PDF · A4/Letter.";
+  "크리스마스 트리 스퀴시 도안부터 눈사람, 지팡이 사탕, 진저브레드 쿠키까지 무료 크리스마스 스퀴시 만들기 도안 5종을 한곳에서 받아보세요. 앞뒷면이 딱 맞는 A4 컬러·색칠용 PDF 파일입니다.";
 ---
 
 <BaseLayout title={title} description={description} path="/ko/templates/christmas/" lang="ko" ogTitle={title} ogDescription={description}>
@@ -38,7 +38,7 @@ const description =
           <div class="card-art">
             <img
               src={`/images/previews/${item.slug}.png`}
-              alt={`${item.nameKo} 종이 스퀴시 도안`}
+              alt={item.slug === "christmas-tree" ? "크리스마스 트리 스퀴시 만들기 무료 도안 앞뒷면 A4" : `${item.nameKo} 종이 스퀴시 도안`}
               width="600"
               height="450"
             />
