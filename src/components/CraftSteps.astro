@@ -1,14 +1,46 @@
 ---
 import { craftSteps } from "../data/craft";
 import type { SiteLang } from "../lib/i18n";
-interface Props { lang?: SiteLang; }
-const { lang = "en" } = Astro.props;
+interface Props { lang?: SiteLang; compact?: boolean; }
+const { lang = "en", compact = false } = Astro.props;
+
+// Homepage version: a phrase per step. The full paragraphs stay on the
+// how-to and detail pages, and in the HowTo schema.
+const short: Record<SiteLang, string[]> = {
+  en: [
+    "Print at 100%",
+    "Color page 2",
+    "Cover with clear tape",
+    "Cut front & back",
+    "Tape edges, leave a gap",
+    "Stuff loosely, seal",
+  ],
+  ko: [
+    "100%로 인쇄",
+    "2페이지 색칠",
+    "투명 테이프 붙이기",
+    "앞뒤 오리기",
+    "가장자리 붙이고 틈 남기기",
+    "느슨하게 채우고 막기",
+  ],
+};
 ---
-<ol class="craft-steps">
-  {craftSteps[lang].map((step, i) => (
-    <li>
-      <span class="step-num" aria-hidden="true">{i + 1}</span>
-      <div><h3>{step.name}</h3><p>{step.text}</p></div>
-    </li>
-  ))}
-</ol>
+{compact ? (
+  <ol class="craft-steps craft-steps-short">
+    {short[lang].map((step, i) => (
+      <li>
+        <span class="step-num" aria-hidden="true">{i + 1}</span>
+        <span class="step-phrase">{step}</span>
+      </li>
+    ))}
+  </ol>
+) : (
+  <ol class="craft-steps">
+    {craftSteps[lang].map((step, i) => (
+      <li>
+        <span class="step-num" aria-hidden="true">{i + 1}</span>
+        <div><h3>{step.name}</h3><p>{step.text}</p></div>
+      </li>
+    ))}
+  </ol>
+)}

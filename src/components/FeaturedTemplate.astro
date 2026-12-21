@@ -1,0 +1,55 @@
+---
+import {
+  featuredTemplate, templatePath, templatePdf, templateArt, formatSizeCm,
+} from "../data/templates";
+import type { SiteLang } from "../lib/i18n";
+
+/**
+ * The Christmas butter leads the homepage, and the art does the talking:
+ * big color and coloring previews, the name, one download button, one line
+ * of specs. Size explanations, difficulty and making tips live on the
+ * template's own page, where someone who already wants it will read them.
+ * The homepage doesn't repeat them.
+ */
+interface Props { lang?: SiteLang; }
+const { lang = "en" } = Astro.props;
+const ko = lang === "ko";
+const item = featuredTemplate();
+const name = ko ? item.nameKo : item.name;
+const mainPaper = ko ? "a4" : "letter";
+const otherPaper = ko ? "letter" : "a4";
+const paperLabel = (p: string) => (p === "a4" ? "A4" : "US Letter");
+const mainSize = ko ? item.sizeA4 : item.sizeLetter;
+const href = ko ? `/ko${templatePath(item.slug)}` : templatePath(item.slug);
+---
+
+<section class="featured" style={`--accent:${item.accent}`} aria-labelledby="featured-heading">
+  <div class="featured-art">
+    <figure>
+      <img
+        src={templateArt(item.slug, "color")}
+        alt={ko ? `${name} 종이 스퀴시 컬러 도안 앞면` : `${name} paper squishy template in color, front`}
+        width="480" height="300" fetchpriority="high"
+      />
+      <figcaption>{ko ? "컬러" : "Color"}</figcaption>
+    </figure>
+    <figure class="is-line">
+      <img
+        src={templateArt(item.slug, "coloring")}
+        alt={ko ? `${name} 색칠용 흑백 윤곽선 도안` : `${name} black and white coloring version`}
+        width="480" height="300"
+      />
+      <figcaption>{ko ? "색칠용" : "Color it in"}</figcaption>
+    </figure>
+  </div>
+
+  <h2 id="featured-heading"><a href={href}>{name}</a></h2>
+  <a class="btn btn-primary btn-big featured-btn" href={templatePdf(item.slug, mainPaper)} download>
+    {ko ? "무료 PDF 받기" : "Download free PDF"}
+  </a>
+  <p class="featured-spec">
+    {ko
+      ? <>2페이지 · 컬러 + 색칠용 · {formatSizeCm(mainSize)} · {paperLabel(mainPaper)} · <a href={templatePdf(item.slug, otherPaper)} download>{paperLabel(otherPaper)}</a></>
+      : <>2 pages · color + coloring · {formatSizeCm(mainSize)} · {paperLabel(mainPaper)} · <a href={templatePdf(item.slug, otherPaper)} download>{paperLabel(otherPaper)}</a></>}
+  </p>
+</section>

@@ -4,8 +4,10 @@ import {
 } from "../data/templates";
 import type { SiteLang } from "../lib/i18n";
 
-interface Props { item: Template; lang?: SiteLang; }
-const { item, lang = "en" } = Astro.props;
+interface Props { item: Template; lang?: SiteLang; compact?: boolean; }
+// Compact is the homepage card: art, name, button, one line of specs.
+// Descriptions and difficulty stay on the category and detail pages.
+const { item, lang = "en", compact = false } = Astro.props;
 const ko = lang === "ko";
 // Readers on the English pages mostly have Letter in the printer, Korean
 // readers have A4. The other size stays one small link away.
@@ -34,11 +36,15 @@ const paperLabel = (p: string) => (p === "a4" ? "A4" : "US Letter");
     </div>
     <div class="card-body">
       <h3>{name}</h3>
-      <p>{ko ? item.shortKo : item.short}</p>
-      <p class="card-facts">
-        <span>{ko ? "완성" : "Finished"} {formatSizeCm(ko ? item.sizeA4 : item.sizeLetter)}</span>
-        <span>{ko ? item.difficultyKo : item.difficulty}</span>
-      </p>
+      {!compact && (
+        <>
+          <p>{ko ? item.shortKo : item.short}</p>
+          <p class="card-facts">
+            <span>{ko ? "완성" : "Finished"} {formatSizeCm(ko ? item.sizeA4 : item.sizeLetter)}</span>
+            <span>{ko ? item.difficultyKo : item.difficulty}</span>
+          </p>
+        </>
+      )}
     </div>
   </a>
   <div class="card-download">

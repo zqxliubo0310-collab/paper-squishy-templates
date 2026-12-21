@@ -119,6 +119,28 @@ export function getTemplate(slug: string): Template | undefined {
   return templates.find((item) => item.slug === slug);
 }
 
+/**
+ * The site leads with the Christmas butter. That's an editorial choice, and
+ * the difficulty data backs the claim we actually make about it: a rounded
+ * rectangle is the easiest cut of the five, so it's the sensible first make.
+ * We have no download or sales numbers to call it the most popular, and the
+ * copy doesn't.
+ */
+export const FEATURED_SLUG = "christmas-butter";
+
+export const featuredTemplate = (): Template => getTemplate(FEATURED_SLUG)!;
+
+/** Featured first, everything else in its original order. */
+export function orderFeaturedFirst(items: Template[]): Template[] {
+  return [
+    ...items.filter((item) => item.slug === FEATURED_SLUG),
+    ...items.filter((item) => item.slug !== FEATURED_SLUG),
+  ];
+}
+
+export const otherTemplates = (): Template[] =>
+  templates.filter((item) => item.slug !== FEATURED_SLUG);
+
 export function relatedTemplates(slug: string, limit = 4): Template[] {
   return templates.filter((item) => item.slug !== slug).slice(0, limit);
 }

@@ -803,3 +803,64 @@ table.compare tbody th {
   .dual-preview img { height: 8.5rem; }
   .detail-art-pair img { height: 9rem; }
 }
+
+/* --- Minimal homepage ------------------------------------------------------
+   Title, one sentence, the butter, one button. Explanations live on the
+   detail pages; the homepage shows the art and gets out of the way.
+   Scoped with :has(.home-minimal) so no other page changes. */
+body:has(.home-minimal) .lang-hint { display: none; } /* nav has 한국어 */
+.hero-minimal { text-align: center; padding: 1.6rem 0 1.3rem; }
+.hero-minimal h1 { font-size: clamp(1.9rem, 4.5vw, 2.9rem); margin: 0 0 .45rem; }
+.hero-minimal .lede { margin: 0 auto; font-size: 1.08rem; max-width: 52rem; }
+
+.featured { text-align: center; margin: 0 0 2.6rem; }
+.featured-art { display: grid; gap: .8rem; }
+@media (min-width: 700px) { .featured-art { grid-template-columns: 1fr 1fr; gap: 1rem; } }
+.featured-art figure {
+  margin: 0; background: #f8f1e4; border: 1px solid var(--line);
+  border-radius: calc(var(--radius) + .3rem); box-shadow: var(--shadow);
+  padding: 1rem 1rem .7rem;
+}
+.featured-art figure.is-line { background: #fff; }
+.featured-art img { width: 100%; height: auto; }
+.featured-art figcaption {
+  font-size: .74rem; font-weight: 750; letter-spacing: .07em;
+  text-transform: uppercase; color: var(--muted); margin-top: .4rem;
+}
+.featured h2 { font-size: 1.5rem; letter-spacing: -.03em; margin: 1.1rem 0 .7rem; }
+.featured h2 a { color: var(--ink); text-decoration: none; }
+.featured h2 a:hover { color: var(--pine); }
+.featured-btn { width: auto; min-width: min(22rem, 100%); font-size: 1.15rem; padding: 1.05rem 2rem; }
+.featured-spec { color: var(--muted); font-size: .92rem; margin: .65rem 0 0; }
+.featured-spec a { font-weight: 700; }
+
+/* Short steps: number + phrase */
+.craft-steps-short { gap: .6rem; }
+@media (min-width: 700px) { .craft-steps-short { grid-template-columns: repeat(3, 1fr); } }
+.craft-steps-short li { align-items: center; padding: .8rem 1rem; }
+.step-phrase { font-weight: 700; letter-spacing: -.015em; }
+
+.home-minimal .section-title { margin-bottom: .9rem; }
+.home-minimal .faq { font-size: .97rem; }
+.home-fineprint { color: var(--muted); font-size: .88rem; margin: 1.6rem 0 0; }
+
+@media (max-width: 699px) {
+  /* The whole point: butter art and the button inside the first screen. */
+  body:has(.home-minimal) .site-header {
+    flex-direction: column; gap: .35rem; padding: .7rem 0 .55rem;
+  }
+  body:has(.home-minimal) .nav { justify-content: center; gap: .2rem .55rem; flex-wrap: nowrap; }
+  body:has(.home-minimal) .nav a { font-size: .79rem; white-space: nowrap; }
+  .hero-minimal { padding: .7rem 0 .9rem; }
+  .hero-minimal h1 { font-size: 1.72rem; line-height: 1.12; }
+  .hero-minimal .lede { font-size: .99rem; line-height: 1.4; }
+  .featured-art { gap: .55rem; }
+  .featured-art figure { padding: .55rem .55rem .4rem; }
+  .featured-art figcaption { margin-top: .2rem; font-size: .68rem; }
+  .featured h2 { font-size: 1.28rem; margin: .8rem 0 .55rem; }
+  .featured-btn { width: 100%; padding: .95rem 1.2rem; }
+  .featured-spec { font-size: .8rem; white-space: nowrap; }
+  .craft-steps-short { grid-template-columns: 1fr 1fr; }
+  .craft-steps-short li { padding: .7rem .75rem; gap: .55rem; }
+  .step-phrase { font-size: .92rem; }
+}
