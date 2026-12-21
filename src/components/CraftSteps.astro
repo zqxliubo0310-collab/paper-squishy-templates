@@ -1,0 +1,14 @@
+---
+import { craftSteps } from "../data/craft";
+import type { SiteLang } from "../lib/i18n";
+interface Props { lang?: SiteLang; }
+const { lang = "en" } = Astro.props;
+---
+<ol class="craft-steps">
+  {craftSteps[lang].map((step, i) => (
+    <li>
+      <span class="step-num" aria-hidden="true">{i + 1}</span>
+      <div><h3>{step.name}</h3><p>{step.text}</p></div>
+    </li>
+  ))}
+</ol>

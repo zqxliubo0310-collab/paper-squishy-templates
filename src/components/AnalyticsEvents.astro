@@ -1,0 +1,41 @@
+---
+// Download and checkout counters. Pageviews alone can't tell us whether anyone
+// actually printed a template, which is the number the next test hinges on.
+---
+<script>
+  import { track } from "@vercel/analytics";
+
+  const lang = document.body.dataset.siteLang || "en";
+
+  document.addEventListener("click", (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const link = target.closest("a");
+    if (!(link instanceof HTMLAnchorElement)) return;
+
+    const pdf = new URL(link.href, window.location.origin).pathname.match(
+      /^\/downloads\/([^/]+)\/\1-(?:(color|coloring)-)?(a4|letter)\.pdf$/i,
+    );
+    if (pdf) {
+      track("template_download", {
+        slug: pdf[1],
+        version: pdf[2]?.toLowerCase() || "two-page",
+        paper: pdf[3].toLowerCase(),
+        lang,
+        page: window.location.pathname,
+      });
+      return;
+    }
+    if (link.dataset.analytics) {
+      track(link.dataset.analytics, { lang, page: window.location.pathname });
+    }
+  });
+
+  // The checkout form itself is untouched; this only listens on the way past.
+  document.addEventListener("submit", (event) => {
+    const form = event.target;
+    if (form instanceof HTMLFormElement && form.action.includes("/api/checkout")) {
+      track("checkout_click", { lang, page: window.location.pathname });
+    }
+  });
+</script>

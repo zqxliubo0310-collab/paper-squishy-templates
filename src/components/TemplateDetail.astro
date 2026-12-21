@@ -1,0 +1,197 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import TemplateCard from "./TemplateCard.astro";
+import CraftSteps from "./CraftSteps.astro";
+import FaqList from "./FaqList.astro";
+import {
+  relatedTemplates, templatePath, templatePdf, templateArt,
+  formatSizeCm, formatSizeIn, type Template,
+} from "../data/templates";
+import { craftSteps, materials } from "../data/craft";
+import { PACK_PRICE_USD } from "../data/christmas-pack";
+import { absoluteUrl } from "../config";
+import type { SiteLang } from "../lib/i18n";
+
+interface Props { item: Template; lang: SiteLang; }
+const { item, lang } = Astro.props;
+const ko = lang === "ko";
+const name = ko ? item.nameKo : item.name;
+const path = ko ? `/ko${templatePath(item.slug)}` : templatePath(item.slug);
+const prefix = ko ? "/ko" : "";
+const mainPaper = ko ? "a4" : "letter";
+const otherPaper = ko ? "letter" : "a4";
+const paperLabel = (p: string) => (p === "a4" ? "A4" : "US Letter");
+const mainSize = ko ? item.sizeA4 : item.sizeLetter;
+
+// Titles stay exactly as they were. The Korean ones were tuned against real
+// Naver queries in the last round and the snowman page ranks, so this redesign
+// changes the page underneath them rather than gambling the ranking on new
+// wording.
+const title = ko
+  ? `${item.nameKo} 종이 스퀴시 도안 무료 다운로드 | 크리스마스 만들기 도안`
+  : `${item.name} Paper Squishy Template (Free Printable)`;
+const description = ko
+  ? `${item.shortKo} 종이 스퀴시 도안 무료 다운로드. 프린트 놀이 도안 · 앞·뒷면 · 컬러·색칠 2페이지 PDF · A4/Letter · 완성 ${formatSizeCm(item.sizeA4)}. 실제 크기(100%)로 인쇄하세요.`
+  : `Free ${item.name.toLowerCase()} paper squishy template, ${formatSizeCm(item.sizeLetter)} when finished. One two-page PDF with the color version and a black and white page to color in, in US Letter or A4.`;
+
+const faqs = ko
+  ? [
+      { q: `${name} 종이 스퀴시는 어떻게 만드나요?`,
+        a: `PDF를 실제 크기(100%)로 인쇄하고, 색칠용 페이지를 골랐다면 색칠한 뒤, 그림 위에 투명 포장 테이프를 붙이세요. 앞뒤를 오려 가장자리를 붙이고 틈을 남긴 다음, 비닐 조각이나 솜을 느슨하게 넣고 막으면 됩니다. ${item.tipKo}` },
+      { q: `완성하면 얼마나 큰가요?`,
+        a: `A4로 인쇄하면 한 조각이 ${formatSizeCm(item.sizeA4)}, US Letter로는 ${formatSizeCm(item.sizeLetter)}예요. 이건 PDF에 들어 있는 그림을 실제로 잰 값이라, 100%로 인쇄하시면 이 크기가 나옵니다. 충전재를 넣으면 도톰해지는 대신 가로세로는 아주 살짝 줄어들어요.` },
+      { q: `오리기 어려운 도안인가요?`,
+        a: `난이도는 「${item.difficultyKo}」 쪽입니다. 시간은 색칠을 하느냐에 따라 가장 많이 달라져요. 컬러 페이지를 쓰면 인쇄부터 완성까지 한 번 앉은 자리에서 끝나고, 색칠용을 고르면 색칠이 전체 시간의 대부분을 차지합니다.` },
+      { q: `흑백 색칠용 도안도 있나요?`,
+        a: `네. PDF 2페이지가 같은 그림의 윤곽선만 있는 색칠용이에요. 색칠용만 필요하시면 인쇄할 때 2페이지만 고르시면 됩니다.` },
+      { q: `앞뒤가 안 맞아요. 왜 그럴까요?`,
+        a: `거의 항상 인쇄 배율 문제예요. 실제 크기(100%)로 인쇄하고 「페이지에 맞춤」을 끄신 뒤, 프린터 용지에 맞는 파일을 쓰세요. 오리기 전에 페이지 아래 50 mm 눈금을 자로 재 보면 바로 알 수 있습니다.` },
+      { q: `교실에서 인쇄해 써도 되나요?`,
+        a: `네. 집·가족·교실에서 쓰는 무료 도안입니다. 반 전체에 나눠 주실 때는 파일 자체를 다른 곳에 올리기보다 이 페이지를 링크해 주시면 감사하겠어요. 재판매는 하지 말아 주세요.` },
+    ]
+  : [
+      { q: `How do I make a ${item.name.toLowerCase()} paper squishy?`,
+        a: `Print the PDF at 100%, color it first if you're using page 2, then cover the art with clear packing tape before you cut. Tape the front and back together, leave a gap, stuff it loosely and seal it. ${item.tip}` },
+      { q: `How big is the finished ${item.name.toLowerCase()} squishy?`,
+        a: `One cut-out piece measures ${formatSizeCm(item.sizeLetter)} (${formatSizeIn(item.sizeLetter)}) from the US Letter file, or ${formatSizeCm(item.sizeA4)} from the A4 file. Those are measurements of the artwork in the actual PDF, so that's what you'll get at 100%. Stuffing makes it puffy and pulls the width in very slightly.` },
+      { q: `Is this one hard to cut out?`,
+        a: `I'd call it ${item.difficulty.toLowerCase()}. How long it takes mostly depends on coloring: the color page is a single sitting from printing to squishing, while the coloring page takes as long as your child wants to spend on it.` },
+      { q: `Is there a black and white ${item.name.toLowerCase()} template?`,
+        a: `Yes, it's page 2 of the same PDF. The outlines are identical, so you can print just that page if you'd rather choose your own colors.` },
+      { q: `Why don't the front and back line up?`,
+        a: `It's almost always the print scale. Print at 100% / Actual size, turn off “Fit to page”, and use the file that matches the paper in your printer. The 50 mm bar at the bottom of the page will tell you straight away whether the printer shrank it.` },
+      { q: `Can I print this for my classroom?`,
+        a: `Yes. It's free for home, family, and classroom use, so print as many copies as your class needs. Please link to this page rather than re-uploading the file, and don't resell it.` },
+    ];
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: ko ? "홈" : "Home", item: absoluteUrl(ko ? "/ko/" : "/") },
+      { "@type": "ListItem", position: 2, name: ko ? "크리스마스" : "Christmas", item: absoluteUrl(`${prefix}/templates/christmas/`) },
+      { "@type": "ListItem", position: 3, name, item: absoluteUrl(path) },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    inLanguage: lang,
+    name: ko ? `${name} 종이 스퀴시 만드는 방법` : `How to make a ${item.name.toLowerCase()} paper squishy`,
+    description,
+    supply: materials[lang],
+    tool: ko ? ["프린터", "가위"] : ["Printer", "Scissors"],
+    step: craftSteps[lang].map((step, i) => ({
+      "@type": "HowToStep", position: i + 1, name: step.name, text: step.text,
+    })),
+    url: absoluteUrl(path),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    inLanguage: lang,
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question", name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  },
+];
+const related = relatedTemplates(item.slug);
+---
+
+<BaseLayout
+  title={title} description={description} path={path} jsonLd={jsonLd}
+  ogImage={`/images/previews/${item.slug}.png`} lang={lang}
+  ogTitle={ko ? title : undefined} ogDescription={ko ? description : undefined}
+>
+  <p class="crumb">
+    <a href={ko ? "/ko/" : "/"}>{ko ? "홈" : "Home"}</a> ›
+    <a href={`${prefix}/#free-downloads`}>{ko ? "도안" : "Templates"}</a> ›
+    <a href={`${prefix}/templates/christmas/`}>{ko ? "크리스마스" : "Christmas"}</a> ›
+    <span aria-current="page">{name}</span>
+  </p>
+
+  <div class="detail-top" style={`--accent:${item.accent}`}>
+    <div>
+      {ko && <span class="kicker">크리스마스 만들기 도안</span>}
+      <h1>{ko ? `${name} 종이 스퀴시 도안 무료 다운로드` : `${name} paper squishy template`}</h1>
+      <p class="lede">
+        {ko
+          ? `${item.shortKo} 앞·뒷면이 맞는 프린트 놀이 도안이고, PDF 한 파일에 컬러본과 색칠용이 함께 들어 있어요.`
+          : `${item.short} One free PDF holds both versions: color on page 1, outlines to color in on page 2.`}
+      </p>
+
+      <div class="download-box">
+        <a class="btn btn-primary btn-big" href={templatePdf(item.slug, mainPaper)} download>
+          {ko ? `무료 PDF 받기 · ${paperLabel(mainPaper)}` : `Download free PDF · ${paperLabel(mainPaper)}`}
+        </a>
+        <p class="download-meta">
+          {ko
+            ? <>2페이지 (컬러 + 색칠용) · 실제 크기 100%로 인쇄 · <a href={templatePdf(item.slug, otherPaper)} download>{paperLabel(otherPaper)} 파일</a></>
+            : <>2 pages, color + coloring · print at 100% / Actual size · <a href={templatePdf(item.slug, otherPaper)} download>{paperLabel(otherPaper)} file</a></>}
+        </p>
+        <dl class="fact-row">
+          <div><dt>{ko ? "완성 크기" : "Finished size"}</dt><dd>{formatSizeCm(mainSize)}{ko ? "" : ` (${formatSizeIn(mainSize)})`}</dd></div>
+          <div><dt>{ko ? "오리기 난이도" : "Cutting"}</dt><dd>{ko ? item.difficultyKo : item.difficulty}</dd></div>
+          <div><dt>{ko ? "준비물" : "You need"}</dt><dd>{ko ? "복사용지 · 투명 테이프 · 솜이나 비닐" : "Printer paper, clear tape, soft stuffing"}</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="detail-art">
+      {(["color", "coloring"] as const).map((mode) => (
+        <figure class={mode === "coloring" ? "is-line" : undefined}>
+          <div class="detail-art-pair">
+            <img src={templateArt(item.slug, mode, "front")} alt={ko ? `${name} ${mode === "color" ? "컬러" : "색칠용"} 앞면` : `${name} ${mode === "color" ? "in color" : "coloring version"}, front`} />
+            <img src={templateArt(item.slug, mode, "back")} alt={ko ? `${name} ${mode === "color" ? "컬러" : "색칠용"} 뒷면` : `${name} ${mode === "color" ? "in color" : "coloring version"}, back`} />
+          </div>
+          <figcaption>
+            {mode === "color"
+              ? (ko ? "1페이지 · 컬러 (앞·뒷면)" : "Page 1 · Color, front and back")
+              : (ko ? "2페이지 · 색칠용 윤곽선" : "Page 2 · Outlines to color in")}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+
+  <p class="print-note">
+    {ko
+      ? <><strong>실제 크기(100%)로 인쇄하세요.</strong> 「페이지에 맞춤」은 끄고, 오리기 전에 PDF 아래쪽 50 mm 눈금을 자로 확인하세요. 그 눈금이 맞으면 앞뒤도 맞습니다.</>
+      : <><strong>Print at 100% / Actual size</strong> and turn off “Fit to page”. Then check the 50 mm bar at the bottom of the PDF with a ruler. If that bar is right, the front and back will line up.</>}
+  </p>
+
+  <section class="section">
+    <h2>{ko ? `${name} 만드는 순서` : `How to make the ${item.name.toLowerCase()}`}</h2>
+    <CraftSteps lang={lang} />
+    <div class="split split-2">
+      <div class="materials">
+        <h2>{ko ? "준비물" : "What you need"}</h2>
+        <ul>{materials[lang].map((m) => <li>{m}</li>)}</ul>
+      </div>
+      <div class="materials">
+        <h2>{ko ? "이 도안에서 조심할 점" : "Worth knowing about this shape"}</h2>
+        <p>{ko ? item.tipKo : item.tip}</p>
+        <p><a href={`${prefix}/how-to-make-a-paper-squishy/`}>{ko ? "전체 튜토리얼과 충전재 비교 보기" : "Read the full guide, including which stuffing feels best"}</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq section">
+    <h2>{ko ? "보호자·선생님이 자주 묻는 질문" : "Questions parents and teachers ask"}</h2>
+    <FaqList faqs={faqs} />
+  </section>
+
+  <section class="section">
+    <h2>{ko ? "다른 무료 크리스마스 도안" : "More free Christmas templates"}</h2>
+    <div class="grid grid-related">
+      {related.map((other) => <TemplateCard item={other} lang={lang} />)}
+    </div>
+    <p class="pack-link">
+      {ko
+        ? <>다섯 종을 다 만들었다면, <a href="/ko/christmas-pack/" data-analytics="pack_click_detail">크리스마스 컴플리트 팩</a>에 루돌프·핫초코를 포함한 20종이 더 있어요 (${PACK_PRICE_USD}, 한 번만 결제). <a href="/ko/templates/christmas/">무료 도안 전체 보기</a></>
+        : <>Made all five? The <a href="/christmas-pack/" data-analytics="pack_click_detail">Christmas Complete Pack</a> adds 20 more designs, including the reindeer and hot cocoa mug, for ${PACK_PRICE_USD} once. Or <a href="/templates/christmas/">see all the free Christmas templates</a>.</>}
+    </p>
+  </section>
+</BaseLayout>

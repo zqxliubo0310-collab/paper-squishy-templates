@@ -1,115 +1,102 @@
 ---
-interface Props {
-  lang?: "en" | "ko";
-}
+import { PACK_PRICE_USD } from "../data/christmas-pack";
+interface Props { lang?: "en" | "ko"; }
 const { lang = "en" } = Astro.props;
+const ko = lang === "ko";
+const packHref = ko ? "/ko/christmas-pack/" : "/christmas-pack/";
+// Delivery really is one ZIP holding every PDF (see generate-paid-pack.mjs and
+// the thank-you page), so the pitch says ZIP. It is not a single combined PDF.
 ---
 
-<div
-  id="download-prompt"
-  class="download-prompt"
-  hidden
-  data-lang={lang}
-  role="dialog"
-  aria-live="polite"
-  aria-label={lang === "ko" ? "다운로드 안내" : "Download tip"}
->
-  <button type="button" class="download-prompt-close" aria-label={lang === "ko" ? "닫기" : "Close"}>&times;</button>
-  <div class="download-prompt-body">
-    <p class="download-prompt-title" id="download-prompt-title"></p>
-    <p id="download-prompt-upsell" hidden></p>
-    <p id="download-prompt-share"></p>
-    <div class="btn-row" id="download-prompt-actions"></div>
+<div id="download-modal" class="download-modal" hidden data-lang={lang}>
+  <div class="download-modal-backdrop" data-close></div>
+  <div
+    class="download-modal-card"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="download-modal-title"
+  >
+    <button type="button" class="download-modal-close" data-close aria-label={ko ? "닫기" : "Close"}>&times;</button>
+    <p class="download-modal-check" id="download-modal-title"></p>
+    <p class="download-modal-hook">
+      {ko
+        ? "하나씩 고르는 게 번거로우시다면, 크리스마스 도안 20종을 ZIP 파일 하나에 담아 두었어요. 루돌프·핫초코·진저브레드 하우스·펭귄까지 전부 컬러와 색칠용, A4와 US Letter까지 PDF 80개가 들어 있어서 교실이나 주말 오후 준비가 한 번에 끝납니다."
+        : "If you'd rather not pick templates one at a time, the other 20 Christmas designs come together in a single ZIP. Reindeer, hot cocoa, gingerbread house, penguin and the rest, 80 PDFs in all once you count color, coloring, A4 and US Letter, which is usually enough to cover a classroom or a long December afternoon."}
+    </p>
+    <img
+      class="download-modal-art"
+      src="/images/pack-previews/pack-overview.png"
+      alt={ko ? "크리스마스 컴플리트 팩 20종 미리보기" : "Preview of all 20 Christmas Complete Pack designs"}
+      width="1600" height="1280" loading="lazy"
+    />
+    <div class="download-modal-actions">
+      <a class="btn btn-primary" href={packHref} data-analytics="pack_click_modal">
+        {ko ? `20종 전부 받기 · $${PACK_PRICE_USD}` : `Get all 20 for $${PACK_PRICE_USD}`}
+      </a>
+      <a class="btn btn-ghost" href={`${packHref}#inside`} data-analytics="pack_click_modal_inside">
+        {ko ? "어떤 도안이 들었는지 보기" : "See what's inside"}
+      </a>
+    </div>
+    <p class="download-modal-fine">
+      {ko
+        ? "무료 5종은 그대로 무료예요. 완성작을 올리실 때는 #종이스퀴시 #종이스퀴시도안 해시태그를 쓰면 찾기 쉬워요."
+        : "The five free templates stay free. Posting a finished one? #papersquishy #papersquishytemplates makes it easy to find."}
+    </p>
   </div>
 </div>
 
 <script>
-  const namesEn: Record<string, string> = {
-    "christmas-tree": "Christmas Tree",
-    "gingerbread-cookie": "Gingerbread Cookie",
-    snowman: "Snowman",
-    "candy-cane": "Candy Cane",
-    "christmas-butter": "Christmas Butter",
+  const names: Record<string, Record<string, string>> = {
+    en: {
+      "christmas-tree": "Christmas Tree", "gingerbread-cookie": "Gingerbread Cookie",
+      snowman: "Snowman", "candy-cane": "Candy Cane", "christmas-butter": "Christmas Butter",
+    },
+    ko: {
+      "christmas-tree": "크리스마스 트리", "gingerbread-cookie": "진저브레드 쿠키",
+      snowman: "눈사람", "candy-cane": "캔디케인", "christmas-butter": "크리스마스 버터",
+    },
   };
-  const namesKo: Record<string, string> = {
-    "christmas-tree": "크리스마스 트리",
-    "gingerbread-cookie": "진저브레드 쿠키",
-    snowman: "눈사람",
-    "candy-cane": "캔디케인",
-    "christmas-butter": "크리스마스 버터",
-  };
+  const root = document.getElementById("download-modal");
+  let lastFocus: Element | null = null;
 
-  function parseDownload(href: string): { slug: string; mode: string; paper: string } | null {
-    try {
-      const url = new URL(href, window.location.origin);
-      const m = url.pathname.match(
-        /\/downloads\/([^/]+)\/\1-(color|coloring)-(a4|letter)\.pdf$/i,
-      );
-      if (!m) return null;
-      return { slug: m[1], mode: m[2].toLowerCase(), paper: m[3].toLowerCase() };
-    } catch {
-      return null;
-    }
+  function close() {
+    if (!root || root.hidden) return;
+    root.hidden = true;
+    document.body.style.removeProperty("overflow");
+    if (lastFocus instanceof HTMLElement) lastFocus.focus();
   }
 
-  function showPrompt(info: { slug: string; mode: string; paper: string }) {
-    const root = document.getElementById("download-prompt");
+  function open(slug: string) {
     if (!root) return;
-    const lang = root.getAttribute("data-lang") === "ko" ? "ko" : "en";
-    const titleEl = document.getElementById("download-prompt-title");
-    const upsellEl = document.getElementById("download-prompt-upsell");
-    const shareEl = document.getElementById("download-prompt-share");
-    const actions = document.getElementById("download-prompt-actions");
-    if (!titleEl || !upsellEl || !shareEl || !actions) return;
-
-    const name = lang === "ko" ? namesKo[info.slug] || info.slug : namesEn[info.slug] || info.slug;
-    const packHref = lang === "ko" ? "/ko/christmas-pack/" : "/christmas-pack/";
-    const isColorA4 = info.mode === "color" && info.paper === "a4";
-
-    if (lang === "ko") {
-      titleEl.textContent = `${name} PDF 다운로드가 시작됐어요.`;
-      if (isColorA4) {
-        upsellEl.hidden = false;
-        upsellEl.textContent =
-          `${name} 도안이 마음에 드셨나요? $9.99에 루돌프·핫초코·진저브레드 하우스·펭귄을 포함한 크리스마스 만들기 도안 20종을 더 받을 수 있어요.`;
-      } else {
-        upsellEl.hidden = true;
-        upsellEl.textContent = "";
-      }
-      shareEl.textContent =
-        "완성작을 네이버 블로그나 Instagram에 올려 주세요. 추천 해시태그: #종이스퀴시 #종이스퀴시도안 #프린트놀이도안 #크리스마스만들기도안";
-      actions.innerHTML = `<a class="btn btn-primary" href="${packHref}">컴플리트 팩 보기 · $9.99</a>`;
-    } else {
-      titleEl.textContent = `Your ${name} PDF download should be starting.`;
-      if (isColorA4) {
-        upsellEl.hidden = false;
-        upsellEl.textContent =
-          `Liked the ${name}? For $9.99 you unlock 20 more Christmas designs, including a gingerbread house, hot cocoa mug, and holiday penguin.`;
-      } else {
-        upsellEl.hidden = true;
-        upsellEl.textContent = "";
-      }
-      shareEl.textContent =
-        "Share your finished piece on Naver Blog or Instagram. Suggested hashtags: #papersquishy #papersquishytemplates #printandplay #christmascraft";
-      actions.innerHTML = `<a class="btn btn-primary" href="${packHref}">See the Christmas pack — $9.99</a>`;
+    const lang = root.dataset.lang === "ko" ? "ko" : "en";
+    const name = names[lang][slug] || slug;
+    const title = document.getElementById("download-modal-title");
+    if (title) {
+      title.textContent = lang === "ko"
+        ? `✓ ${name} PDF를 내려받는 중이에요`
+        : `✓ Your ${name} PDF is downloading`;
     }
-
+    lastFocus = document.activeElement;
     root.hidden = false;
+    document.body.style.overflow = "hidden";
+    root.querySelector<HTMLElement>(".download-modal-close")?.focus();
   }
 
   document.addEventListener("click", (event) => {
     const target = event.target;
     if (!(target instanceof Element)) return;
+    if (target.closest("[data-close]")) { close(); return; }
     const link = target.closest("a");
     if (!(link instanceof HTMLAnchorElement)) return;
-    const info = parseDownload(link.href);
-    if (!info) return;
-    // Non-blocking: do not preventDefault; let the download proceed.
-    window.setTimeout(() => showPrompt(info), 120);
+    // Any free template PDF counts, not just the color A4 file the old tip bar
+    // happened to check for. We never preventDefault, so the download runs.
+    const m = new URL(link.href, window.location.origin).pathname.match(
+      /^\/downloads\/([^/]+)\/[^/]+\.pdf$/i,
+    );
+    if (m) window.setTimeout(() => open(m[1]), 250);
   });
 
-  document.querySelector(".download-prompt-close")?.addEventListener("click", () => {
-    const root = document.getElementById("download-prompt");
-    if (root) root.hidden = true;
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") close();
   });
 </script>

@@ -1,0 +1,171 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import TemplateCard from "./TemplateCard.astro";
+import CraftSteps from "./CraftSteps.astro";
+import FaqList from "./FaqList.astro";
+import { templates } from "../data/templates";
+import { homeFaqs, craftSteps } from "../data/craft";
+import {
+  PACK_PRICE_USD, PACK_OFFER_LINE_KO, packTemplates,
+  featuredPackSlugsKo, packPreviewPath,
+} from "../data/christmas-pack";
+import { absoluteUrl } from "../config";
+import type { SiteLang } from "../lib/i18n";
+
+interface Props { lang: SiteLang; }
+const { lang } = Astro.props;
+const ko = lang === "ko";
+const prefix = ko ? "/ko" : "";
+
+// Titles and the Korean description are unchanged from the last SEO round.
+const title = ko
+  ? "크리스마스 스퀴시 만들기 무료 도안 5종 (A4 PDF 프린트 · 가입 없음)"
+  : "Free Paper Squishy Templates to Print (Color + Coloring PDFs)";
+const description = ko
+  ? "크리스마스 트리, 눈사람, 진저브레드 등 크리스마스 스퀴시 만들기 무료 도안 5종을 A4 PDF로 바로 다운로드하세요. 컬러 도안과 색칠 도안 모두 회원가입 없이 집에서 무료로 인쇄할 수 있습니다."
+  : "Five free Christmas paper squishy templates to print at home. Each PDF has the color version and a black and white page to color in, in US Letter or A4. No sign-up.";
+
+const faqs = homeFaqs(lang, absoluteUrl(`${prefix}/how-to-make-a-paper-squishy/`));
+const featuredPack = featuredPackSlugsKo
+  .map((slug) => packTemplates.find((i) => i.slug === slug))
+  .filter((i): i is (typeof packTemplates)[number] => Boolean(i));
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    inLanguage: lang,
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question", name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    inLanguage: lang,
+    name: ko ? "종이 스퀴시 만드는 방법" : "How to make a paper squishy",
+    step: craftSteps[lang].map((s, i) => ({
+      "@type": "HowToStep", position: i + 1, name: s.name, text: s.text,
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title={title} description={description} path={ko ? "/ko/" : "/"} jsonLd={jsonLd}
+  lang={lang} showKoHint={!ko}
+  ogTitle={ko ? title : undefined} ogDescription={ko ? description : undefined}
+>
+  <section class="hero hero-compact">
+    <span class="kicker">{ko ? "무료 프린트 놀이 도안" : "Free printables · no sign-up"}</span>
+    <h1>{ko ? "종이 스퀴시 도안 무료 다운로드" : "Free paper squishy templates"}</h1>
+    <p class="lede">
+      {ko
+        ? "크리스마스 만들기 도안 5종을 집에서 바로 인쇄하세요. PDF 한 파일에 컬러본과 색칠용이 함께 들어 있고, 복사용지와 투명 테이프, 솜이나 비닐봉투만 있으면 됩니다."
+        : "Five Christmas designs you can print at home today. Each PDF holds the color version and a page to color in, and all you need besides the printer is clear tape and something soft to stuff it with."}
+    </p>
+    <p class="hero-chips">
+      <span>{ko ? "무료 5종" : "5 free designs"}</span>
+      <span>{ko ? "컬러 + 색칠용" : "Color + coloring"}</span>
+      <span>A4 · US Letter</span>
+      <span>{ko ? "가입 없음" : "No email needed"}</span>
+    </p>
+  </section>
+
+  <section id="free-downloads" aria-labelledby="free-heading">
+    <h2 class="section-title" id="free-heading">
+      {ko ? "크리스마스 만들기 도안 · 무료" : "Christmas templates, all free"}
+    </h2>
+    <div class="grid grid-templates">
+      {templates.map((item) => <TemplateCard item={item} lang={lang} />)}
+    </div>
+    <p class="pack-link">
+      <a href={`${prefix}/templates/christmas/`}>
+        {ko ? "무료 크리스마스 도안 전체 보기 →" : "See all the free Christmas templates →"}
+      </a>
+    </p>
+  </section>
+
+  <section class="section" aria-labelledby="how-heading">
+    <h2 class="section-title" id="how-heading">
+      {ko ? "종이 스퀴시 만드는 순서" : "How to make a paper squishy"}
+    </h2>
+    <p class="section-intro">
+      {ko
+        ? "같은 모양의 종이 두 장을 테이프로 붙이고 안에 솜을 살짝 넣은 종이 공예예요. 폼 장난감이 아닙니다. 아래 여섯 단계면 충분하고, 그림 위에 투명 테이프를 붙이는 3단계를 건너뛰지 마세요."
+        : "A paper squishy is two matching paper shapes taped together and lightly stuffed. It's a paper craft, not a foam toy, and six steps cover the whole thing. Step 3, covering the art with clear tape, is the one not to skip."}
+    </p>
+    <CraftSteps lang={lang} />
+    <p class="pack-link">
+      <a href={`${prefix}/how-to-make-a-paper-squishy/`}>
+        {ko ? "준비물과 충전재 비교까지 담은 전체 튜토리얼 →" : "Full guide, with materials and which stuffing feels best →"}
+      </a>
+    </p>
+    {ko && <p class="section-intro">집에서 쉽게 즐길 수 있는 스퀴시만들기무료도안(A4 규격)을 찾고 계신다면 위 5가지 기본 도안을 먼저 출력해 보세요.</p>}
+  </section>
+
+  <section class="faq section" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">{ko ? "보호자·선생님이 자주 묻는 질문" : "Questions parents and teachers ask"}</h2>
+    <FaqList faqs={faqs} />
+  </section>
+
+  <section class="section" aria-labelledby="pack-heading">
+    <span class="kicker">{ko ? "유료 팩" : "If five isn't enough"}</span>
+    <h2 class="section-title" id="pack-heading">
+      {ko ? "무료 도안과 크리스마스 컴플리트 팩" : "The free five, and the Christmas Complete Pack"}
+    </h2>
+    <p class="section-intro">
+      {ko
+        ? `무료 5종은 그대로 무료예요. 더 필요하시면 컴플리트 팩에 루돌프·핫초코·진저브레드 하우스·펭귄을 포함한 20종이 더 들어 있고, 한 번 $${PACK_PRICE_USD} USD를 결제하면 ZIP 하나로 전부 받습니다. 무료 도안과 겹치는 디자인은 없습니다.`
+        : `The five above stay free. If a class or a long afternoon needs more, the Complete Pack adds 20 different designs, including the reindeer, hot cocoa mug, gingerbread house and penguin, delivered as one ZIP for $${PACK_PRICE_USD} once. It doesn't repeat the free five.`}
+    </p>
+    {ko && <p class="pack-offer-line">{PACK_OFFER_LINE_KO}</p>}
+    <div class="pack-compare">
+      <div class="preview-panel pack-overview">
+        <img
+          src="/images/pack-previews/pack-overview.png"
+          alt={ko ? "크리스마스 컴플리트 팩 20종 미리보기 콜라주" : "Watermarked preview of all 20 Christmas Complete Pack designs"}
+          width="1600" height="1280" loading="lazy"
+        />
+        <p class="pack-collage-note">
+          {ko ? "워터마크가 있는 미리보기예요. 결제 후 받는 PDF에는 워터마크가 없습니다." : "Watermarked preview. The PDFs you download have no watermark."}
+        </p>
+      </div>
+      <div class="compare-wrap">
+        <table class="compare">
+          <caption>{ko ? "무료와 컴플리트 팩 비교" : "What's free, and what the pack adds"}</caption>
+          <thead>
+            <tr><th scope="col"></th><th scope="col">{ko ? "무료 5종" : "Free"}</th><th scope="col">{ko ? "컴플리트 팩" : "Complete Pack"}</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">{ko ? "가격" : "Price"}</th><td>{ko ? "무료" : "Free"}</td><td>${PACK_PRICE_USD} USD{ko ? ", 1회" : ", once"}</td></tr>
+            <tr><th scope="row">{ko ? "디자인" : "Designs"}</th>
+              <td>{ko ? "트리, 진저브레드 쿠키, 눈사람, 캔디케인, 크리스마스 버터" : "Tree, gingerbread cookie, snowman, candy cane, Christmas butter"}</td>
+              <td>{ko ? "추가 20종 (루돌프, 핫초코, 진저브레드 하우스, 펭귄 등)" : "20 more, including reindeer, hot cocoa, gingerbread house, penguin"}</td></tr>
+            <tr><th scope="row">{ko ? "파일" : "Files"}</th>
+              <td>{ko ? "도안별 2페이지 PDF · 앞뒷면 · A4/Letter" : "Two-page PDF per design, front and back, Letter or A4"}</td>
+              <td>{ko ? "컬러·색칠용 × A4/Letter, PDF 80개를 ZIP 하나로" : "Color and coloring in both sizes, 80 PDFs in one ZIP"}</td></tr>
+            <tr><th scope="row">{ko ? "용도" : "Use"}</th>
+              <td colspan="2">{ko ? "개인·가족·교실. 파일 재판매는 하지 말아 주세요." : "Home, family and classroom. Please don't resell the files."}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    {ko && (
+      <div class="grid grid-featured grid-featured-favorites">
+        {featuredPack.map((item) => (
+          <a class="card" href="/ko/christmas-pack/">
+            <div class="card-art"><img src={packPreviewPath(item.slug)} alt={`${item.nameKo} 미리보기`} width="720" height="540" loading="lazy" /></div>
+            <div class="card-body"><h3>{item.nameKo}</h3><p>{item.shortKo}</p></div>
+          </a>
+        ))}
+      </div>
+    )}
+    <p class="btn-row pack-cta">
+      <a class="btn btn-primary" href={`${prefix}/christmas-pack/`} data-analytics="pack_click_home">
+        {ko ? `컴플리트 팩 보기 · $${PACK_PRICE_USD}` : `See the Christmas pack · $${PACK_PRICE_USD}`}
+      </a>
+    </p>
+  </section>
+</BaseLayout>

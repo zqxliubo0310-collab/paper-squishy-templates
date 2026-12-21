@@ -1,0 +1,151 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import TemplateCard from "./TemplateCard.astro";
+import CraftSteps from "./CraftSteps.astro";
+import FaqList from "./FaqList.astro";
+import { templates } from "../data/templates";
+import { craftSteps, materials } from "../data/craft";
+import { absoluteUrl } from "../config";
+import type { SiteLang } from "../lib/i18n";
+interface Props { lang: SiteLang; }
+const { lang } = Astro.props;
+const ko = lang === "ko";
+const prefix = ko ? "/ko" : "";
+const path = `${prefix}/how-to-make-a-paper-squishy/`;
+const title = ko
+  ? "종이 스퀴시 만들기 방법 & 준비물 총정리 (무료 A4 도안 포함)"
+  : "How to Make a Paper Squishy (Print, Tape, Cut and Stuff)";
+const description = ko
+  ? "집에 있는 프린터, A4 용지, 투명테이프와 솜만으로 말랑말랑한 종이 스퀴시 만드는 방법을 단계별로 알려드립니다. 초보자도 실패 없이 따라 할 수 있는 팁과 무료 A4 도안도 확인해 보세요."
+  : "Make a paper squishy with printer paper, clear packing tape and soft stuffing. Six steps, which stuffing feels best, how to fix a seam that pops, and five free Christmas templates.";
+
+const stuffing = ko
+  ? [
+      ["깨끗한 비닐봉투, 가늘게 자른 것", "가장 폭신하고 천천히 돌아와요", "말랑함을 제대로 느끼고 싶을 때"],
+      ["솜, 손으로 풀어 놓은 것", "통통하고 부드러워요", "교실 만들기, 어린아이와 함께할 때"],
+      ["티슈나 종이 조각", "가볍고 바스락거려요", "책상 위 재료만으로 급히 만들 때"],
+    ]
+  : [
+      ["A clean plastic grocery bag, cut in strips", "Softest, and it springs back slowly", "When you want the real squishy feel"],
+      ["Cotton balls, pulled apart first", "Plump and cushiony", "Classroom tables and younger kids"],
+      ["Tissue or paper scraps", "Light, and it rustles", "A quick one with whatever is on the desk"],
+    ];
+
+const faqs = ko
+  ? [
+      { q: "그림 위에 테이프를 왜 먼저 붙이나요?", a: "종이만으로는 몇 번 쥐면 모서리가 해지고 그림이 긁혀요. 투명 포장 테이프를 덮으면 표면이 매끈해지고, 아이가 꽉 쥐어도 찢어지지 않습니다. 자르기 전에 붙이는 이유는 테이프와 종이를 한 번에 오리는 게 훨씬 깔끔하기 때문이에요." },
+      { q: "가장자리가 자꾸 벌어져요.", a: "대개 충전재가 너무 많다는 신호예요. 조금 덜어내서 이음매에 걸리는 힘을 줄인 뒤, 벌어진 쪽에 테이프를 한 줄 더 둘러 주세요. 곡선에서는 긴 테이프 하나보다 짧은 조각 여러 개가 훨씬 잘 붙습니다." },
+      { q: "테이프 대신 풀을 써도 되나요?", a: "가장자리를 붙이는 데는 쓸 수 있어요. 틈을 남기고 말린 뒤 충전하고 마지막 틈을 막으면 됩니다. 다만 표면에 테이프를 덮는 단계는 그대로 하시는 걸 권해요. 말랑함과 내구성이 거기서 나옵니다." },
+      { q: "폼이나 실리콘 없이도 스퀴시가 되나요?", a: "네. 종이 스퀴시는 복사용지에 투명 테이프를 덮어 겉면을 만들고, 안을 느슨하게 채우는 방식이라 폼·실리콘·접착제가 필요 없습니다. 가게에서 파는 폼 스퀴시와 같은 물건은 아니지만, 눌렀다 놓으면 천천히 돌아오는 느낌은 비슷하게 낼 수 있어요." },
+      { q: "몇 살부터 할 수 있나요?", a: "가위질을 도와주면 대략 6세 이상에게 잘 맞아요. 더 어린아이는 보호자가 오리고 아이가 색칠과 충전을 맡으면 됩니다. 비닐 조각과 작은 충전재는 3세 미만 아이 곁에 두지 마세요." },
+      { q: "종이 스퀴시 도안 무료 다운로드는 어디서요?", a: `무료 크리스마스 만들기 도안 5종은 ${absoluteUrl("/ko/templates/christmas/")} 에서 받을 수 있어요. 가입은 필요 없습니다.` },
+    ]
+  : [
+      { q: "Why cover the paper with tape before cutting?", a: "Bare paper frays at the corners after a few squeezes and the drawing scuffs. Clear packing tape gives it a smooth shell that won't tear in small hands. Doing it before you cut means the scissors go through tape and paper together, which leaves a much cleaner edge than taping a cut-out piece." },
+      { q: "My squishy keeps popping open at the edge.", a: "That almost always means there's too much stuffing in it. Take some out to ease the pressure on the seams, then run a second strip of tape around the side that lifted. On curves, several short strips hold far better than one long one." },
+      { q: "Can I use glue instead of tape?", a: "For joining the edges, yes: glue them, leave a gap, let it dry, stuff it, then glue the last opening. I'd still cover the art with clear tape first, though, because that's where the squishy feel and the durability come from." },
+      { q: "Do I need foam or silicone to make a squishy at home?", a: "No. A paper squishy uses taped printer paper for the shell and loose stuffing inside, so there's no foam, silicone, or glue to buy. It isn't the same object as a shop-bought foam squishy, but stuffed loosely it does give you that slow spring back." },
+      { q: "What age is this for?", a: "About 6 and up with help on the scissors. Younger kids can do the coloring and stuffing while an adult cuts. Keep plastic strips and small stuffing pieces away from children under 3." },
+      { q: "Where can I download a free template?", a: `The five free Christmas templates are on ${absoluteUrl("/templates/christmas/")}. No sign-up is required.` },
+    ];
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org", "@type": "HowTo", inLanguage: lang,
+    name: ko ? "종이 스퀴시 만드는 방법" : "How to make a paper squishy",
+    description, supply: materials[lang],
+    tool: ko ? ["프린터", "가위"] : ["Printer", "Scissors"],
+    step: craftSteps[lang].map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: s.name, text: s.text })),
+    url: absoluteUrl(path),
+  },
+  {
+    "@context": "https://schema.org", "@type": "FAQPage", inLanguage: lang,
+    mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  },
+];
+---
+<BaseLayout title={title} description={description} path={path} jsonLd={jsonLd} lang={lang}
+  ogTitle={ko ? title : undefined} ogDescription={ko ? description : undefined}>
+  <p class="crumb"><a href={ko ? "/ko/" : "/"}>{ko ? "홈" : "Home"}</a> › <span aria-current="page">{ko ? "만드는 방법" : "How to make a paper squishy"}</span></p>
+  <h1>{ko ? "종이 스퀴시 만드는 방법" : "How to make a paper squishy"}</h1>
+  <p class="lede">
+    {ko
+      ? "프린터와 복사용지, 투명 테이프, 그리고 솜이나 비닐봉투만 있으면 됩니다. 폼도 실리콘도 필요 없어요. 말랑함은 충전재를 얼마나 적게 넣느냐에서 나옵니다."
+      : "You need a printer, ordinary paper, clear tape, and something soft to put inside. No foam and no silicone. The squishy feel comes from how little stuffing you use, which is the part most people get wrong the first time."}
+  </p>
+
+  <div class="split split-2">
+    <div class="materials">
+      <h2>{ko ? "준비물" : "What you need"}</h2>
+      <ul>{materials[lang].map((m) => <li>{m}</li>)}</ul>
+    </div>
+    <div class="materials">
+      <h2>{ko ? "인쇄할 때" : "Printing, in one breath"}</h2>
+      <ul>
+        {ko ? (
+          <>
+            <li>용지에 맞는 파일을 고르세요. A4와 US Letter가 따로 있습니다.</li>
+            <li>실제 크기(100%)로 인쇄하고 「페이지에 맞춤」은 끄세요.</li>
+            <li>PDF 아래 50 mm 눈금을 자로 재 보세요. 짧으면 프린터가 줄인 거예요.</li>
+            <li>여러 장 뽑기 전에 한 장만 먼저 시험 인쇄해 보세요.</li>
+          </>
+        ) : (
+          <>
+            <li>Pick the file that matches your paper. A4 and US Letter are separate files here.</li>
+            <li>Print at 100% / Actual size, with “Fit to page” off.</li>
+            <li>Measure the 50 mm bar at the bottom. If it's short, the printer shrank the page.</li>
+            <li>Print one test page before you print a set for a whole class.</li>
+          </>
+        )}
+      </ul>
+    </div>
+  </div>
+
+  <section class="section">
+    <h2 class="section-title">{ko ? "여섯 단계" : "Six steps"}</h2>
+    <CraftSteps lang={lang} />
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">{ko ? "충전재마다 느낌이 달라요" : "Which stuffing feels best"}</h2>
+    <p class="section-intro">
+      {ko
+        ? "안에 뭘 넣느냐보다 얼마나 느슨하게 넣느냐가 더 중요합니다. 공기가 드나들 자리가 있어야 눌린 자국이 천천히 펴져요."
+        : "How loosely you pack it matters more than what you pack it with. Air needs room to move for the dent to fill back in slowly."}
+    </p>
+    <div class="compare-wrap">
+      <table class="compare">
+        <thead><tr>
+          <th scope="col">{ko ? "충전재" : "Stuffing"}</th>
+          <th scope="col">{ko ? "느낌" : "How it feels"}</th>
+          <th scope="col">{ko ? "이럴 때" : "Best for"}</th>
+        </tr></thead>
+        <tbody>
+          {stuffing.map(([a, b, c]) => <tr><th scope="row">{a}</th><td>{b}</td><td>{c}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+    <p class="section-intro">
+      {ko
+        ? "처음이라면 크리스마스 버터나 눈사람으로 시작해 보세요. 버터는 모서리만 둥근 직사각형이라 오릴 곡선이 거의 없고, 눈사람은 큰 동그라미 두 개예요. 캔디케인은 갈고리 안쪽이 좁아서 두 번째쯤에 두는 게 좋습니다."
+        : "If this is your first, start with the Christmas butter or the snowman. The butter is a rounded rectangle with almost nothing to steer around, and the snowman is two big circles. Save the candy cane for second, because the inside of its hook is tight."}
+    </p>
+  </section>
+
+  <section class="faq section">
+    <h2>{ko ? "자주 묻는 질문" : "Questions, and what to do when it goes wrong"}</h2>
+    <FaqList faqs={faqs} />
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">{ko ? "무료 크리스마스 도안으로 시작하기" : "Start with a free Christmas template"}</h2>
+    <div class="grid grid-templates">
+      {templates.map((item) => <TemplateCard item={item} lang={lang} />)}
+    </div>
+    <p class="pack-link">
+      {ko
+        ? <><a href="/ko/templates/christmas/">무료 도안 전체</a>를 보시거나, 20종이 더 들어 있는 <a href="/ko/christmas-pack/" data-analytics="pack_click_howto">크리스마스 컴플리트 팩</a>을 확인해 보세요.</>
+        : <>See <a href="/templates/christmas/">all the free Christmas templates</a>, or the <a href="/christmas-pack/" data-analytics="pack_click_howto">Christmas Complete Pack</a> for 20 extra designs.</>}
+    </p>
+  </section>
+</BaseLayout>

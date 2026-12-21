@@ -3,6 +3,8 @@ import Analytics from "@vercel/analytics/astro";
 import { siteConfig, absoluteUrl } from "../config";
 import { counterpartPath, hasKoreanCounterpart, hreflangLinks, isKoreanPath, languageSwitchHref, type SiteLang } from "../lib/i18n";
 import DownloadPrompt from "../components/DownloadPrompt.astro";
+import AnalyticsEvents from "../components/AnalyticsEvents.astro";
+import { PACK_PRICE_USD } from "../data/christmas-pack";
 import "../styles/global.css";
 
 interface Props {
@@ -79,19 +81,19 @@ const howToHref = lang === "ko" ? "/ko/how-to-make-a-paper-squishy/" : "/how-to-
   </head>
   <body data-site-lang={lang}>
     <header class="site-header">
-      <a class="logo" href={homeHref}>{siteConfig.name}</a>
+      <a class="logo" href={homeHref}><span class="logo-mark" aria-hidden="true"></span>{siteConfig.name}</a>
       <nav class="nav" aria-label={lang === "ko" ? "주요 메뉴" : "Primary"}>
         {lang === "ko" ? (
           <>
-            <a href={christmasHref} aria-current={current.includes("/templates/christmas") ? "page" : undefined}>크리스마스 도안</a>
-            <a href={packHref} aria-current={current.includes("/christmas-pack") ? "page" : undefined}>컴플리트 팩</a>
+            <a href={christmasHref} aria-current={current.includes("/templates/christmas") ? "page" : undefined}>도안</a>
             <a href={howToHref} aria-current={current.includes("/how-to-make-a-paper-squishy") ? "page" : undefined}>만드는 방법</a>
+            <a href={packHref} aria-current={current.includes("/christmas-pack") ? "page" : undefined}>크리스마스 팩 (${PACK_PRICE_USD})</a>
           </>
         ) : (
           <>
-            <a href={christmasHref} aria-current={current.startsWith("/templates/christmas") ? "page" : undefined}>Christmas</a>
-            <a href={packHref} aria-current={current.startsWith("/christmas-pack") ? "page" : undefined}>Christmas pack</a>
-            <a href={howToHref} aria-current={current.startsWith("/how-to-make-a-paper-squishy") ? "page" : undefined}>How to make one</a>
+            <a href={christmasHref} aria-current={current.startsWith("/templates/christmas") ? "page" : undefined}>Templates</a>
+            <a href={howToHref} aria-current={current.startsWith("/how-to-make-a-paper-squishy") ? "page" : undefined}>How to make</a>
+            <a href={packHref} aria-current={current.startsWith("/christmas-pack") ? "page" : undefined}>Christmas Pack (${PACK_PRICE_USD})</a>
           </>
         )}
         <a class="lang-switch" href={switchHref} lang={lang === "ko" ? "en" : "ko"}>
@@ -155,6 +157,7 @@ const howToHref = lang === "ko" ? "/ko/how-to-make-a-paper-squishy/" : "/how-to-
       <p>© {new Date().getFullYear()} {siteConfig.name}</p>
     </footer>
     <DownloadPrompt lang={lang} />
+    <AnalyticsEvents />
     <Analytics />
   </body>
 </html>

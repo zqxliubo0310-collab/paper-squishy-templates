@@ -674,3 +674,132 @@ table.compare tbody th {
 @media (min-width: 900px) {
   .grid-featured-favorites { grid-template-columns: repeat(4, 1fr); }
 }
+
+/* --- Craft-table redesign, 2026-12-21 -------------------------------------
+   Our own palette (warm paper, pine, berry, gold) and the artwork's accent
+   colors. Dashed edges read as cut lines, which is the one visual idea worth
+   borrowing from the craft itself. */
+
+.logo { display: inline-flex; align-items: center; gap: .5rem; }
+.logo-mark {
+  width: 1.35rem; height: 1.35rem; flex: none; border-radius: .45rem .45rem .45rem .15rem;
+  background: var(--pine); border: 2px dashed rgba(255,250,243,.85);
+  transform: rotate(-6deg);
+}
+
+.hero-compact { padding: 1.4rem 0 1.1rem; }
+.hero-compact .lede { margin-bottom: .9rem; max-width: 44rem; }
+.hero-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; }
+.hero-chips span {
+  background: var(--paper); border: 1px dashed #d2b78e; border-radius: 999px;
+  padding: .25rem .75rem; font-size: .88rem; font-weight: 650;
+}
+.section-title { font-size: 1.55rem; letter-spacing: -.03em; margin: 0 0 .5rem; }
+.section-intro { color: var(--muted); max-width: 44rem; margin: 0 0 1.1rem; }
+
+/* Template cards: color and coloring side by side, one download button */
+.grid-templates { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+@media (min-width: 1000px) { .grid-templates { grid-template-columns: repeat(3, 1fr); } .grid-related { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 700px) and (max-width: 999px) { .grid-related { grid-template-columns: repeat(2, 1fr); } }
+.template-card { border-top: 4px solid var(--accent, var(--pine)); }
+.template-card:hover { transform: translateY(-2px); }
+.template-card { transition: transform .15s ease, border-color .15s ease; }
+
+.dual-preview { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); }
+.dual-preview figure, .detail-art figure { margin: 0; background: #f8f1e4; padding: .7rem .6rem .5rem; }
+.dual-preview figure.is-line, .detail-art figure.is-line { background: #fff; }
+.dual-preview img { width: 100%; height: 9.5rem; object-fit: contain; }
+.grid-related .dual-preview img { height: 7.5rem; }
+.dual-preview figcaption, .detail-art figcaption {
+  text-align: center; font-size: .74rem; font-weight: 750; letter-spacing: .07em;
+  text-transform: uppercase; color: var(--muted); margin-top: .35rem;
+}
+.card-facts { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .6rem !important; }
+.card-facts span {
+  font-size: .8rem; font-weight: 700; color: var(--ink);
+  background: #f3eadc; border-radius: 999px; padding: .15rem .6rem;
+}
+.card-download { padding: 0 1rem 1rem; margin-top: auto; }
+.btn-download-main {
+  display: flex; width: 100%; background: var(--accent, var(--pine)); color: #fff;
+  font-size: .98rem; padding: .75rem 1rem;
+}
+.btn-download-main:hover { color: #fff; filter: brightness(.9); }
+.btn-download-main::before { content: "↓"; font-weight: 800; margin-right: .45rem; }
+.card-download-note { text-align: center; color: var(--muted); font-size: .85rem; margin: .45rem 0 0; }
+.card-download-note a { font-weight: 700; }
+
+/* Six steps as numbered craft cards */
+.craft-steps {
+  list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: .8rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 800px) { .craft-steps { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1080px) { .craft-steps { grid-template-columns: repeat(3, 1fr); } }
+.craft-steps li {
+  display: flex; gap: .8rem; background: var(--paper); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 1rem 1.05rem;
+}
+.step-num {
+  flex: none; width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center;
+  background: var(--berry); color: #fff; font-weight: 800; font-size: .95rem;
+  border: 2px dashed rgba(255,250,243,.8); outline: 1px solid var(--berry);
+}
+.craft-steps h3 { margin: .15rem 0 .3rem; font-size: 1.02rem; letter-spacing: -.02em; }
+.craft-steps p { margin: 0; color: var(--muted); font-size: .94rem; line-height: 1.5; }
+
+/* Detail page: download decision above the fold, art beside it */
+.detail-top { display: grid; gap: 1.4rem; margin-bottom: 1.2rem; }
+@media (min-width: 900px) { .detail-top { grid-template-columns: 1fr 1fr; align-items: start; } }
+.detail-top h1 { font-size: clamp(1.9rem, 4vw, 2.7rem); }
+.download-box {
+  background: var(--paper); border: 1.5px dashed #d2b78e; border-radius: var(--radius);
+  padding: 1.1rem 1.15rem; box-shadow: var(--shadow);
+}
+.btn-big { width: 100%; font-size: 1.08rem; padding: 1rem 1.2rem; background: var(--accent, var(--pine)); }
+.btn-big::before { content: "↓"; font-weight: 800; margin-right: .5rem; }
+.download-meta { text-align: center; color: var(--muted); font-size: .92rem; margin: .6rem 0 0; }
+.download-meta a { font-weight: 700; }
+.fact-row { display: grid; gap: .6rem; margin: 1rem 0 0; padding-top: .9rem; border-top: 1px solid var(--line); }
+.fact-row dt { font-size: .76rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.fact-row dd { margin: .1rem 0 0; font-weight: 650; }
+.detail-art { display: grid; gap: .8rem; }
+.detail-art figure { border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.detail-art-pair { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.detail-art-pair img { width: 100%; height: auto; max-height: 12rem; object-fit: contain; margin: auto 0; }
+.detail-art-pair { align-items: center; }
+
+/* Free vs pack */
+.pack-compare { display: grid; gap: 1rem; align-items: start; margin-bottom: 1rem; }
+@media (min-width: 900px) { .pack-compare { grid-template-columns: 1fr 1.1fr; } }
+.pack-compare .preview-panel { margin: 0; }
+.pack-cta { margin-top: 1rem; }
+
+/* Centered download modal */
+.download-modal { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 1rem; }
+.download-modal[hidden] { display: none !important; }
+.download-modal-backdrop { position: absolute; inset: 0; background: rgba(42,36,28,.55); }
+.download-modal-card {
+  position: relative; width: min(30rem, 100%); max-height: calc(100dvh - 2rem); overflow-y: auto;
+  background: var(--paper); border-radius: 1.4rem; border: 1.5px dashed #d2b78e;
+  box-shadow: 0 24px 60px rgba(42,36,28,.3); padding: 1.3rem 1.3rem 1.15rem; text-align: center;
+}
+.download-modal-close {
+  position: absolute; top: .5rem; right: .7rem; border: 0; background: transparent;
+  font-size: 1.6rem; line-height: 1; cursor: pointer; color: var(--muted); padding: .2rem .4rem;
+}
+.download-modal-check {
+  display: inline-block; margin: 0 0 .8rem; font-weight: 800; color: #14532d;
+  background: #dcf0e2; border-radius: 999px; padding: .4rem .95rem; font-size: .98rem;
+}
+.download-modal-hook { margin: 0 0 1rem; text-align: left; font-size: .99rem; }
+.download-modal-art { width: 100%; height: auto; border-radius: .9rem; border: 1px solid var(--line); }
+.download-modal-actions { display: grid; gap: .55rem; margin-top: 1rem; }
+.download-modal-actions .btn { width: 100%; }
+.download-modal-fine { color: var(--muted); font-size: .82rem; margin: .8rem 0 0; }
+@media (max-width: 480px) {
+  .download-modal { padding: .6rem; }
+  .download-modal-card { padding: 1.05rem 1rem 1rem; }
+  .dual-preview img { height: 8.5rem; }
+  .detail-art-pair img { height: 9rem; }
+}

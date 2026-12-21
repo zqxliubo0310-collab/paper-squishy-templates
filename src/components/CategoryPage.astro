@@ -1,0 +1,61 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import TemplateCard from "./TemplateCard.astro";
+import CraftSteps from "./CraftSteps.astro";
+import { templatesInCategory } from "../data/templates";
+import { PACK_PRICE_USD } from "../data/christmas-pack";
+import type { SiteLang } from "../lib/i18n";
+interface Props { lang: SiteLang; category?: string; }
+const { lang, category = "christmas" } = Astro.props;
+const ko = lang === "ko";
+const prefix = ko ? "/ko" : "";
+const items = templatesInCategory(category);
+const title = ko
+  ? "크리스마스 트리·눈사람 스퀴시 만들기 무료 도안 모음 (A4 PDF 다운로드)"
+  : "Christmas Paper Squishy Templates (Free Printable PDFs)";
+const description = ko
+  ? "크리스마스 트리 스퀴시 도안부터 눈사람, 지팡이 사탕, 진저브레드 쿠키까지 무료 크리스마스 스퀴시 만들기 도안 5종을 한곳에서 받아보세요. 앞뒷면이 딱 맞는 A4 컬러·색칠용 PDF 파일입니다."
+  : "Five free Christmas paper squishy templates: tree, snowman, gingerbread cookie, candy cane and holiday butter. Color and coloring pages in one PDF, US Letter or A4, with finished sizes for each.";
+---
+<BaseLayout title={title} description={description} path={`${prefix}/templates/christmas/`} lang={lang}
+  ogTitle={ko ? title : undefined} ogDescription={ko ? description : undefined}>
+  <p class="crumb">
+    <a href={ko ? "/ko/" : "/"}>{ko ? "홈" : "Home"}</a> ›
+    <a href={`${prefix}/#free-downloads`}>{ko ? "도안" : "Templates"}</a> ›
+    <span aria-current="page">{ko ? "크리스마스" : "Christmas"}</span>
+  </p>
+  <h1>{ko ? "크리스마스 만들기 도안 · 무료" : "Christmas paper squishy templates"}</h1>
+  <p class="lede">
+    {ko
+      ? "오리지널 도안 5종이고 전부 무료예요. 처음이라면 크리스마스 버터나 눈사람부터 해 보세요. 캔디케인은 갈고리 안쪽 곡선이 좁아서 마지막에 두는 편이 낫습니다."
+      : "Five original designs, all free. Start with the Christmas butter or the snowman if this is your first one, and leave the candy cane until last, since the inside of that hook is a tight curve."}
+  </p>
+
+  <div class="grid grid-templates">
+    {items.map((item) => <TemplateCard item={item} lang={lang} />)}
+  </div>
+
+  <section class="section">
+    <h2 class="section-title">{ko ? "만드는 순서" : "How they all go together"}</h2>
+    <p class="section-intro">
+      {ko
+        ? "다섯 종 모두 같은 방법입니다. 도안마다 완성 크기와 조심할 점은 각 도안 페이지에 적어 두었어요."
+        : "The method is identical for all five. Each template page lists that design's finished size and the one spot where the cutting gets awkward."}
+    </p>
+    <CraftSteps lang={lang} />
+    <p class="pack-link"><a href={`${prefix}/how-to-make-a-paper-squishy/`}>{ko ? "준비물과 충전재 비교까지 담은 전체 튜토리얼 →" : "Full guide with materials and stuffing compared →"}</a></p>
+  </section>
+
+  <aside class="pack-promo">
+    <span class="kicker">{ko ? "유료 팩" : "Want more than five?"}</span>
+    <h2>{ko ? "크리스마스 컴플리트 팩" : "Christmas Complete Pack"}</h2>
+    <p>
+      {ko
+        ? `무료 5종 외에 크리스마스 만들기 도안 20종을 $${PACK_PRICE_USD} USD에 받을 수 있어요. 컬러·색칠용과 A4·US Letter까지 PDF 80개가 ZIP 하나에 들어 있고, 결제 확인 후 감사 페이지에서 바로 받습니다.`
+        : `Twenty more Christmas designs for $${PACK_PRICE_USD}, paid once. Color and coloring in both paper sizes comes to 80 PDFs, delivered as one ZIP on the thank-you page.`}
+    </p>
+    <a class="btn btn-primary" href={`${prefix}/christmas-pack/`} data-analytics="pack_click_category">
+      {ko ? "팩 보기" : "See the Christmas pack"}
+    </a>
+  </aside>
+</BaseLayout>
