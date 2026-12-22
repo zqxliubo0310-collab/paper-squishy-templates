@@ -23,15 +23,18 @@ const otherPaper = ko ? "letter" : "a4";
 const paperLabel = (p: string) => (p === "a4" ? "A4" : "US Letter");
 const mainSize = ko ? item.sizeA4 : item.sizeLetter;
 
-// Titles stay exactly as they were. The Korean ones were tuned against real
-// Naver queries in the last round and the snowman page ranks, so this redesign
-// changes the page underneath them rather than gambling the ranking on new
-// wording.
+// Other Korean template titles stay as they were, since the snowman page ranks.
+// The tree page is retuned so “크리스마스 트리 스퀴시 도안” stays unbroken.
+const isChristmasTree = item.slug === "christmas-tree";
 const title = ko
-  ? `${item.nameKo} 종이 스퀴시 도안 무료 다운로드 | 크리스마스 만들기 도안`
+  ? isChristmasTree
+    ? "크리스마스 트리 스퀴시 도안 무료 프린트 · A4 PDF"
+    : `${item.nameKo} 종이 스퀴시 도안 무료 다운로드 | 크리스마스 만들기 도안`
   : `${item.name} Paper Squishy Template (Free Printable)`;
 const description = ko
-  ? `${item.shortKo} 종이 스퀴시 도안 무료 다운로드. 프린트 놀이 도안 · 앞·뒷면 · 컬러·색칠 2페이지 PDF · A4/Letter · 완성 ${formatSizeCm(item.sizeA4)}. 실제 크기(100%)로 인쇄하세요.`
+  ? isChristmasTree
+    ? `무료 PDF를 받아 A4·US Letter로 바로 프린트하세요. 가입 없이 컬러와 색칠용 2페이지를 인쇄할 수 있고, 완성 크기는 A4 기준 ${formatSizeCm(item.sizeA4)}입니다. 실제 크기(100%)로 출력하면 앞뒤가 맞습니다.`
+    : `${item.shortKo} 종이 스퀴시 도안 무료 다운로드. 프린트 놀이 도안 · 앞·뒷면 · 컬러·색칠 2페이지 PDF · A4/Letter · 완성 ${formatSizeCm(item.sizeA4)}. 실제 크기(100%)로 인쇄하세요.`
   : `Free ${item.name.toLowerCase()} paper squishy template, ${formatSizeCm(item.sizeLetter)} when finished. One two-page PDF with the color version and a black and white page to color in, in US Letter or A4.`;
 
 const faqs = ko
@@ -115,10 +118,12 @@ const related = relatedTemplates(item.slug);
   <div class="detail-top" style={`--accent:${item.accent}`}>
     <div>
       {ko && <span class="kicker">크리스마스 만들기 도안</span>}
-      <h1>{ko ? `${name} 종이 스퀴시 도안 무료 다운로드` : `${name} paper squishy template`}</h1>
+      <h1>{ko ? (isChristmasTree ? "크리스마스 트리 스퀴시 도안 무료 프린트" : `${name} 종이 스퀴시 도안 무료 다운로드`) : `${name} paper squishy template`}</h1>
       <p class="lede">
         {ko
-          ? `${item.shortKo} 앞·뒷면이 맞는 프린트 놀이 도안이고, PDF 한 파일에 컬러본과 색칠용이 함께 들어 있어요.`
+          ? isChristmasTree
+            ? `${item.shortKo} 무료 PDF를 받아 A4나 US Letter로 프린트하세요. 가입 없이 컬러본과 색칠용 2페이지를 바로 인쇄할 수 있어요.`
+            : `${item.shortKo} 앞·뒷면이 맞는 프린트 놀이 도안이고, PDF 한 파일에 컬러본과 색칠용이 함께 들어 있어요.`
           : `${item.short} One free PDF holds both versions: color on page 1, outlines to color in on page 2.`}
       </p>
 
@@ -190,8 +195,8 @@ const related = relatedTemplates(item.slug);
     </div>
     <p class="pack-link">
       {ko
-        ? <>다섯 종을 다 만들었다면, <a href="/ko/christmas-pack/" data-analytics="pack_click_detail">크리스마스 컴플리트 팩</a>에 루돌프·핫초코를 포함한 20종이 더 있어요 (${PACK_PRICE_USD}, 한 번만 결제). <a href="/ko/templates/christmas/">무료 도안 전체 보기</a></>
-        : <>Made all five? The <a href="/christmas-pack/" data-analytics="pack_click_detail">Christmas Complete Pack</a> adds 20 more designs, including the reindeer and hot cocoa mug, for ${PACK_PRICE_USD} once. Or <a href="/templates/christmas/">see all the free Christmas templates</a>.</>}
+        ? <>다섯 종을 다 만들었다면, <a href="/ko/christmas-pack/" data-analytics="pack_click_detail">크리스마스 컴플리트 팩</a>에 루돌프·핫초코를 포함한 추가 도안 20종이 있어요. ${PACK_PRICE_USD} 1회 결제 후 컬러+색칠용 A4·US Letter PDF 80개 ZIP을 바로 받을 수 있습니다. <a href="/ko/templates/christmas/">무료 도안 전체 보기</a></>
+        : <>Made all five? The <a href="/christmas-pack/" data-analytics="pack_click_detail">Christmas Complete Pack</a> adds 20 extra designs, including the reindeer and hot cocoa mug: ${PACK_PRICE_USD} one-time, instant ZIP of 80 PDFs (color + coloring, A4 + US Letter). Or <a href="/templates/christmas/">see all the free Christmas templates</a>.</>}
     </p>
   </section>
 </BaseLayout>

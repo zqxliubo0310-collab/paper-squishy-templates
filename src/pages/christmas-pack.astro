@@ -42,6 +42,7 @@ const jsonLd = [
     name: PACK_NAME,
     description,
     url: absoluteUrl(PACK_PATH),
+    image: absoluteUrl("/images/pack-previews/pack-overview.png"),
     brand: {
       "@type": "Brand",
       name: siteConfig.name,
@@ -58,7 +59,7 @@ const jsonLd = [
 ];
 ---
 
-<BaseLayout title={title} description={description} path={PACK_PATH} jsonLd={jsonLd} lang="en">
+<BaseLayout title={title} description={description} path={PACK_PATH} jsonLd={jsonLd} lang="en" ogImage="/images/pack-previews/pack-overview.png">
   <p class="crumb"><a href="/">Home</a> / Christmas Complete Pack</p>
   <span class="kicker">Paid pack · one-time purchase</span>
   <h1>{PACK_NAME}</h1>

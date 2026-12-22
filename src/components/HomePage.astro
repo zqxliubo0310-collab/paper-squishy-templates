@@ -18,13 +18,12 @@ const { lang } = Astro.props;
 const ko = lang === "ko";
 const prefix = ko ? "/ko" : "";
 
-// Titles and the Korean description are unchanged from the last SEO round.
 const title = ko
-  ? "크리스마스 스퀴시 만들기 무료 도안 5종 (A4 PDF 프린트 · 가입 없음)"
+  ? "종이 스퀴시 만들기 무료 도안 5종 · A4 PDF 프린트 (가입 없음)"
   : "Free Paper Squishy Templates to Print (Color + Coloring PDFs)";
 const description = ko
-  ? "크리스마스 버터, 트리, 눈사람, 진저브레드 등 크리스마스 스퀴시 만들기 무료 도안 5종을 A4 PDF로 바로 다운로드하세요. 컬러 도안과 색칠 도안 모두 회원가입 없이 집에서 무료로 인쇄할 수 있습니다."
-  : "Five free Christmas paper squishy templates to print at home, starting with the Christmas butter, the easiest cut of the five. Each PDF has the color version and a black and white page to color in, in US Letter or A4. No sign-up.";
+  ? "종이 스퀴시 만들기 무료 도안 5종을 A4 PDF로 바로 프린트하세요. 크리스마스 트리와 눈사람 등 크리스마스 스퀴시 무료 도안이며, 컬러와 색칠용 2페이지가 한 파일에 들어 있습니다. 가입 없이 집에서 인쇄할 수 있어요."
+  : "Make your own Christmas paper squishy with five free printable PDFs. Color + coloring pages for A4 and US Letter. Print at home, no signup.";
 
 const faqs = homeFaqs(lang, absoluteUrl(`${prefix}/how-to-make-a-paper-squishy/`));
 const featuredPack = featuredPackSlugsKo
@@ -46,6 +45,7 @@ const jsonLd = [
     "@type": "HowTo",
     inLanguage: lang,
     name: ko ? "종이 스퀴시 만드는 방법" : "How to make a paper squishy",
+    url: absoluteUrl(`${prefix}/how-to-make-a-paper-squishy/`),
     step: craftSteps[lang].map((s, i) => ({
       "@type": "HowToStep", position: i + 1, name: s.name, text: s.text,
     })),
@@ -60,11 +60,11 @@ const jsonLd = [
 >
   <div class="home-minimal">
   <section class="hero hero-minimal">
-    <h1>{ko ? "종이 스퀴시 도안 무료 다운로드" : "Free paper squishy templates"}</h1>
+    <h1>{ko ? "종이 스퀴시 만들기 무료 도안 5종" : "Free paper squishy templates"}</h1>
     <p class="lede">
       {ko
-        ? "크리스마스 컬러·색칠 도안을 PDF 하나로 무료로 받아 인쇄하세요."
-        : "Christmas printables with color and coloring pages in one free PDF — print, cut, tape, stuff."}
+        ? "A4 PDF로 스퀴시 도안 프린트를 바로 할 수 있어요. 크리스마스 스퀴시 무료 도안 5종을 가입 없이 받아 인쇄하세요."
+        : "Make your own Christmas paper squishy from a free PDF with color + coloring pages. Print, cut, tape, and stuff."}
     </p>
   </section>
 
@@ -152,7 +152,12 @@ const jsonLd = [
         {ko ? `컴플리트 팩 보기 · $${PACK_PRICE_USD}` : `See the Christmas pack · $${PACK_PRICE_USD}`}
       </a>
     </p>
+    <p class="pack-link">
+      {ko
+        ? `추가 도안 20종 · $${PACK_PRICE_USD} 1회 결제 · 컬러+색칠용 A4·US Letter PDF 80개 ZIP 즉시 다운로드`
+        : `20 extra designs · $${PACK_PRICE_USD} one-time · instant ZIP of 80 PDFs (color + coloring, A4 + US Letter)`}
+    </p>
   </section>
-  {ko && <p class="home-fineprint">집에서 쉽게 즐길 수 있는 스퀴시만들기무료도안(A4 규격)입니다.</p>}
+  {ko && <p class="home-fineprint">집에서 A4로 바로 출력할 수 있는 스퀴시만들기무료도안입니다. 크리스마스 스퀴시 무료 도안도 같은 방식으로 프린트하면 됩니다.</p>}
   </div>
 </BaseLayout>
