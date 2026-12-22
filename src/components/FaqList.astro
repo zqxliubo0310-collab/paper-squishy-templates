@@ -3,7 +3,11 @@ import type { Faq } from "../data/craft";
 interface Props { faqs: Faq[]; }
 const { faqs } = Astro.props;
 const linkify = (text: string) =>
-  text.replace(/(https:\/\/[^\s]+)/g, '<a href="$1">$1</a>');
+  text.replace(/https:\/\/[^\s]+/g, (raw) => {
+    const trimmed = raw.replace(/[.,;:!?)]+$/g, "");
+    const punct = raw.slice(trimmed.length);
+    return `<a href="${trimmed}">${trimmed}</a>${punct}`;
+  });
 ---
 {faqs.map((faq) => (
   <details>

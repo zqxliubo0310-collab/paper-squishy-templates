@@ -14,7 +14,7 @@ import { paymentsEnabled } from "../../lib/payment/config";
 const path = "/ko/christmas-pack/";
 const title = `크리스마스 컴플리트 팩 — 만들기 도안 20종 · $${PACK_PRICE_USD}`;
 const description =
-  `크리스마스 만들기 도안 20종을 한 번 $${PACK_PRICE_USD} USD에. 컬러·색칠, 앞·뒷면, A4·Letter. 결제 확인 후 감사 페이지에서 ZIP 바로 받기.`;
+  `크리스마스 스퀴시 도안 20종입니다. 컬러+색칠용, 앞뒷면이 맞는 A4/Letter PDF 80개를 $${PACK_PRICE_USD} 1회 결제 후 즉시 다운로드하세요. 무료 5종과 겹치지 않는 추가 도안이며 집에서 바로 인쇄할 수 있습니다.`;
 
 const buyEnabled = paymentsEnabled();
 const featured = featuredPackSlugsKo
@@ -43,6 +43,7 @@ const jsonLd = [
     name: PACK_NAME_KO,
     description,
     url: absoluteUrl(path),
+    image: absoluteUrl("/images/pack-previews/pack-overview.png"),
     brand: { "@type": "Brand", name: siteConfig.name },
     offers: {
       "@type": "Offer",

@@ -35,12 +35,15 @@ const {
 
 const lang: SiteLang = langProp ?? (isKoreanPath(path) ? "ko" : "en");
 const canonical = absoluteUrl(path);
-const pageTitle = title.includes(siteConfig.name)
-  ? title
-  : `${title} | ${siteConfig.name}`;
+// Korean titles stay front-loaded. The English site-name suffix is long enough
+// that Bing truncates the query terms people actually search for.
+const pageTitle =
+  lang === "ko" || title.includes(siteConfig.name)
+    ? title
+    : `${title} | ${siteConfig.name}`;
 const shareTitle = ogTitle || pageTitle;
 const shareDescription = ogDescription || description;
-const shareImage = ogImage ? absoluteUrl(ogImage) : undefined;
+const shareImage = absoluteUrl(ogImage || "/images/previews/christmas-butter.png");
 const current = path;
 const alternate = hasKoreanCounterpart(path)
   ? counterpartPath(path, lang === "ko" ? "en" : "ko")
@@ -73,7 +76,11 @@ const howToHref = lang === "ko" ? "/ko/how-to-make-a-paper-squishy/" : "/how-to-
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={lang === "ko" ? "ko_KR" : "en_US"} />
-    {shareImage && <meta property="og:image" content={shareImage} />}
+    <meta property="og:image" content={shareImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={shareTitle} />
+    <meta name="twitter:description" content={shareDescription} />
+    <meta name="twitter:image" content={shareImage} />
     <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
     {jsonLd.map((item) => (
       <script type="application/ld+json" set:html={JSON.stringify(item)} />
