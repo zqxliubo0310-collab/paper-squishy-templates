@@ -6,6 +6,8 @@ export type SiteLang = "en" | "ko";
 const bilingualExact = new Set([
   "/",
   "/ko/",
+  "/templates/food/",
+  "/ko/templates/food/",
   "/templates/christmas/",
   "/ko/templates/christmas/",
   "/christmas-pack/",
@@ -71,6 +73,7 @@ export function isKoreanPath(path: string): boolean {
 
 export const indexedPathsEn = [
   "/",
+  "/templates/food/",
   "/templates/christmas/",
   "/christmas-pack/",
   "/how-to-make-a-paper-squishy/",
@@ -81,6 +84,7 @@ export const indexedPathsEn = [
 
 export const indexedPathsKo = [
   "/ko/",
+  "/ko/templates/food/",
   "/ko/templates/christmas/",
   "/ko/christmas-pack/",
   "/ko/how-to-make-a-paper-squishy/",

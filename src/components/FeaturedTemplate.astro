@@ -1,11 +1,11 @@
 ---
 import {
-  featuredTemplate, templatePath, templatePdf, templateArt, formatSizeCm,
+  featuredTemplate, templatePath, templatePdf, templateArt, formatSizeCm, templateArtSize,
 } from "../data/templates";
 import type { SiteLang } from "../lib/i18n";
 
 /**
- * The Christmas butter leads the homepage, and the art does the talking:
+ * The classic butter leads the homepage, and the art does the talking:
  * big color and coloring previews, the name, one download button, one line
  * of specs. Size explanations, difficulty and making tips live on the
  * template's own page, where someone who already wants it will read them.
@@ -16,11 +16,13 @@ const { lang = "en" } = Astro.props;
 const ko = lang === "ko";
 const item = featuredTemplate();
 const name = ko ? item.nameKo : item.name;
+const koLabel = name.includes("종이 스퀴시") ? name : `${name} 종이 스퀴시`;
 const mainPaper = ko ? "a4" : "letter";
 const otherPaper = ko ? "letter" : "a4";
 const paperLabel = (p: string) => (p === "a4" ? "A4" : "US Letter");
 const mainSize = ko ? item.sizeA4 : item.sizeLetter;
 const href = ko ? `/ko${templatePath(item.slug)}` : templatePath(item.slug);
+const [artW, artH] = templateArtSize(item.slug);
 ---
 
 <section class="featured" style={`--accent:${item.accent}`} aria-labelledby="featured-heading">
@@ -28,16 +30,16 @@ const href = ko ? `/ko${templatePath(item.slug)}` : templatePath(item.slug);
     <figure>
       <img
         src={templateArt(item.slug, "color")}
-        alt={ko ? `${name} 종이 스퀴시 컬러 도안 앞면` : `${name} paper squishy template in color, front`}
-        width="480" height="300" fetchpriority="high"
+        alt={ko ? `${koLabel} 컬러 도안 앞면` : `${name} paper squishy template in color, front`}
+        width={artW} height={artH} fetchpriority="high"
       />
       <figcaption>{ko ? "컬러" : "Color"}</figcaption>
     </figure>
     <figure class="is-line">
       <img
         src={templateArt(item.slug, "coloring")}
-        alt={ko ? `${name} 색칠용 흑백 윤곽선 도안` : `${name} black and white coloring version`}
-        width="480" height="300"
+        alt={ko ? `${koLabel} 색칠용 흑백 윤곽선 도안` : `${name} black and white coloring version`}
+        width={artW} height={artH}
       />
       <figcaption>{ko ? "색칠용" : "Color it in"}</figcaption>
     </figure>

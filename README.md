@@ -1,12 +1,18 @@
 # Paper Squishy Templates
 
-A simple static site with free Christmas paper squishy printables. Each template has a front and back, a color version and a coloring version, and PDFs for A4 and US Letter.
+A simple static site with free paper squishy printables. Each template has a front and back, a color version and a coloring version, and PDFs for A4 and US Letter.
 
-This started as version 1: five free Christmas designs, a how-to page, and no accounts or ads. It also has a sales page for a paid Christmas Complete Pack of 20 extra templates. The paid PDFs are not stored in `public/` or `dist/`.
+The homepage leads with five free evergreen food designs. Five free Christmas designs stay on their own directory. There is also a how-to page, no accounts or ads, and a sales page for a paid Christmas Complete Pack of 20 extra templates. The paid PDFs are not stored in `public/` or `dist/`.
 
 ## Pages
 
 - `/` — home
+- `/templates/food/` — food template list
+- `/templates/food/butter/`
+- `/templates/food/strawberry-milk/`
+- `/templates/food/toast-bread/`
+- `/templates/food/potato-chips/`
+- `/templates/food/boba-tea/`
 - `/templates/christmas/` — Christmas template list
 - `/templates/christmas/christmas-tree/`
 - `/templates/christmas/gingerbread-cookie/`

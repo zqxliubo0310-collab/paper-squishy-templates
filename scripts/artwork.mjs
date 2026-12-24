@@ -204,12 +204,174 @@ function christmasButter(mode, side) {
   return svgDoc(480, 300, `Christmas butter paper squishy, ${side}, ${mode}`, wrapSide(480, side, inner, text));
 }
 
+function strawberryMark(cx, cy, scale, mode) {
+  const berry = mode === "color" ? "#E24B5A" : "#fff";
+  const leaf = mode === "color" ? "#3E9A68" : "#fff";
+  const seed = mode === "color" ? "#F7E7C6" : INK;
+  const s = scale;
+  return `
+    <path d="M ${cx} ${cy + 22 * s}
+      C ${cx - 20 * s} ${cy + 10 * s} ${cx - 18 * s} ${cy - 8 * s} ${cx} ${cy - 6 * s}
+      C ${cx + 18 * s} ${cy - 8 * s} ${cx + 20 * s} ${cy + 10 * s} ${cx} ${cy + 22 * s} Z"
+      fill="${berry}" stroke="${INK}" stroke-width="${3.2 * s}" stroke-linejoin="round"/>
+    <path d="M ${cx - 13 * s} ${cy - 6 * s}
+      Q ${cx - 6 * s} ${cy - 20 * s} ${cx} ${cy - 8 * s}
+      Q ${cx + 6 * s} ${cy - 20 * s} ${cx + 13 * s} ${cy - 6 * s}
+      Q ${cx} ${cy - 2 * s} ${cx - 13 * s} ${cy - 6 * s} Z"
+      fill="${leaf}" stroke="${INK}" stroke-width="${2.4 * s}" stroke-linejoin="round"/>
+    <circle cx="${cx - 6 * s}" cy="${cy + 4 * s}" r="${1.7 * s}" fill="${seed}"/>
+    <circle cx="${cx + 6 * s}" cy="${cy + 6 * s}" r="${1.7 * s}" fill="${seed}"/>
+    <circle cx="${cx}" cy="${cy + 13 * s}" r="${1.7 * s}" fill="${seed}"/>
+  `;
+}
+
+function classicButter(mode, side) {
+  const butter = mode === "color" ? "#F6E27A" : "#fff";
+  const wrapper = mode === "color" ? "#F5C518" : "#fff";
+  const wrapperBand = mode === "color" ? "#FFF4C2" : "#fff";
+  const label = mode === "color" ? "#FFF9F0" : "#fff";
+  const faceSvg = side === "front" ? face(240, 128, 1.2, mode) : "";
+  const inner = `
+    <rect x="28" y="54" width="424" height="192" rx="36" fill="${butter}" stroke="${INK}" stroke-width="5"/>
+    <rect x="84" y="54" width="312" height="192" fill="${wrapper}" stroke="${INK}" stroke-width="5"/>
+    <rect x="84" y="54" width="22" height="192" fill="${wrapperBand}" stroke="${INK}" stroke-width="3.5"/>
+    <rect x="374" y="54" width="22" height="192" fill="${wrapperBand}" stroke="${INK}" stroke-width="3.5"/>
+    <rect x="156" y="168" width="168" height="48" rx="10" fill="${label}" stroke="${INK}" stroke-width="3.4"/>
+    ${faceSvg}
+  `;
+  const text = `<text x="240" y="198" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="700" fill="${INK}" letter-spacing="1.6">BUTTER</text>`;
+  return svgDoc(480, 300, `Classic butter paper squishy, ${side}, ${mode}`, wrapSide(480, side, inner, text));
+}
+
+function strawberryMilk(mode, side) {
+  const carton = mode === "color" ? "#F7B7C8" : "#fff";
+  const cap = mode === "color" ? "#FFF4F7" : "#fff";
+  const band = mode === "color" ? "#E24B5A" : "#fff";
+  const cream = mode === "color" ? "#FFF8EE" : "#fff";
+  const faceSvg = side === "front" ? face(180, 292, 1.12, mode) : "";
+  const berry = side === "front" ? strawberryMark(180, 188, 1.15, mode) : strawberryMark(180, 210, 1.35, mode);
+  const cartonPath = "M 86 42 L 274 42 Q 292 42 294 60 L 318 448 Q 320 468 300 468 L 60 468 Q 40 468 42 448 L 66 60 Q 68 42 86 42 Z";
+  const clipId = `carton-${mode}-${side}`;
+  const inner = `
+    <defs><clipPath id="${clipId}"><path d="${cartonPath}"/></clipPath></defs>
+    <path d="${cartonPath}" fill="${carton}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <g clip-path="url(#${clipId})">
+      <path d="M 78 42 L 282 42 L 276 92 L 84 92 Z" fill="${cap}" stroke="${INK}" stroke-width="4.2" stroke-linejoin="round"/>
+      <rect x="40" y="92" width="280" height="28" fill="${band}" stroke="${INK}" stroke-width="3.6"/>
+    </g>
+    <path d="${cartonPath}" fill="none" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="108" y="338" width="144" height="52" rx="12" fill="${cream}" stroke="${INK}" stroke-width="3.4"/>
+    ${berry}
+    ${faceSvg}
+  `;
+  const text = `<text x="180" y="372" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="700" fill="${INK}" letter-spacing="1.4">MILK</text>`;
+  return svgDoc(360, 500, `Strawberry milk carton paper squishy, ${side}, ${mode}`, wrapSide(360, side, inner, text));
+}
+
+function toastBread(mode, side) {
+  const crust = mode === "color" ? "#C4844A" : "#fff";
+  const crumb = mode === "color" ? "#F6E2B8" : "#fff";
+  const jam = mode === "color" ? "#D6453D" : "#fff";
+  const butterPat = mode === "color" ? "#F5C518" : "#fff";
+  const faceSvg = side === "front" ? face(210, 236, 1.18, mode) : "";
+  const toppings = side === "front"
+    ? `
+      <ellipse cx="158" cy="156" rx="36" ry="22" fill="${jam}" stroke="${INK}" stroke-width="3.4"/>
+      <rect x="226" y="136" width="54" height="38" rx="8" fill="${butterPat}" stroke="${INK}" stroke-width="3.4"/>
+    `
+    : `
+      <ellipse cx="210" cy="156" rx="48" ry="24" fill="${jam}" stroke="${INK}" stroke-width="3.4"/>
+    `;
+  const inner = `
+    <path d="M 78 108
+      C 78 52 128 28 210 28
+      C 292 28 342 52 342 108
+      L 342 292
+      C 342 338 300 368 210 368
+      C 120 368 78 338 78 292
+      Z" fill="${crust}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 112 122
+      C 112 82 148 64 210 64
+      C 272 64 308 82 308 122
+      L 308 282
+      C 308 314 276 334 210 334
+      C 144 334 112 314 112 282
+      Z" fill="${crumb}" stroke="${INK}" stroke-width="4"/>
+    ${toppings}
+    ${faceSvg}
+  `;
+  return svgDoc(420, 400, `Kawaii toast bread paper squishy, ${side}, ${mode}`, wrapSide(420, side, inner));
+}
+
+function potatoChips(mode, side) {
+  const bag = mode === "color" ? "#F0C14A" : "#fff";
+  const crimp = mode === "color" ? "#E0A82E" : "#fff";
+  const chip = mode === "color" ? "#F6E2B8" : "#fff";
+  const label = mode === "color" ? "#FFF8EE" : "#fff";
+  const faceSvg = side === "front" ? face(180, 268, 1.12, mode) : "";
+  const chips = side === "front"
+    ? `
+      <ellipse cx="128" cy="188" rx="22" ry="14" transform="rotate(-18 128 188)" fill="${chip}" stroke="${INK}" stroke-width="3"/>
+      <ellipse cx="232" cy="196" rx="20" ry="13" transform="rotate(16 232 196)" fill="${chip}" stroke="${INK}" stroke-width="3"/>
+    `
+    : `
+      <ellipse cx="180" cy="196" rx="28" ry="16" fill="${chip}" stroke="${INK}" stroke-width="3"/>
+    `;
+  const inner = `
+    <rect x="48" y="36" width="264" height="428" rx="28" fill="${bag}" stroke="${INK}" stroke-width="5"/>
+    <path d="M 56 78 L 304 78" fill="none" stroke="${INK}" stroke-width="3.4"/>
+    <path d="M 56 422 L 304 422" fill="none" stroke="${INK}" stroke-width="3.4"/>
+    <path d="M 64 52 L 80 70 L 96 52 L 112 70 L 128 52 L 144 70 L 160 52 L 176 70 L 192 52 L 208 70 L 224 52 L 240 70 L 256 52 L 272 70 L 288 52 L 304 70" fill="none" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M 64 448 L 80 430 L 96 448 L 112 430 L 128 448 L 144 430 L 160 448 L 176 430 L 192 448 L 208 430 L 224 448 L 240 430 L 256 448 L 272 430 L 288 448 L 304 430" fill="none" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+    <rect x="56" y="78" width="248" height="18" fill="${crimp}" stroke="${INK}" stroke-width="2.6"/>
+    <rect x="56" y="404" width="248" height="18" fill="${crimp}" stroke="${INK}" stroke-width="2.6"/>
+    ${chips}
+    <rect x="108" y="328" width="144" height="48" rx="12" fill="${label}" stroke="${INK}" stroke-width="3.4"/>
+    ${faceSvg}
+  `;
+  const text = `<text x="180" y="359" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="700" fill="${INK}" letter-spacing="1.4">CHIPS</text>`;
+  return svgDoc(360, 500, `Potato chips bag paper squishy, ${side}, ${mode}`, wrapSide(360, side, inner, text));
+}
+
+function bobaTea(mode, side) {
+  const cup = mode === "color" ? "#F4D7B0" : "#fff";
+  const tea = mode === "color" ? "#C9844A" : "#fff";
+  const lid = mode === "color" ? "#FFF8EE" : "#fff";
+  const straw = mode === "color" ? "#E24B5A" : "#fff";
+  const pearl = mode === "color" ? "#3A2A22" : "#fff";
+  const faceSvg = side === "front" ? face(180, 292, 1.08, mode) : "";
+  const pearls = `
+    <circle cx="132" cy="418" r="11" fill="${pearl}" stroke="${INK}" stroke-width="3"/>
+    <circle cx="158" cy="430" r="11" fill="${pearl}" stroke="${INK}" stroke-width="3"/>
+    <circle cx="186" cy="420" r="11" fill="${pearl}" stroke="${INK}" stroke-width="3"/>
+    <circle cx="214" cy="432" r="11" fill="${pearl}" stroke="${INK}" stroke-width="3"/>
+    <circle cx="236" cy="416" r="11" fill="${pearl}" stroke="${INK}" stroke-width="3"/>
+    <circle cx="146" cy="400" r="10" fill="${pearl}" stroke="${INK}" stroke-width="3"/>
+    <circle cx="176" cy="404" r="10" fill="${pearl}" stroke="${INK}" stroke-width="3"/>
+    <circle cx="206" cy="400" r="10" fill="${pearl}" stroke="${INK}" stroke-width="3"/>
+  `;
+  const inner = `
+    <rect x="196" y="28" width="34" height="168" rx="12" fill="${straw}" stroke="${INK}" stroke-width="4"/>
+    <ellipse cx="180" cy="148" rx="108" ry="22" fill="${lid}" stroke="${INK}" stroke-width="4.5"/>
+    <path d="M 78 156 L 282 156 L 262 462 Q 260 476 246 476 L 114 476 Q 100 476 98 462 Z" fill="${cup}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 92 214 L 268 214 L 252 450 L 108 450 Z" fill="${tea}" stroke="${INK}" stroke-width="3.6" stroke-linejoin="round"/>
+    ${pearls}
+    ${faceSvg}
+  `;
+  return svgDoc(360, 510, `Boba milk tea paper squishy, ${side}, ${mode}`, wrapSide(360, side, inner));
+}
+
 export const designs = {
   "christmas-tree": { title: "Christmas Tree", width: 360, height: 500, draw: christmasTree },
   "gingerbread-cookie": { title: "Gingerbread Cookie", width: 360, height: 500, draw: gingerbreadCookie },
   "snowman": { title: "Snowman", width: 360, height: 500, draw: snowman },
   "candy-cane": { title: "Candy Cane", width: 360, height: 500, draw: candyCane },
   "christmas-butter": { title: "Christmas Butter", width: 480, height: 300, draw: christmasButter },
+  "butter": { title: "Classic Butter", width: 480, height: 300, draw: classicButter },
+  "strawberry-milk": { title: "Strawberry Milk", width: 360, height: 500, draw: strawberryMilk },
+  "toast-bread": { title: "Kawaii Toast Bread", width: 420, height: 400, draw: toastBread },
+  "potato-chips": { title: "Potato Chips Bag", width: 360, height: 500, draw: potatoChips },
+  "boba-tea": { title: "Boba Milk Tea", width: 360, height: 510, draw: bobaTea },
 };
 
 export function pieceSvg(slug, mode, side) {

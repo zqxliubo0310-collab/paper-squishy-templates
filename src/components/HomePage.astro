@@ -4,7 +4,7 @@ import TemplateCard from "./TemplateCard.astro";
 import FeaturedTemplate from "./FeaturedTemplate.astro";
 import CraftSteps from "./CraftSteps.astro";
 import FaqList from "./FaqList.astro";
-import { otherTemplates } from "../data/templates";
+import { otherTemplates, templatesInCategory } from "../data/templates";
 import { homeFaqs, craftSteps } from "../data/craft";
 import {
   PACK_PRICE_USD, PACK_OFFER_LINE_KO, packTemplates,
@@ -22,8 +22,9 @@ const title = ko
   ? "종이 스퀴시 만들기 무료 도안 5종 · A4 PDF 프린트 (가입 없음)"
   : "Free Paper Squishy Templates to Print (Color + Coloring PDFs)";
 const description = ko
-  ? "종이 스퀴시 만들기 무료 도안 5종을 A4 PDF로 바로 프린트하세요. 크리스마스 트리와 눈사람 등 크리스마스 스퀴시 무료 도안이며, 컬러와 색칠용 2페이지가 한 파일에 들어 있습니다. 가입 없이 집에서 인쇄할 수 있어요."
-  : "Make your own Christmas paper squishy with five free printable PDFs. Color + coloring pages for A4 and US Letter. Print at home, no signup.";
+  ? "종이 스퀴시 만들기 무료 도안 5종을 A4 PDF로 바로 프린트하세요. 버터, 딸기우유, 식빵, 과자 봉지, 버블티 음식 스퀴시이며, 컬러와 색칠용 2페이지가 한 파일에 들어 있습니다. 가입 없이 집에서 인쇄할 수 있어요."
+  : "Make your own kawaii food paper squishy with five free printable PDFs. Color + coloring pages for A4 and US Letter. Print at home, no signup.";
+const christmasTemplates = templatesInCategory("christmas");
 
 const faqs = homeFaqs(lang, absoluteUrl(`${prefix}/how-to-make-a-paper-squishy/`));
 const featuredPack = featuredPackSlugsKo
@@ -63,8 +64,8 @@ const jsonLd = [
     <h1>{ko ? "종이 스퀴시 만들기 무료 도안 5종" : "Free paper squishy templates"}</h1>
     <p class="lede">
       {ko
-        ? "A4 PDF로 스퀴시 도안 프린트를 바로 할 수 있어요. 크리스마스 스퀴시 무료 도안 5종을 가입 없이 받아 인쇄하세요."
-        : "Make your own Christmas paper squishy from a free PDF with color + coloring pages. Print, cut, tape, and stuff."}
+        ? "A4 PDF로 스퀴시 도안 프린트를 바로 할 수 있어요. 버터, 딸기우유, 식빵, 과자 봉지, 버블티 음식 스퀴시 무료 도안 5종을 가입 없이 받아 인쇄하세요."
+        : "Make your own kawaii food paper squishy from a free PDF with color + coloring pages. Print, cut, tape, and stuff."}
     </p>
   </section>
 
@@ -72,14 +73,33 @@ const jsonLd = [
 
   <section id="free-downloads" aria-labelledby="free-heading">
     <h2 class="section-title" id="free-heading">
-      {ko ? "다른 무료 크리스마스 도안" : "More free Christmas templates"}
+      {ko ? "다른 무료 음식 도안" : "More free food templates"}
     </h2>
     <div class="grid grid-related">
       {otherTemplates().map((item) => <TemplateCard item={item} lang={lang} compact />)}
     </div>
     <p class="pack-link">
+      <a href={`${prefix}/templates/food/`}>
+        {ko ? "음식 도안 전체 보기 →" : "See all food templates →"}
+      </a>
+    </p>
+  </section>
+
+  <section id="holiday-templates" aria-labelledby="holiday-heading">
+    <h2 class="section-title" id="holiday-heading">
+      {ko ? "홀리데이·시즌 한정 도안" : "Holiday & Seasonal Templates"}
+    </h2>
+    <p class="section-intro">
+      {ko
+        ? "크리스마스 트리, 눈사람, 진저브레드, 캔디케인, 크리스마스 버터는 아래에 그대로 두었어요. 연말 만들기와 교실 활동에 계속 쓰실 수 있습니다."
+        : "The five Christmas designs stay here for holiday crafts and classroom afternoons, including the tree, snowman, gingerbread cookie, candy cane, and Christmas butter."}
+    </p>
+    <div class="grid grid-related">
+      {christmasTemplates.map((item) => <TemplateCard item={item} lang={lang} compact />)}
+    </div>
+    <p class="pack-link">
       <a href={`${prefix}/templates/christmas/`}>
-        {ko ? "전체 보기 →" : "See all templates →"}
+        {ko ? "크리스마스 도안 전체 보기 →" : "See all Christmas templates →"}
       </a>
     </p>
   </section>
@@ -126,7 +146,7 @@ const jsonLd = [
           <tbody>
             <tr><th scope="row">{ko ? "가격" : "Price"}</th><td>{ko ? "무료" : "Free"}</td><td>${PACK_PRICE_USD} USD{ko ? ", 1회" : ", once"}</td></tr>
             <tr><th scope="row">{ko ? "디자인" : "Designs"}</th>
-              <td>{ko ? "크리스마스 버터, 트리, 진저브레드 쿠키, 눈사람, 캔디케인" : "Christmas butter, tree, gingerbread cookie, snowman, candy cane"}</td>
+              <td>{ko ? "버터, 딸기우유, 식빵, 과자 봉지, 버블티, 그리고 크리스마스 5종" : "Butter, strawberry milk, toast, chips, boba tea, plus the five Christmas designs"}</td>
               <td>{ko ? "추가 20종 (루돌프, 핫초코, 진저브레드 하우스, 펭귄 등)" : "20 more, including reindeer, hot cocoa, gingerbread house, penguin"}</td></tr>
             <tr><th scope="row">{ko ? "파일" : "Files"}</th>
               <td>{ko ? "도안별 2페이지 PDF · 앞뒷면 · A4/Letter" : "Two-page PDF per design, front and back, Letter or A4"}</td>
@@ -158,6 +178,6 @@ const jsonLd = [
         : `20 extra designs · $${PACK_PRICE_USD} one-time · instant ZIP of 80 PDFs (color + coloring, A4 + US Letter)`}
     </p>
   </section>
-  {ko && <p class="home-fineprint">집에서 A4로 바로 출력할 수 있는 스퀴시만들기무료도안입니다. 크리스마스 스퀴시 무료 도안도 같은 방식으로 프린트하면 됩니다.</p>}
+  {ko && <p class="home-fineprint">집에서 A4로 바로 출력할 수 있는 스퀴시만들기무료도안입니다. 음식·편의점 스퀴시와 크리스마스 스퀴시 무료 도안 모두 같은 방식으로 프린트하면 됩니다.</p>}
   </div>
 </BaseLayout>

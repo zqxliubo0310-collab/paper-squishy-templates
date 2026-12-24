@@ -10,7 +10,9 @@ const publicDir = path.join(root, "public");
 const tmpDir = path.join(__dirname, ".tmp");
 const chrome = process.env.CHROME_PATH || "/usr/bin/google-chrome";
 
-const slugs = Object.keys(designs);
+const slugs = process.env.SLUGS
+  ? process.env.SLUGS.split(",").map((slug) => slug.trim()).filter(Boolean)
+  : Object.keys(designs);
 const modes = ["color", "coloring"];
 const sides = ["front", "back"];
 const papers = [
@@ -182,11 +184,11 @@ function previewHtml(slug, title, front, back) {
 <body>
   <div class="wrap">
     <div class="card">
-      <div class="art ${slug === "christmas-butter" ? "wide" : ""}">${front}</div>
+      <div class="art ${designs[slug].width > designs[slug].height ? "wide" : ""}">${front}</div>
       <div class="label">Front</div>
     </div>
     <div class="card">
-      <div class="art ${slug === "christmas-butter" ? "wide" : ""}">${back}</div>
+      <div class="art ${designs[slug].width > designs[slug].height ? "wide" : ""}">${back}</div>
       <div class="label">Back</div>
     </div>
   </div>
