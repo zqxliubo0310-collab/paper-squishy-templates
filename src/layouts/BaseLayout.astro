@@ -53,8 +53,8 @@ const alternate = hasKoreanCounterpart(path)
 const switchHref = languageSwitchHref(alternate);
 const alts = hreflangLinks(path);
 const homeHref = lang === "ko" ? "/ko/" : "/";
-const foodHref = lang === "ko" ? "/ko/#categories" : "/#categories";
-const coloringHref = lang === "ko" ? "/ko/squishy-coloring-pages/" : "/squishy-coloring-pages/";
+const foodHref = lang === "ko" ? "/ko/templates/food/" : "/#categories";
+const coloringHref = lang === "ko" ? "/squishy-coloring-pages/" : "/squishy-coloring-pages/";
 const simulatorHref = lang === "ko" ? "/ko/paper-squishy-simulator/" : "/paper-squishy-simulator/";
 const packHref = lang === "ko" ? "/ko/christmas-pack/" : "/christmas-pack/";
 const howToHref = lang === "ko" ? "/ko/how-to-make-a-paper-squishy/" : "/how-to-make-a-paper-squishy/";
@@ -96,7 +96,7 @@ const aiHref = lang === "ko" ? "/ko/ai-paper-squishy/" : "/ai-paper-squishy/";
         {lang === "ko" ? (
           <>
             <a href={foodHref} aria-current={current.includes("/templates/") ? "page" : undefined}>도안</a>
-            <a href={coloringHref} aria-current={current.includes("/squishy-coloring-pages") ? "page" : undefined}>색칠</a>
+            <a href={coloringHref}>영어 색칠 도안</a>
             <a href={simulatorHref} aria-current={current.includes("/paper-squishy-simulator") ? "page" : undefined}>시뮬레이터</a>
             <a href={howToHref} aria-current={current.includes("/how-to-make-a-paper-squishy") ? "page" : undefined}>만드는 방법</a>
             <a href={aiHref} aria-current={current.includes("/ai-paper-squishy") ? "page" : undefined}>Seedance 2.6</a>
@@ -139,7 +139,7 @@ const aiHref = lang === "ko" ? "/ko/ai-paper-squishy/" : "/ai-paper-squishy/";
           <p>
             <a href="/ko/templates/food/">음식 도안</a>
             ·
-            <a href="/ko/squishy-coloring-pages/">색칠 도안</a>
+            <a href="/squishy-coloring-pages/">영어 색칠 도안</a>
             ·
             <a href="/ko/paper-squishy-simulator/">시뮬레이터</a>
             ·

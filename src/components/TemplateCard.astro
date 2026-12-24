@@ -14,7 +14,9 @@ const ko = lang === "ko";
 const mainPaper = ko ? "a4" : "letter";
 const otherPaper = ko ? "letter" : "a4";
 const name = ko ? item.nameKo : item.name;
-const href = ko ? `/ko${templatePath(item.slug)}` : templatePath(item.slug);
+const href = ko && ["butter","strawberry-milk","toast-bread","potato-chips","boba-tea","christmas-tree","gingerbread-cookie","snowman","candy-cane","christmas-butter"].includes(item.slug)
+  ? `/ko${templatePath(item.slug)}`
+  : templatePath(item.slug);
 const koLabel = name.includes("종이 스퀴시") ? name : `${name} 종이 스퀴시`;
 // Kept from the Korean SEO round, where this exact alt was chosen on purpose.
 const colorAlt = ko && item.slug === "christmas-tree"

@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { SIMULATOR_SLUGS, getTemplate, templatePath } from "../data/templates";
+import { SIMULATOR_SLUGS, getTemplate, templatePath, hasKoreanTemplatePage } from "../data/templates";
 import type { SiteLang } from "../lib/i18n";
 
 interface Props { lang: SiteLang; }
@@ -8,6 +8,8 @@ const { lang } = Astro.props;
 const ko = lang === "ko";
 const prefix = ko ? "/ko" : "";
 const skins = SIMULATOR_SLUGS.map((slug) => getTemplate(slug)!).filter(Boolean);
+const printHref = (slug: string) =>
+  ko && hasKoreanTemplatePage(slug) ? `/ko${templatePath(slug)}` : templatePath(slug);
 const title = ko
   ? "종이 스퀴시 시뮬레이터 · 온라인 스퀴시 게임"
   : "Paper Squishy Simulator · Free Squishy Game Online";
@@ -34,7 +36,7 @@ const path = `${prefix}/paper-squishy-simulator/`;
         <button type="button" class="btn btn-ghost" data-sim-sound aria-pressed="true">
           {ko ? "소리 켜짐" : "Sound on"}
         </button>
-        <a class="btn btn-primary" data-sim-print href={ko ? `/ko${templatePath(skins[0].slug)}` : templatePath(skins[0].slug)}>
+        <a class="btn btn-primary" data-sim-print href={printHref(skins[0].slug)}>
           {ko ? "이 종이 스퀴시 PDF 인쇄" : "Print This Paper Squishy PDF"}
         </a>
       </div>
@@ -44,7 +46,7 @@ const path = `${prefix}/paper-squishy-simulator/`;
             type="button"
             class:list={["sim-skin", index === 0 && "is-active"]}
             data-sim-skin={item.slug}
-            data-href={ko ? `/ko${templatePath(item.slug)}` : templatePath(item.slug)}
+            data-href={printHref(item.slug)}
             aria-label={ko ? item.nameKo : item.name}
           >
             <img src={`/templates/${item.slug}/front-color.svg`} alt="" width="72" height="72" />

@@ -7,6 +7,7 @@ import SeedanceCallout from "./SeedanceCallout.astro";
 import SimulatorPreview from "./SimulatorPreview.astro";
 import {
   templates, templateCategories, templatesInCategory, getTemplate, templatePath, templateArt,
+  koreanTemplates, koreanTemplatesInCategory, KOREAN_CATEGORY_SLUGS,
 } from "../data/templates";
 import { homeFaqs } from "../data/craft";
 import { PACK_PRICE_USD } from "../data/christmas-pack";
@@ -22,12 +23,17 @@ const title = ko
   ? "무료 종이 스퀴시 도안 · 컬러와 색칠용 A4 PDF"
   : "Free Paper Squishy Templates · Color and B&W A4 PDFs";
 const description = ko
-  ? "프린트해서 만드는 귀여운 종이 스퀴시 도안 120종. 컬러와 흑백 색칠용, A4와 US Letter PDF를 무료로 받으세요."
+  ? "한국어로 받을 수 있는 무료 종이 스퀴시 도안입니다. 음식 5종과 크리스마스 5종, 컬러와 색칠용 A4 PDF를 가입 없이 인쇄하세요. 전체 120종은 영어 페이지에 있습니다."
   : "Printable, cute paper squishy templates in color and black & white. Free A4 & US Letter PDFs.";
 
-const popular = ["butter", "strawberry-milk", "boba-tea", "panda", "cat", "bunny"]
+const popular = (ko
+  ? ["butter", "strawberry-milk", "boba-tea", "christmas-tree", "snowman"]
+  : ["butter", "strawberry-milk", "boba-tea", "panda", "cat", "bunny"])
   .map((slug) => getTemplate(slug)!)
   .filter(Boolean);
+const homeCategories = ko
+  ? KOREAN_CATEGORY_SLUGS.map((slug) => templateCategories.find((item) => item.slug === slug)!)
+  : templateCategories;
 
 const faqs = homeFaqs(lang, absoluteUrl(`${prefix}/how-to-make-a-paper-squishy/`));
 const jsonLd = [
@@ -52,34 +58,43 @@ const jsonLd = [
     <h1>{ko ? "무료 종이 스퀴시 도안" : "Free Paper Squishy Templates"}</h1>
     <p class="lede">
       {ko
-        ? "프린트해서 만드는 귀여운 종이 스퀴시 도안입니다. 컬러와 흑백 색칠용, A4와 US Letter PDF를 무료로 받으세요."
+        ? "한국어 페이지에서는 음식 5종과 크리스마스 5종을 받을 수 있어요. 컬러와 흑백 색칠용, A4 PDF입니다. 전체 120종은 영어 도안 페이지에 있습니다."
         : "Printable, cute paper squishy templates in color and black & white. Free A4 & US Letter PDFs."}
     </p>
     <div class="btn-row">
       <a class="btn btn-primary" href="#popular">{ko ? "무료 도안 보기" : "Browse Free Templates"}</a>
       <a class="btn btn-ghost" href={`${prefix}/paper-squishy-simulator/`}>{ko ? "종이 스퀴시 시뮬레이터" : "Paper Squishy Simulator"}</a>
     </div>
-    <p class="hero-count">{ko ? `${templates.length}종 무료 도안` : `${templates.length} free templates`}</p>
+    <p class="hero-count">{ko ? `${koreanTemplates().length}종 한국어 무료 도안` : `${templates.length} free templates`}</p>
   </section>
 
   <section id="categories" aria-labelledby="category-heading">
     <h2 class="section-title" id="category-heading">{ko ? "분류별로 보기" : "Browse by Category"}</h2>
     <div class="category-grid">
-      {templateCategories.map((cat) => {
-        const first = templatesInCategory(cat.slug)[0];
+      {homeCategories.map((cat) => {
+        const first = (ko ? koreanTemplatesInCategory(cat.slug) : templatesInCategory(cat.slug))[0];
+        const count = ko ? koreanTemplatesInCategory(cat.slug).length : templatesInCategory(cat.slug).length;
         return (
           <a class="category-card" href={`${prefix}/templates/${cat.slug}/`}>
             <img src={templateArt(first.slug, "color")} alt="" width="120" height="120" />
             <strong>{ko ? cat.nameKo : cat.name}</strong>
-            <span>{templatesInCategory(cat.slug).length}{ko ? "종" : " templates"}</span>
+            <span>{count}{ko ? "종" : " templates"}</span>
           </a>
         );
       })}
-      <a class="category-card" href={`${prefix}/squishy-coloring-pages/`}>
-        <img src={templateArt("butter", "coloring")} alt="" width="120" height="120" />
-        <strong>{ko ? "색칠 도안" : "Coloring Pages"}</strong>
-        <span>{ko ? "흑백 PDF" : "B&W PDFs"}</span>
-      </a>
+      {ko ? (
+        <a class="category-card" href="/templates/food/">
+          <img src={templateArt("panda", "color")} alt="" width="120" height="120" />
+          <strong>영어 도안 120종</strong>
+          <span>전체 목록</span>
+        </a>
+      ) : (
+        <a class="category-card" href="/squishy-coloring-pages/">
+          <img src={templateArt("butter", "coloring")} alt="" width="120" height="120" />
+          <strong>Coloring Pages</strong>
+          <span>B&W PDFs</span>
+        </a>
+      )}
     </div>
   </section>
 

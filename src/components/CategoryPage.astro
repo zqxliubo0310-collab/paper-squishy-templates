@@ -4,14 +4,14 @@ import TemplateCard from "./TemplateCard.astro";
 import CraftSteps from "./CraftSteps.astro";
 import FaqList from "./FaqList.astro";
 import SeedanceCallout from "./SeedanceCallout.astro";
-import { templatesInCategory, getCategory, templateCategories } from "../data/templates";
+import { templatesInCategory, koreanTemplatesInCategory, getCategory, templateCategories, KOREAN_CATEGORY_SLUGS } from "../data/templates";
 import { PACK_PRICE_USD } from "../data/christmas-pack";
 import type { SiteLang } from "../lib/i18n";
 interface Props { lang: SiteLang; category?: string; }
 const { lang, category = "christmas" } = Astro.props;
 const ko = lang === "ko";
 const prefix = ko ? "/ko" : "";
-const items = templatesInCategory(category);
+const items = ko ? koreanTemplatesInCategory(category) : templatesInCategory(category);
 const cat = getCategory(category);
 if (!cat) throw new Error(`Unknown category: ${category}`);
 const count = items.length;
@@ -39,7 +39,7 @@ const faqs = [
   {
     q: ko ? "색칠용만 인쇄할 수 있나요?" : "Can I print just the coloring page?",
     a: ko
-      ? `네. 색칠용 페이지는 이 사이트의 색칠 도안 모음에서도 받을 수 있어요.`
+      ? `네. PDF 2페이지가 같은 그림의 흑백 색칠용입니다. 인쇄할 때 2페이지만 고르시면 됩니다.`
       : `Yes. The black and white pages are also collected on the squishy coloring pages hub.`,
   },
 ];
@@ -79,7 +79,9 @@ const faqs = [
   </section>
 
   <p class="pack-link">
-    <a href={`${prefix}/squishy-coloring-pages/`}>{ko ? "색칠 도안 보기 →" : "See the coloring pages →"}</a>
+    {ko
+      ? <a href="/squishy-coloring-pages/">영어 색칠 도안 전체 보기 →</a>
+      : <a href="/squishy-coloring-pages/">See the coloring pages →</a>}
     ·
     <a href={`${prefix}/paper-squishy-simulator/`}>{ko ? "스퀴시 시뮬레이터 →" : "Try the paper squishy simulator →"}</a>
   </p>
@@ -104,9 +106,10 @@ const faqs = [
       <span class="kicker">{ko ? "다른 분류" : "More categories"}</span>
       <h2>{ko ? "다른 종이 스퀴시 도안" : "Browse the other categories"}</h2>
       <p class="category-jump">
-        {templateCategories.filter((item) => item.slug !== category).map((item) => (
+        {(ko ? KOREAN_CATEGORY_SLUGS.map((slug) => templateCategories.find((item) => item.slug === slug)!).filter((item) => item.slug !== category) : templateCategories.filter((item) => item.slug !== category)).map((item) => (
           <a href={`${prefix}/templates/${item.slug}/`}>{ko ? item.nameKo : item.name}</a>
         ))}
+        {ko && <a href="/templates/food/">영어 도안 120종 보기</a>}
       </p>
     </aside>
   )}

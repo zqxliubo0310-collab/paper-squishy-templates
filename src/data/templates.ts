@@ -228,13 +228,13 @@ export function orderFeaturedFirst(items: Template[]): Template[] {
 export const otherTemplates = (): Template[] =>
   templatesInCategory("food").filter((item) => item.slug !== FEATURED_SLUG);
 
-export function relatedTemplates(slug: string, limit = 4): Template[] {
+export function relatedTemplates(slug: string, limit = 4, pool: Template[] = templates): Template[] {
   const current = getTemplate(slug);
-  const sameCategory = templates.filter(
+  const sameCategory = pool.filter(
     (item) => item.slug !== slug && item.category === current?.category,
   );
   if (sameCategory.length >= limit) return sameCategory.slice(0, limit);
-  const extras = templates.filter(
+  const extras = pool.filter(
     (item) => item.slug !== slug && item.category !== current?.category,
   );
   return [...sameCategory, ...extras].slice(0, limit);
@@ -242,6 +242,34 @@ export function relatedTemplates(slug: string, limit = 4): Template[] {
 
 export function templatesInCategory(category: string): Template[] {
   return templates.filter((item) => item.category === category);
+}
+
+/** Korean template pages that were already live before the 120-template expansion. */
+export const KOREAN_TEMPLATE_SLUGS = [
+  "butter",
+  "strawberry-milk",
+  "toast-bread",
+  "potato-chips",
+  "boba-tea",
+  "christmas-tree",
+  "gingerbread-cookie",
+  "snowman",
+  "candy-cane",
+  "christmas-butter",
+] as const;
+
+export const KOREAN_CATEGORY_SLUGS = ["food", "christmas"] as const;
+
+export function hasKoreanTemplatePage(slug: string): boolean {
+  return (KOREAN_TEMPLATE_SLUGS as readonly string[]).includes(slug);
+}
+
+export function koreanTemplates(): Template[] {
+  return templates.filter((item) => hasKoreanTemplatePage(item.slug));
+}
+
+export function koreanTemplatesInCategory(category: string): Template[] {
+  return koreanTemplates().filter((item) => item.category === category);
 }
 
 export const templatePath = (slug: string) => {

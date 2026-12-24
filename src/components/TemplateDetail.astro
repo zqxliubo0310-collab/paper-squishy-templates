@@ -5,7 +5,7 @@ import CraftSteps from "./CraftSteps.astro";
 import FaqList from "./FaqList.astro";
 import {
   relatedTemplates, templatePath, templatePdf, templateArt, getCategory,
-  formatSizeCm, formatSizeIn, type Template,
+  formatSizeCm, formatSizeIn, koreanTemplates, templates, type Template,
 } from "../data/templates";
 import { craftSteps, materials } from "../data/craft";
 import { PACK_PRICE_USD } from "../data/christmas-pack";
@@ -111,7 +111,7 @@ const jsonLd = [
     })),
   },
 ];
-const related = relatedTemplates(item.slug);
+const related = relatedTemplates(item.slug, 4, ko ? koreanTemplates() : templates);
 ---
 
 <BaseLayout
@@ -191,9 +191,9 @@ const related = relatedTemplates(item.slug);
         <p>{ko ? item.tipKo : item.tip}</p>
         <p><a href={`${prefix}/how-to-make-a-paper-squishy/`}>{ko ? "전체 튜토리얼과 충전재 비교 보기" : "Read the full guide, including which stuffing feels best"}</a></p>
         <p>
-          <a href={`${prefix}/squishy-coloring-pages/${item.slug === "butter" ? "butter" : item.category}/`}>
-            {ko ? "이 도안의 색칠 페이지" : "Coloring page for this squishy"}
-          </a>
+          {ko
+            ? <a href="/squishy-coloring-pages/">영어 색칠 도안 보기</a>
+            : <a href={`/squishy-coloring-pages/${item.slug === "butter" ? "butter" : item.category}/`}>Coloring page for this squishy</a>}
           ·
           <a href={`${prefix}/paper-squishy-simulator/`}>{ko ? "시뮬레이터에서 눌러 보기" : "Try it in the simulator"}</a>
         </p>
@@ -217,7 +217,7 @@ const related = relatedTemplates(item.slug);
           ? <><a href="/ko/templates/christmas/">크리스마스 도안 전체</a>를 보시거나, <a href="/ko/christmas-pack/" data-analytics="pack_click_detail">크리스마스 컴플리트 팩</a>의 추가 20종을 확인해 보세요. ${PACK_PRICE_USD} 1회 결제입니다.</>
           : <>See <a href="/templates/christmas/">all free Christmas templates</a>, or the <a href="/christmas-pack/" data-analytics="pack_click_detail">Christmas Complete Pack</a>: 20 extra designs, ${PACK_PRICE_USD} one-time.</>)
         : (ko
-          ? <><a href={categoryHref}>{categoryName} 도안 전체</a>를 보시거나, <a href="/ko/squishy-coloring-pages/">색칠 도안</a>으로 넘어가 보세요.</>
+          ? <><a href={categoryHref}>{categoryName} 도안 전체</a>를 보시거나, <a href="/templates/food/">영어 도안 120종</a>을 확인해 보세요.</>
           : <>See <a href={categoryHref}>all {categoryName.toLowerCase()} templates</a>, or browse the <a href="/squishy-coloring-pages/">squishy coloring pages</a>.</>)}
     </p>
   </section>

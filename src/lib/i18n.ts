@@ -1,14 +1,25 @@
 import { absoluteUrl } from "../config";
-import { templates, templatePath, templateCategories } from "../data/templates";
+import {
+  KOREAN_CATEGORY_SLUGS,
+  koreanTemplates,
+  templatePath,
+  templateCategories,
+  templates,
+} from "../data/templates";
 
 export type SiteLang = "en" | "ko";
+
+const koreanTemplatePaths = koreanTemplates().flatMap((item) => [
+  templatePath(item.slug),
+  `/ko${templatePath(item.slug)}`,
+]);
 
 const bilingualExact = new Set([
   "/",
   "/ko/",
-  ...templateCategories.flatMap((item) => [
-    `/templates/${item.slug}/`,
-    `/ko/templates/${item.slug}/`,
+  ...KOREAN_CATEGORY_SLUGS.flatMap((slug) => [
+    `/templates/${slug}/`,
+    `/ko/templates/${slug}/`,
   ]),
   "/christmas-pack/",
   "/ko/christmas-pack/",
@@ -16,20 +27,9 @@ const bilingualExact = new Set([
   "/ko/how-to-make-a-paper-squishy/",
   "/ai-paper-squishy/",
   "/ko/ai-paper-squishy/",
-  "/squishy-coloring-pages/",
-  "/ko/squishy-coloring-pages/",
-  "/squishy-coloring-pages/butter/",
-  "/ko/squishy-coloring-pages/butter/",
-  ...["food", "animal", "christmas", "cute", "halloween", "fruit", "school"].flatMap((slug) => [
-    `/squishy-coloring-pages/${slug}/`,
-    `/ko/squishy-coloring-pages/${slug}/`,
-  ]),
   "/paper-squishy-simulator/",
   "/ko/paper-squishy-simulator/",
-  ...templates.flatMap((item) => [
-    templatePath(item.slug),
-    `/ko${templatePath(item.slug)}`,
-  ]),
+  ...koreanTemplatePaths,
 ]);
 
 /** Map an English path to its Korean counterpart (and reverse). */
@@ -102,15 +102,10 @@ export const indexedPathsEn = [
 
 export const indexedPathsKo = [
   "/ko/",
-  ...templateCategories.map((item) => `/ko/templates/${item.slug}/`),
+  ...KOREAN_CATEGORY_SLUGS.map((slug) => `/ko/templates/${slug}/`),
   "/ko/christmas-pack/",
   "/ko/how-to-make-a-paper-squishy/",
   "/ko/ai-paper-squishy/",
-  "/ko/squishy-coloring-pages/",
-  "/ko/squishy-coloring-pages/butter/",
-  ...["food", "animal", "christmas", "cute", "halloween", "fruit", "school"].map(
-    (slug) => `/ko/squishy-coloring-pages/${slug}/`,
-  ),
   "/ko/paper-squishy-simulator/",
-  ...templates.map((item) => `/ko${templatePath(item.slug)}`),
+  ...koreanTemplates().map((item) => `/ko${templatePath(item.slug)}`),
 ];

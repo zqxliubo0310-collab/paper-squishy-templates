@@ -1,8 +1,8 @@
 ---
 import CategoryPage from "../../../../components/CategoryPage.astro";
-import { templateCategories } from "../../../../data/templates";
+import { KOREAN_CATEGORY_SLUGS } from "../../../../data/templates";
 export function getStaticPaths() {
-  return templateCategories.map((item) => ({ params: { category: item.slug } }));
+  return KOREAN_CATEGORY_SLUGS.map((category) => ({ params: { category } }));
 }
 const category = Astro.params.category!;
 ---
