@@ -20,6 +20,8 @@ The homepage leads with five free evergreen food designs. Five free Christmas de
 - `/templates/christmas/candy-cane/`
 - `/templates/christmas/christmas-butter/`
 - `/how-to-make-a-paper-squishy/`
+- `/ai-paper-squishy/` — Seedance 2.6 prompt guide for paper-squishy clips
+- `/ko/ai-paper-squishy/` — Korean Seedance 2.6 prompt guide
 - `/christmas-pack/` — paid pack sales page ($9.99, one-time)
 - `/christmas-pack/thanks/` — post-checkout thank-you page (issues a download link only after the server verifies payment)
 - `/download/` — signed download page after a verified payment

@@ -3,6 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import TemplateCard from "./TemplateCard.astro";
 import CraftSteps from "./CraftSteps.astro";
 import FaqList from "./FaqList.astro";
+import SeedanceCallout from "./SeedanceCallout.astro";
 import { templatesInCategory, getCategory } from "../data/templates";
 import { PACK_PRICE_USD } from "../data/christmas-pack";
 import type { SiteLang } from "../lib/i18n";
@@ -87,6 +88,8 @@ const faqs = isFood
       <FaqList faqs={faqs} />
     </section>
   )}
+
+  {isFood && <SeedanceCallout lang={lang} />}
 
   {isFood ? (
     <aside class="pack-promo">

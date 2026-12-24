@@ -27,6 +27,7 @@ Free files are for personal, family, and classroom use. Please do not resell the
 ## How to make one
 
 - [How to make a paper squishy](https://paper-squishy-templates.vercel.app/how-to-make-a-paper-squishy/): Print, color, cut, tape, stuff, and seal. Includes stuffing, glue, age, and printing questions.
+- [Seedance 2.6 AI paper squishy prompts](https://paper-squishy-templates.vercel.app/ai-paper-squishy/): Example seedance-2.6 prompts for turning a photo of a finished paper squishy or a printable template into a squeeze clip. The drawings on this site are printable templates, not Seedance output.
 
 ## Paid pack
 
@@ -48,6 +49,7 @@ Free files are for personal, family, and classroom use. Please do not resell the
 - [캔디케인 종이 스퀴시 도안](https://paper-squishy-templates.vercel.app/ko/templates/christmas/candy-cane/)
 - [크리스마스 버터 종이 스퀴시 도안](https://paper-squishy-templates.vercel.app/ko/templates/christmas/christmas-butter/)
 - [종이 스퀴시 만드는 방법](https://paper-squishy-templates.vercel.app/ko/how-to-make-a-paper-squishy/): Korean how-to for print, tape, cut, and stuff.
+- [Seedance 2.6 AI 종이 스퀴시 프롬프트](https://paper-squishy-templates.vercel.app/ko/ai-paper-squishy/): Korean Seedance 2.6 prompt guide. The template art is printable paper craft, not AI-generated.
 - [크리스마스 컴플리트 팩](https://paper-squishy-templates.vercel.app/ko/christmas-pack/): 20 extra Christmas templates, one-time $9.99 USD.
 
 ## Optional
