@@ -2,17 +2,27 @@
 interface Props {
   promptId: string;
   lang?: "en" | "ko";
+  variant?: "copy" | "generate";
+  scrollTo?: string;
 }
-const { promptId, lang = "en" } = Astro.props;
+const { promptId, lang = "en", variant = "copy", scrollTo } = Astro.props;
 const ko = lang === "ko";
+const generate = variant === "generate";
+const copyLabel = generate
+  ? (ko ? "Seedance 2.6로 만들기" : "Try with Seedance 2.6")
+  : (ko ? "프롬프트 복사" : "Copy Prompt");
+const copiedLabel = generate
+  ? (ko ? "복사됨 · 생성기로 이동" : "Copied · scroll to generator")
+  : (ko ? "복사됨!" : "Copied!");
 ---
 <button
-  class="btn btn-ghost copy-prompt"
+  class:list={["btn", generate ? "btn-primary" : "btn-ghost", "copy-prompt", generate && "copy-generate"]}
   type="button"
   data-copy-prompt={promptId}
-  data-copy-label={ko ? "프롬프트 복사" : "Copy Prompt"}
-  data-copied-label={ko ? "복사됨!" : "Copied!"}
-  data-analytics="seedance_copy_prompt"
+  data-copy-label={copyLabel}
+  data-copied-label={copiedLabel}
+  data-scroll-to={scrollTo}
+  data-analytics={generate ? "seedance_try_click" : "seedance_copy_prompt"}
 >
-  {ko ? "프롬프트 복사" : "Copy Prompt"}
+  {copyLabel}
 </button>

@@ -225,6 +225,10 @@ const aiHref = lang === "ko" ? "/ko/ai-paper-squishy/" : "/ai-paper-squishy/";
           button.classList.remove("is-copied");
         }, 1600);
         resetCopyButtons.set(button, timer);
+        const scrollId = button.dataset.scrollTo;
+        if (scrollId) {
+          document.getElementById(scrollId)?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
       });
     </script>
     <Analytics />

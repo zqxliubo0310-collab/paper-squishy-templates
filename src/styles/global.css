@@ -956,9 +956,47 @@ body:has(.home-minimal) .lang-hint { display: none; } /* nav has 한국어 */
 .copy-prompt {
   min-width: 9.5rem;
 }
+.copy-generate {
+  min-width: 14.5rem;
+}
 .copy-prompt.is-copied {
   border-color: var(--pine);
   color: var(--pine);
+}
+.seedance-embed {
+  margin: 1.8rem 0 2rem;
+  scroll-margin-top: 1rem;
+}
+.seedance-embed-frame {
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.seedance-embed iframe {
+  display: block;
+  width: 100%;
+  min-height: 780px;
+  height: 86vh;
+  border: 0;
+  background: #fff;
+}
+.seedance-embed-fallback {
+  margin: 0.7rem 0 0;
+  font-size: 0.92rem;
+}
+.seedance-embed-fallback a {
+  color: var(--muted);
+  font-weight: 650;
+}
+.seedance-steps { margin-top: 0.4rem; }
+@media (max-width: 699px) {
+  .seedance-embed iframe {
+    min-height: 780px;
+    height: 92vh;
+  }
+  .copy-generate { min-width: 0; width: 100%; }
 }
 @media (min-width: 800px) {
   .seedance-callout-grid,
