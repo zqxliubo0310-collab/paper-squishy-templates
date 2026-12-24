@@ -3,7 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import TemplateCard from "./TemplateCard.astro";
 import CraftSteps from "./CraftSteps.astro";
 import FaqList from "./FaqList.astro";
-import { templates } from "../data/templates";
+import { templatesInCategory } from "../data/templates";
 import { craftSteps, materials } from "../data/craft";
 import { absoluteUrl } from "../config";
 import type { SiteLang } from "../lib/i18n";
@@ -16,8 +16,8 @@ const title = ko
   ? "종이 스퀴시 만들기 방법 & 준비물 총정리 (무료 A4 도안 포함)"
   : "How to Make a Paper Squishy (Print, Tape, Cut and Stuff)";
 const description = ko
-  ? "집에 있는 프린터와 A4 용지, 투명테이프, 솜만으로 종이 스퀴시를 만드는 방법을 단계별로 안내합니다. 스퀴시 도안 프린트 요령, 충전재 비교, 이음매가 벌어질 때 대처법, 무료 A4 도안 5종까지 한곳에서 확인하세요."
-  : "Make a paper squishy with printer paper, clear packing tape and soft stuffing. Six steps, which stuffing feels best, how to fix a seam that pops, and five free Christmas templates.";
+  ? "집에 있는 프린터와 A4 용지, 투명테이프, 솜만으로 종이 스퀴시를 만드는 방법을 단계별로 안내합니다. 스퀴시 도안 프린트 요령, 충전재 비교, 이음매가 벌어질 때 대처법, 무료 음식·크리스마스 A4 도안까지 한곳에서 확인하세요."
+  : "Make a paper squishy with printer paper, clear packing tape and soft stuffing. Six steps, which stuffing feels best, how to fix a seam that pops, and free food and Christmas templates.";
 
 const stuffing = ko
   ? [
@@ -38,7 +38,7 @@ const faqs = ko
       { q: "테이프 대신 풀을 써도 되나요?", a: "가장자리를 붙이는 데는 쓸 수 있어요. 틈을 남기고 말린 뒤 충전하고 마지막 틈을 막으면 됩니다. 다만 표면에 테이프를 덮는 단계는 그대로 하시는 걸 권해요. 말랑함과 내구성이 거기서 나옵니다." },
       { q: "폼이나 실리콘 없이도 스퀴시가 되나요?", a: "네. 종이 스퀴시는 복사용지에 투명 테이프를 덮어 겉면을 만들고, 안을 느슨하게 채우는 방식이라 폼·실리콘·접착제가 필요 없습니다. 가게에서 파는 폼 스퀴시와 같은 물건은 아니지만, 눌렀다 놓으면 천천히 돌아오는 느낌은 비슷하게 낼 수 있어요." },
       { q: "몇 살부터 할 수 있나요?", a: "가위질을 도와주면 대략 6세 이상에게 잘 맞아요. 더 어린아이는 보호자가 오리고 아이가 색칠과 충전을 맡으면 됩니다. 비닐 조각과 작은 충전재는 3세 미만 아이 곁에 두지 마세요." },
-      { q: "종이 스퀴시 도안 무료 다운로드는 어디서요?", a: `무료 크리스마스 만들기 도안 5종은 ${absoluteUrl("/ko/templates/christmas/")} 에서 받을 수 있어요. 가입은 필요 없습니다.` },
+      { q: "종이 스퀴시 도안 무료 다운로드는 어디서요?", a: `무료 음식 스퀴시 도안 5종은 ${absoluteUrl("/ko/templates/food/")} 에서, 크리스마스 만들기 도안 5종은 ${absoluteUrl("/ko/templates/christmas/")} 에서 받을 수 있어요. 가입은 필요 없습니다.` },
     ]
   : [
       { q: "Why cover the paper with tape before cutting?", a: "Bare paper frays at the corners after a few squeezes and the drawing scuffs. Clear packing tape gives it a smooth shell that won't tear in small hands. Doing it before you cut means the scissors go through tape and paper together, which leaves a much cleaner edge than taping a cut-out piece." },
@@ -46,7 +46,7 @@ const faqs = ko
       { q: "Can I use glue instead of tape?", a: "For joining the edges, yes: glue them, leave a gap, let it dry, stuff it, then glue the last opening. I'd still cover the art with clear tape first, though, because that's where the squishy feel and the durability come from." },
       { q: "Do I need foam or silicone to make a squishy at home?", a: "No. A paper squishy uses taped printer paper for the shell and loose stuffing inside, so there's no foam, silicone, or glue to buy. It isn't the same object as a shop-bought foam squishy, but stuffed loosely it does give you that slow spring back." },
       { q: "What age is this for?", a: "About 6 and up with help on the scissors. Younger kids can do the coloring and stuffing while an adult cuts. Keep plastic strips and small stuffing pieces away from children under 3." },
-      { q: "Where can I download a free template?", a: `The five free Christmas templates are on ${absoluteUrl("/templates/christmas/")}. No sign-up is required.` },
+      { q: "Where can I download a free template?", a: `The five free food templates are on ${absoluteUrl("/templates/food/")}, and the five Christmas templates are on ${absoluteUrl("/templates/christmas/")}. No sign-up is required.` },
     ];
 
 const jsonLd = [
@@ -127,8 +127,8 @@ const jsonLd = [
     </div>
     <p class="section-intro">
       {ko
-        ? "처음이라면 크리스마스 버터나 눈사람으로 시작해 보세요. 버터는 모서리만 둥근 직사각형이라 오릴 곡선이 거의 없고, 눈사람은 큰 동그라미 두 개예요. 캔디케인은 갈고리 안쪽이 좁아서 두 번째쯤에 두는 게 좋습니다."
-        : "If this is your first, start with the Christmas butter or the snowman. The butter is a rounded rectangle with almost nothing to steer around, and the snowman is two big circles. Save the candy cane for second, because the inside of its hook is tight."}
+        ? "처음이라면 버터나 딸기우유로 시작해 보세요. 버터는 모서리만 둥근 직사각형이라 오릴 곡선이 거의 없고, 딸기우유는 위가 살짝 좁은 팩 모양입니다. 버블티 빨대는 가늘어서 두 번째쯤에 두는 게 좋습니다."
+        : "If this is your first, start with the classic butter or the strawberry milk. The butter is a rounded rectangle with almost nothing to steer around, and the milk carton is a slightly tapered pack. Save the boba straw for second, because it's the narrowest piece in the food set."}
     </p>
   </section>
 
@@ -138,14 +138,14 @@ const jsonLd = [
   </section>
 
   <section class="section">
-    <h2 class="section-title">{ko ? "무료 크리스마스 도안으로 시작하기" : "Start with a free Christmas template"}</h2>
+    <h2 class="section-title">{ko ? "무료 음식 도안으로 시작하기" : "Start with a free food template"}</h2>
     <div class="grid grid-templates">
-      {templates.map((item) => <TemplateCard item={item} lang={lang} />)}
+      {templatesInCategory("food").map((item) => <TemplateCard item={item} lang={lang} />)}
     </div>
     <p class="pack-link">
       {ko
-        ? <><a href="/ko/templates/christmas/">무료 도안 전체</a>를 보시거나, <a href="/ko/christmas-pack/" data-analytics="pack_click_howto">크리스마스 컴플리트 팩</a>을 확인해 보세요. 추가 도안 20종, $9.99 1회 결제, 컬러+색칠용 A4·US Letter PDF 80개 ZIP 즉시 다운로드입니다.</>
-        : <>See <a href="/templates/christmas/">all the free Christmas templates</a>, or the <a href="/christmas-pack/" data-analytics="pack_click_howto">Christmas Complete Pack</a>: 20 extra designs, $9.99 one-time, instant ZIP of 80 PDFs (color + coloring, A4 + US Letter).</>}
+        ? <><a href="/ko/templates/food/">음식 도안 전체</a>를 보시거나, <a href="/ko/templates/christmas/">홀리데이·시즌 한정 도안</a>과 <a href="/ko/christmas-pack/" data-analytics="pack_click_howto">크리스마스 컴플리트 팩</a>을 확인해 보세요.</>
+        : <>See <a href="/templates/food/">all the free food templates</a>, the <a href="/templates/christmas/">Holiday & Seasonal Templates</a>, or the <a href="/christmas-pack/" data-analytics="pack_click_howto">Christmas Complete Pack</a>: 20 extra designs, $9.99 one-time, instant ZIP of 80 PDFs (color + coloring, A4 + US Letter).</>}
     </p>
   </section>
 </BaseLayout>

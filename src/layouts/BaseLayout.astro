@@ -43,7 +43,7 @@ const pageTitle =
     : `${title} | ${siteConfig.name}`;
 const shareTitle = ogTitle || pageTitle;
 const shareDescription = ogDescription || description;
-const shareImage = absoluteUrl(ogImage || "/images/previews/christmas-butter.png");
+const shareImage = absoluteUrl(ogImage || "/images/previews/butter.png");
 const current = path;
 const alternate = hasKoreanCounterpart(path)
   ? counterpartPath(path, lang === "ko" ? "en" : "ko")
@@ -53,6 +53,7 @@ const alternate = hasKoreanCounterpart(path)
 const switchHref = languageSwitchHref(alternate);
 const alts = hreflangLinks(path);
 const homeHref = lang === "ko" ? "/ko/" : "/";
+const foodHref = lang === "ko" ? "/ko/templates/food/" : "/templates/food/";
 const christmasHref = lang === "ko" ? "/ko/templates/christmas/" : "/templates/christmas/";
 const packHref = lang === "ko" ? "/ko/christmas-pack/" : "/christmas-pack/";
 const howToHref = lang === "ko" ? "/ko/how-to-make-a-paper-squishy/" : "/how-to-make-a-paper-squishy/";
@@ -92,13 +93,13 @@ const howToHref = lang === "ko" ? "/ko/how-to-make-a-paper-squishy/" : "/how-to-
       <nav class="nav" aria-label={lang === "ko" ? "주요 메뉴" : "Primary"}>
         {lang === "ko" ? (
           <>
-            <a href={christmasHref} aria-current={current.includes("/templates/christmas") ? "page" : undefined}>도안</a>
+            <a href={foodHref} aria-current={current.includes("/templates/food") ? "page" : undefined}>도안</a>
             <a href={howToHref} aria-current={current.includes("/how-to-make-a-paper-squishy") ? "page" : undefined}>만드는 방법</a>
             <a href={packHref} aria-current={current.includes("/christmas-pack") ? "page" : undefined}>크리스마스 팩 (${PACK_PRICE_USD})</a>
           </>
         ) : (
           <>
-            <a href={christmasHref} aria-current={current.startsWith("/templates/christmas") ? "page" : undefined}>Templates</a>
+            <a href={foodHref} aria-current={current.startsWith("/templates/food") ? "page" : undefined}>Templates</a>
             <a href={howToHref} aria-current={current.startsWith("/how-to-make-a-paper-squishy") ? "page" : undefined}>How to make</a>
             <a href={packHref} aria-current={current.startsWith("/christmas-pack") ? "page" : undefined}>Christmas Pack (${PACK_PRICE_USD})</a>
           </>
@@ -128,6 +129,10 @@ const howToHref = lang === "ko" ? "/ko/how-to-make-a-paper-squishy/" : "/how-to-
             보호자와 함께, 충전재는 3세 미만 아이 곁에 두지 마세요.
           </p>
           <p>
+            <a href="/ko/templates/food/">음식 도안</a>
+            ·
+            <a href="/ko/templates/christmas/">크리스마스 도안</a>
+            ·
             <a href="/ko/christmas-pack/">크리스마스 컴플리트 팩</a>
             ·
             <a href="/terms/">이용약관</a>
@@ -145,6 +150,10 @@ const howToHref = lang === "ko" ? "/ko/how-to-make-a-paper-squishy/" : "/how-to-
             help with scissors, and stuffing should stay away from children under 3.
           </p>
           <p>
+            <a href="/templates/food/">Food templates</a>
+            ·
+            <a href="/templates/christmas/">Christmas templates</a>
+            ·
             <a href="/christmas-pack/">Christmas Complete Pack</a>
             ·
             <a href="/terms/">Terms</a>

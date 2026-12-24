@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Strawberry milk carton paper squishy, front, color">
+  <title>Strawberry milk carton paper squishy, front, color</title>
+  
+    <defs><clipPath id="carton-color-front"><path d="M 86 42 L 274 42 Q 292 42 294 60 L 318 448 Q 320 468 300 468 L 60 468 Q 40 468 42 448 L 66 60 Q 68 42 86 42 Z"/></clipPath></defs>
+    <path d="M 86 42 L 274 42 Q 292 42 294 60 L 318 448 Q 320 468 300 468 L 60 468 Q 40 468 42 448 L 66 60 Q 68 42 86 42 Z" fill="#F7B7C8" stroke="#2A241C" stroke-width="5" stroke-linejoin="round"/>
+    <g clip-path="url(#carton-color-front)">
+      <path d="M 78 42 L 282 42 L 276 92 L 84 92 Z" fill="#FFF4F7" stroke="#2A241C" stroke-width="4.2" stroke-linejoin="round"/>
+      <rect x="40" y="92" width="280" height="28" fill="#E24B5A" stroke="#2A241C" stroke-width="3.6"/>
+    </g>
+    <path d="M 86 42 L 274 42 Q 292 42 294 60 L 318 448 Q 320 468 300 468 L 60 468 Q 40 468 42 448 L 66 60 Q 68 42 86 42 Z" fill="none" stroke="#2A241C" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="108" y="338" width="144" height="52" rx="12" fill="#FFF8EE" stroke="#2A241C" stroke-width="3.4"/>
+    
+    <path d="M 180 213.3
+      C 157 199.5 159.3 178.8 180 181.1
+      C 200.7 178.8 203 199.5 180 213.3 Z"
+      fill="#E24B5A" stroke="#2A241C" stroke-width="3.6799999999999997" stroke-linejoin="round"/>
+    <path d="M 165.05 181.1
+      Q 173.1 165 180 178.8
+      Q 186.9 165 194.95 181.1
+      Q 180 185.7 165.05 181.1 Z"
+      fill="#3E9A68" stroke="#2A241C" stroke-width="2.76" stroke-linejoin="round"/>
+    <circle cx="173.1" cy="192.6" r="1.9549999999999998" fill="#F7E7C6"/>
+    <circle cx="186.9" cy="194.9" r="1.9549999999999998" fill="#F7E7C6"/>
+    <circle cx="180" cy="202.95" r="1.9549999999999998" fill="#F7E7C6"/>
+  
+    
+    <ellipse cx="162.07999999999998" cy="298.72" rx="8.96" ry="5.6000000000000005" fill="#F4A8A0" opacity="0.85"/>
+       <ellipse cx="197.92000000000002" cy="298.72" rx="8.96" ry="5.6000000000000005" fill="#F4A8A0" opacity="0.85"/>
+    <circle cx="171.04" cy="286.4" r="4.704000000000001" fill="#2A241C"/>
+    <circle cx="188.96" cy="286.4" r="4.704000000000001" fill="#2A241C"/>
+    <circle cx="169.36" cy="283.04" r="2.4640000000000004" fill="#fff"/>
+       <circle cx="187.28" cy="283.04" r="2.4640000000000004" fill="#fff"/>
+    <path d="M 169.92 300.96 Q 180 309.92 190.08 300.96" fill="none" stroke="#2A241C" stroke-width="2.9120000000000004" stroke-linecap="round"/>
+  
+  <text x="180" y="372" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="700" fill="#2A241C" letter-spacing="1.4">MILK</text>
+</svg>

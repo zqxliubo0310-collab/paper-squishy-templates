@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 400" width="420" height="400" role="img" aria-label="Kawaii toast bread paper squishy, front, color">
+  <title>Kawaii toast bread paper squishy, front, color</title>
+  
+    <path d="M 78 108
+      C 78 52 128 28 210 28
+      C 292 28 342 52 342 108
+      L 342 292
+      C 342 338 300 368 210 368
+      C 120 368 78 338 78 292
+      Z" fill="#C4844A" stroke="#2A241C" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 112 122
+      C 112 82 148 64 210 64
+      C 272 64 308 82 308 122
+      L 308 282
+      C 308 314 276 334 210 334
+      C 144 334 112 314 112 282
+      Z" fill="#F6E2B8" stroke="#2A241C" stroke-width="4"/>
+    
+      <ellipse cx="158" cy="156" rx="36" ry="22" fill="#D6453D" stroke="#2A241C" stroke-width="3.4"/>
+      <rect x="226" y="136" width="54" height="38" rx="8" fill="#F5C518" stroke="#2A241C" stroke-width="3.4"/>
+    
+    
+    <ellipse cx="191.12" cy="243.08" rx="9.44" ry="5.8999999999999995" fill="#F4A8A0" opacity="0.85"/>
+       <ellipse cx="228.88" cy="243.08" rx="9.44" ry="5.8999999999999995" fill="#F4A8A0" opacity="0.85"/>
+    <circle cx="200.56" cy="230.1" r="4.9559999999999995" fill="#2A241C"/>
+    <circle cx="219.44" cy="230.1" r="4.9559999999999995" fill="#2A241C"/>
+    <circle cx="198.79" cy="226.56" r="2.596" fill="#fff"/>
+       <circle cx="217.67" cy="226.56" r="2.596" fill="#fff"/>
+    <path d="M 199.38 245.44 Q 210 254.88 220.62 245.44" fill="none" stroke="#2A241C" stroke-width="3.068" stroke-linecap="round"/>
+  
+  
+</svg>

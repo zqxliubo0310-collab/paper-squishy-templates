@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 400" width="420" height="400" role="img" aria-label="Kawaii toast bread paper squishy, back, coloring">
+  <title>Kawaii toast bread paper squishy, back, coloring</title>
+  <g transform="translate(420, 0) scale(-1, 1)">
+    <path d="M 78 108
+      C 78 52 128 28 210 28
+      C 292 28 342 52 342 108
+      L 342 292
+      C 342 338 300 368 210 368
+      C 120 368 78 338 78 292
+      Z" fill="#fff" stroke="#2A241C" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 112 122
+      C 112 82 148 64 210 64
+      C 272 64 308 82 308 122
+      L 308 282
+      C 308 314 276 334 210 334
+      C 144 334 112 314 112 282
+      Z" fill="#fff" stroke="#2A241C" stroke-width="4"/>
+    
+      <ellipse cx="210" cy="156" rx="48" ry="24" fill="#fff" stroke="#2A241C" stroke-width="3.4"/>
+    
+    
+  </g>
+</svg>

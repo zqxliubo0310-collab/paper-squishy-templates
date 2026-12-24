@@ -11,6 +11,7 @@ export type TemplateCategory = {
 };
 
 export const templateCategories: TemplateCategory[] = [
+  { slug: "food", name: "Food", nameKo: "음식" },
   { slug: "christmas", name: "Christmas", nameKo: "크리스마스" },
 ];
 
@@ -38,6 +39,81 @@ export type Template = {
 };
 
 export const templates: Template[] = [
+  {
+    slug: "butter",
+    category: "food",
+    sizeA4: [7.8, 3.6],
+    sizeLetter: [8.0, 3.7],
+    difficulty: "Easiest",
+    difficultyKo: "가장 쉬움",
+    tip: "A rounded rectangle, so there's nothing to steer around and it's the best first squishy for small hands. It's also noticeably smaller and flatter than the other four, which means it needs very little stuffing. Overfill it and the long edges bow out and peel.",
+    tipKo: "모서리만 둥근 직사각형이라 피해 갈 곡선이 없어서, 작은 손이 처음 만들기에 가장 좋아요. 나머지 넷보다 확실히 작고 납작해서 충전재도 조금만 필요합니다. 너무 넣으면 긴 가장자리가 볼록해지며 테이프가 벌어져요.",
+    name: "Classic Butter",
+    nameKo: "버터 종이 스퀴시",
+    short: "A classic butter stick in a bright yellow wrapper, ready to tape and stuff.",
+    shortKo: "밝은 노란 포장에 싸인 기본 버터예요. 테이프를 붙이고 채우면 바로 완성됩니다.",
+    accent: "#d4a017",
+  },
+  {
+    slug: "strawberry-milk",
+    category: "food",
+    sizeA4: [6.8, 10.4],
+    sizeLetter: [7.0, 10.8],
+    difficulty: "Easy",
+    difficultyKo: "쉬움",
+    tip: "The carton is a slightly tapered rectangle, so the long sides are almost straight. Cut those first, then round the four corners. Leave the stuffing gap on the bottom edge, which is the widest and easiest to tape shut.",
+    tipKo: "위가 살짝 좁은 직사각형이라 긴 옆면은 거의 곧아요. 옆면을 먼저 오리고 네 모서리를 둥글게 다듬으면 됩니다. 충전 틈은 가장 넓고 막기 쉬운 아래쪽에 남겨 주세요.",
+    name: "Strawberry Milk",
+    nameKo: "딸기우유 종이 스퀴시",
+    short: "A pink convenience-store milk carton with a strawberry and a kawaii face.",
+    shortKo: "딸기와 웃는 얼굴이 있는 분홍 편의점 우유팩이에요.",
+    accent: "#d46a86",
+  },
+  {
+    slug: "toast-bread",
+    category: "food",
+    sizeA4: [5.6, 7.2],
+    sizeLetter: [5.8, 7.4],
+    difficulty: "Easy",
+    difficultyKo: "쉬움",
+    tip: "Almost everything here is a round curve, so it's kinder than it looks. On the coloring page, leave the jam and butter shapes empty until the end so the markers don't wander into the crust.",
+    tipKo: "거의 전부 둥근 곡선이라 보기보다 쉽습니다. 색칠용에서는 잼과 버터 자리를 마지막에 칠해야 빵 테두리로 색이 번지지 않아요.",
+    name: "Kawaii Toast Bread",
+    nameKo: "식빵 종이 스퀴시",
+    short: "A caramel-crust toast slice with jam, butter, and a blushing smile.",
+    shortKo: "캐러멜색 빵 테두리에 잼과 버터, 볼터치 웃는 얼굴이 있는 식빵이에요.",
+    accent: "#b56a32",
+  },
+  {
+    slug: "potato-chips",
+    category: "food",
+    sizeA4: [6.5, 10.5],
+    sizeLetter: [6.7, 10.8],
+    difficulty: "Easy",
+    difficultyKo: "쉬움",
+    tip: "A standard rectangle, which makes this a handy piece for a squishy book or mini-mart play set. The zigzag seals are printed inside the outline, so you still cut a clean rectangle and don't have to follow every tooth.",
+    tipKo: "기본 직사각형이라 스퀴시북이나 편의점 놀이에 넣기 좋아요. 지그재그 밀봉선은 윤곽 안쪽에 그려져 있어서, 톱니를 따라가지 않고 깨끗한 직사각형으로 오리시면 됩니다.",
+    name: "Potato Chips Bag",
+    nameKo: "과자 봉지 종이 스퀴시",
+    short: "A snack bag with crimped seals, two chips, and a kawaii face.",
+    shortKo: "밀봉 주름과 과자 두 개, 웃는 얼굴이 있는 과자 봉지예요.",
+    accent: "#c4923a",
+  },
+  {
+    slug: "boba-tea",
+    category: "food",
+    sizeA4: [5.4, 11.0],
+    sizeLetter: [5.5, 11.3],
+    difficulty: "Easy to medium",
+    difficultyKo: "쉬움~보통",
+    tip: "The cup is a simple taper, but the straw is narrow. Cut the cup first, then the straw, and tape the straw with short strips. On the coloring page the pearls, tea, and straw are empty outlines, so kids can pick every color.",
+    tipKo: "컵은 단순한 사다리꼴이지만 빨대는 가늘어요. 컵을 먼저 오리고 빨대를 나중에 오린 뒤, 빨대는 짧은 테이프로 붙이세요. 색칠용에서는 펄과 밀크티, 빨대가 빈 윤곽이라 아이가 색을 직접 고를 수 있어요.",
+    name: "Boba Milk Tea",
+    nameKo: "버블티 종이 스퀴시",
+    short: "A milk tea cup with a wide straw, boba pearls, and a kawaii face.",
+    shortKo: "넓은 빨대와 버블, 웃는 얼굴이 있는 밀크티 컵이에요.",
+    accent: "#a65b2b",
+  },
   {
     slug: "christmas-tree",
     category: "christmas",
@@ -119,14 +195,18 @@ export function getTemplate(slug: string): Template | undefined {
   return templates.find((item) => item.slug === slug);
 }
 
+export function getCategory(slug: string): TemplateCategory | undefined {
+  return templateCategories.find((item) => item.slug === slug);
+}
+
 /**
- * The site leads with the Christmas butter. That's an editorial choice, and
+ * The site leads with the classic butter. That's an editorial choice, and
  * the difficulty data backs the claim we actually make about it: a rounded
  * rectangle is the easiest cut of the five, so it's the sensible first make.
  * We have no download or sales numbers to call it the most popular, and the
  * copy doesn't.
  */
-export const FEATURED_SLUG = "christmas-butter";
+export const FEATURED_SLUG = "butter";
 
 export const featuredTemplate = (): Template => getTemplate(FEATURED_SLUG)!;
 
@@ -139,10 +219,18 @@ export function orderFeaturedFirst(items: Template[]): Template[] {
 }
 
 export const otherTemplates = (): Template[] =>
-  templates.filter((item) => item.slug !== FEATURED_SLUG);
+  templatesInCategory("food").filter((item) => item.slug !== FEATURED_SLUG);
 
 export function relatedTemplates(slug: string, limit = 4): Template[] {
-  return templates.filter((item) => item.slug !== slug).slice(0, limit);
+  const current = getTemplate(slug);
+  const sameCategory = templates.filter(
+    (item) => item.slug !== slug && item.category === current?.category,
+  );
+  if (sameCategory.length >= limit) return sameCategory.slice(0, limit);
+  const extras = templates.filter(
+    (item) => item.slug !== slug && item.category !== current?.category,
+  );
+  return [...sameCategory, ...extras].slice(0, limit);
 }
 
 export function templatesInCategory(category: string): Template[] {
@@ -150,8 +238,17 @@ export function templatesInCategory(category: string): Template[] {
 }
 
 export const templatePath = (slug: string) => {
-  const category = getTemplate(slug)?.category ?? "christmas";
+  const category = getTemplate(slug)?.category ?? "food";
   return `/templates/${category}/${slug}/`;
+};
+
+export const categoryPath = (category: string) => `/templates/${category}/`;
+
+export const templateArtSize = (slug: string): [number, number] => {
+  if (slug === "butter" || slug === "christmas-butter") return [480, 300];
+  if (slug === "toast-bread") return [420, 400];
+  if (slug === "boba-tea") return [360, 510];
+  return [360, 500];
 };
 
 /**

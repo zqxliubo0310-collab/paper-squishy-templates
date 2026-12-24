@@ -15,10 +15,11 @@ const mainPaper = ko ? "a4" : "letter";
 const otherPaper = ko ? "letter" : "a4";
 const name = ko ? item.nameKo : item.name;
 const href = ko ? `/ko${templatePath(item.slug)}` : templatePath(item.slug);
+const koLabel = name.includes("종이 스퀴시") ? name : `${name} 종이 스퀴시`;
 // Kept from the Korean SEO round, where this exact alt was chosen on purpose.
 const colorAlt = ko && item.slug === "christmas-tree"
   ? "크리스마스 트리 스퀴시 만들기 무료 도안 앞뒷면 A4"
-  : ko ? `${name} 종이 스퀴시 컬러 도안 앞면` : `${name} paper squishy template in color, front`;
+  : ko ? `${koLabel} 컬러 도안 앞면` : `${name} paper squishy template in color, front`;
 const paperLabel = (p: string) => (p === "a4" ? "A4" : "US Letter");
 ---
 
@@ -30,7 +31,7 @@ const paperLabel = (p: string) => (p === "a4" ? "A4" : "US Letter");
         <figcaption>{ko ? "컬러" : "Color"}</figcaption>
       </figure>
       <figure class="is-line">
-        <img src={templateArt(item.slug, "coloring")} alt={ko ? `${name} 색칠용 흑백 윤곽선 도안` : `${name} black and white coloring version`} loading="lazy" />
+        <img src={templateArt(item.slug, "coloring")} alt={ko ? `${koLabel} 색칠용 흑백 윤곽선 도안` : `${name} black and white coloring version`} loading="lazy" />
         <figcaption>{ko ? "색칠용" : "Color it in"}</figcaption>
       </figure>
     </div>

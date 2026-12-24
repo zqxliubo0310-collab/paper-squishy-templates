@@ -1,10 +1,10 @@
 ---
 import TemplateDetail from "../../../../components/TemplateDetail.astro";
-import { templates, getTemplate } from "../../../../data/templates";
+import { templatesInCategory, getTemplate } from "../../../../data/templates";
 export function getStaticPaths() {
-  return templates.map((item) => ({ params: { slug: item.slug } }));
+  return templatesInCategory("christmas").map((item) => ({ params: { slug: item.slug } }));
 }
 const item = getTemplate(Astro.params.slug!);
-if (!item) throw new Error(`Unknown template: ${Astro.params.slug}`);
+if (!item || item.category !== "christmas") throw new Error(`Unknown template: ${Astro.params.slug}`);
 ---
 <TemplateDetail item={item} lang="ko" />

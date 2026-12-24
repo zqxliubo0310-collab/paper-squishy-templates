@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 510" width="360" height="510" role="img" aria-label="Boba milk tea paper squishy, back, color">
+  <title>Boba milk tea paper squishy, back, color</title>
+  <g transform="translate(360, 0) scale(-1, 1)">
+    <rect x="196" y="28" width="34" height="168" rx="12" fill="#E24B5A" stroke="#2A241C" stroke-width="4"/>
+    <ellipse cx="180" cy="148" rx="108" ry="22" fill="#FFF8EE" stroke="#2A241C" stroke-width="4.5"/>
+    <path d="M 78 156 L 282 156 L 262 462 Q 260 476 246 476 L 114 476 Q 100 476 98 462 Z" fill="#F4D7B0" stroke="#2A241C" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 92 214 L 268 214 L 252 450 L 108 450 Z" fill="#C9844A" stroke="#2A241C" stroke-width="3.6" stroke-linejoin="round"/>
+    
+    <circle cx="132" cy="418" r="11" fill="#3A2A22" stroke="#2A241C" stroke-width="3"/>
+    <circle cx="158" cy="430" r="11" fill="#3A2A22" stroke="#2A241C" stroke-width="3"/>
+    <circle cx="186" cy="420" r="11" fill="#3A2A22" stroke="#2A241C" stroke-width="3"/>
+    <circle cx="214" cy="432" r="11" fill="#3A2A22" stroke="#2A241C" stroke-width="3"/>
+    <circle cx="236" cy="416" r="11" fill="#3A2A22" stroke="#2A241C" stroke-width="3"/>
+    <circle cx="146" cy="400" r="10" fill="#3A2A22" stroke="#2A241C" stroke-width="3"/>
+    <circle cx="176" cy="404" r="10" fill="#3A2A22" stroke="#2A241C" stroke-width="3"/>
+    <circle cx="206" cy="400" r="10" fill="#3A2A22" stroke="#2A241C" stroke-width="3"/>
+  
+    
+  </g>
+</svg>
