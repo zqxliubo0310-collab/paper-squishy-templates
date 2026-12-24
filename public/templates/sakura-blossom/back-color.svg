@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Sakura blossom paper squishy, back, color">
+  <title>Sakura blossom paper squishy, back, color</title>
+  <g transform="translate(360, 0) scale(-1, 1)">
+        <ellipse cx="180" cy="168" rx="48" ry="78" transform="rotate(0 180 250)" fill="#F7C6D4" stroke="#2A241C" stroke-width="4.2"/><ellipse cx="180" cy="168" rx="48" ry="78" transform="rotate(72 180 250)" fill="#F7C6D4" stroke="#2A241C" stroke-width="4.2"/><ellipse cx="180" cy="168" rx="48" ry="78" transform="rotate(144 180 250)" fill="#F7C6D4" stroke="#2A241C" stroke-width="4.2"/><ellipse cx="180" cy="168" rx="48" ry="78" transform="rotate(216 180 250)" fill="#F7C6D4" stroke="#2A241C" stroke-width="4.2"/><ellipse cx="180" cy="168" rx="48" ry="78" transform="rotate(288 180 250)" fill="#F7C6D4" stroke="#2A241C" stroke-width="4.2"/>
+        <circle cx="180" cy="250" r="36" fill="#F5C518" stroke="#2A241C" stroke-width="4"/>
+        
+      </g>
+</svg>

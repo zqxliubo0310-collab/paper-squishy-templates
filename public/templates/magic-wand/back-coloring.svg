@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Magic wand paper squishy, back, coloring">
+  <title>Magic wand paper squishy, back, coloring</title>
+  <g transform="translate(360, 0) scale(-1, 1)">
+        <rect x="168" y="200" width="24" height="250" rx="10" fill="#fff" stroke="#2A241C" stroke-width="4"/>
+        <path d="M 180.00 48.00 L 203.51 107.64 L 267.50 111.57 L 218.04 152.36 L 234.08 214.43 L 180.00 180.00 L 125.92 214.43 L 141.96 152.36 L 92.50 111.57 L 156.49 107.64 Z" fill="#fff" stroke="#2A241C" stroke-width="5" stroke-linejoin="round"/>
+        
+      </g>
+</svg>

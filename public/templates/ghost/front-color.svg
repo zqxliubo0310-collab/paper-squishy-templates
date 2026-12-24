@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Ghost paper squishy, front, color">
+  <title>Ghost paper squishy, front, color</title>
+  
+        <path d="M 60 220 C 60 88 120 48 180 48 C 240 48 300 88 300 220 L 300 400 Q 270 360 240 400 Q 210 360 180 400 Q 150 360 120 400 Q 90 360 60 400 Z" fill="#FFFBFF" stroke="#2A241C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        
+    <ellipse cx="161.6" cy="226.9" rx="9.2" ry="5.75" fill="#F4A8A0" opacity="0.85"/>
+       <ellipse cx="198.4" cy="226.9" rx="9.2" ry="5.75" fill="#F4A8A0" opacity="0.85"/>
+    <circle cx="170.8" cy="214.25" r="4.83" fill="#2A241C"/>
+    <circle cx="189.2" cy="214.25" r="4.83" fill="#2A241C"/>
+    <circle cx="169.075" cy="210.8" r="2.53" fill="#fff"/>
+       <circle cx="187.475" cy="210.8" r="2.53" fill="#fff"/>
+    <path d="M 169.65 229.2 Q 180 238.4 190.35 229.2" fill="none" stroke="#2A241C" stroke-width="2.9899999999999998" stroke-linecap="round"/>
+  
+      
+</svg>

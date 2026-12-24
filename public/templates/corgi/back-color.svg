@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 400" width="420" height="400" role="img" aria-label="Corgi paper squishy, back, color">
+  <title>Corgi paper squishy, back, color</title>
+  <g transform="translate(420, 0) scale(-1, 1)">
+    <path d="M 92 148 L 118 42 L 176 132 Z" fill="#E0A050" stroke="#2A241C" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M 328 148 L 302 42 L 244 132 Z" fill="#E0A050" stroke="#2A241C" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <ellipse cx="210" cy="230" rx="150" ry="120" fill="#E0A050" stroke="#2A241C" stroke-width="5"/>
+    <path d="M 140 250 Q 210 310 280 250 Q 210 330 140 250 Z" fill="#FFF4E4" stroke="#2A241C" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+    <ellipse cx="210" cy="228" rx="38" ry="24" fill="#FFF4E4" stroke="#2A241C" stroke-width="3"/>
+    
+  </g>
+</svg>

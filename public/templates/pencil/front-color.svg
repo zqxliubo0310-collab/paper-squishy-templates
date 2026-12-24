@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Pencil paper squishy, front, color">
+  <title>Pencil paper squishy, front, color</title>
+  
+        <path d="M 180 28 L 230 120 L 130 120 Z" fill="#F6E2B8" stroke="#2A241C" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M 180 28 L 196 78 L 164 78 Z" fill="#2A241C"/>
+        <rect x="130" y="120" width="100" height="250" rx="6" fill="#F5C518" stroke="#2A241C" stroke-width="5"/>
+        <rect x="130" y="370" width="100" height="36" rx="4" fill="#C0C8D0" stroke="#2A241C" stroke-width="4"/>
+        <rect x="130" y="406" width="100" height="56" rx="10" fill="#F4A0B4" stroke="#2A241C" stroke-width="4.5"/>
+        
+    <ellipse cx="164.8" cy="235.7" rx="7.6" ry="4.75" fill="#F4A8A0" opacity="0.85"/>
+       <ellipse cx="195.2" cy="235.7" rx="7.6" ry="4.75" fill="#F4A8A0" opacity="0.85"/>
+    <circle cx="172.4" cy="225.25" r="3.9899999999999998" fill="#2A241C"/>
+    <circle cx="187.6" cy="225.25" r="3.9899999999999998" fill="#2A241C"/>
+    <circle cx="170.975" cy="222.4" r="2.09" fill="#fff"/>
+       <circle cx="186.175" cy="222.4" r="2.09" fill="#fff"/>
+    <path d="M 171.45 237.6 Q 180 245.2 188.55 237.6" fill="none" stroke="#2A241C" stroke-width="2.4699999999999998" stroke-linecap="round"/>
+  
+      
+</svg>

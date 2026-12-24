@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Cauldron paper squishy, front, color">
+  <title>Cauldron paper squishy, front, color</title>
+  
+        <path d="M 70 200 Q 60 200 70 230 L 90 400 Q 180 456 270 400 L 290 230 Q 300 200 290 200 Z" fill="#2A3A3A" stroke="#2A241C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        <ellipse cx="180" cy="200" rx="118" ry="32" fill="#6FBF6A" stroke="#2A241C" stroke-width="4.5"/>
+        <circle cx="140" cy="168" r="16" fill="#6FBF6A" stroke="#2A241C" stroke-width="3"/>
+        <circle cx="180" cy="148" r="20" fill="#6FBF6A" stroke="#2A241C" stroke-width="3"/>
+        <circle cx="220" cy="168" r="16" fill="#6FBF6A" stroke="#2A241C" stroke-width="3"/>
+        
+    <ellipse cx="162.72" cy="316.48" rx="8.64" ry="5.4" fill="#F4A8A0" opacity="0.85"/>
+       <ellipse cx="197.28" cy="316.48" rx="8.64" ry="5.4" fill="#F4A8A0" opacity="0.85"/>
+    <circle cx="171.36" cy="304.6" r="4.5360000000000005" fill="#2A241C"/>
+    <circle cx="188.64" cy="304.6" r="4.5360000000000005" fill="#2A241C"/>
+    <circle cx="169.74" cy="301.36" r="2.3760000000000003" fill="#fff"/>
+       <circle cx="187.02" cy="301.36" r="2.3760000000000003" fill="#fff"/>
+    <path d="M 170.28 318.64 Q 180 327.28 189.72 318.64" fill="none" stroke="#2A241C" stroke-width="2.8080000000000003" stroke-linecap="round"/>
+  
+      
+</svg>

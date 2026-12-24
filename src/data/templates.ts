@@ -1,18 +1,23 @@
-/**
- * Categories exist as data, not as pages. Only a category with real templates
- * in it should get a route: an empty "Valentine's" page is thin content and
- * hurts more than it helps. To add an evergreen set later, add its entry here,
- * tag the templates with its slug, and copy the christmas route folder.
- */
+import { extraTemplates } from "./templates-extra";
+
 export type TemplateCategory = {
   slug: string;
   name: string;
   nameKo: string;
+  keyword: string;
+  keywordKo: string;
+  blurb: string;
+  blurbKo: string;
 };
 
 export const templateCategories: TemplateCategory[] = [
-  { slug: "food", name: "Food", nameKo: "음식" },
-  { slug: "christmas", name: "Christmas", nameKo: "크리스마스" },
+  { slug: "food", name: "Food", nameKo: "음식", keyword: "food paper squishy templates", keywordKo: "음식 종이 스퀴시 도안", blurb: "Butter, milk cartons, bakery treats, and other kawaii snacks.", blurbKo: "버터, 우유팩, 빵, 간식처럼 귀여운 음식 도안이에요." },
+  { slug: "animal", name: "Animals", nameKo: "동물", keyword: "animal paper squishy templates", keywordKo: "동물 종이 스퀴시 도안", blurb: "Cats, pandas, bunnies, and other round animal faces.", blurbKo: "고양이, 판다, 토끼처럼 동글동글한 동물 얼굴이에요." },
+  { slug: "christmas", name: "Christmas", nameKo: "크리스마스", keyword: "christmas paper squishy templates", keywordKo: "크리스마스 종이 스퀴시 도안", blurb: "Trees, Santa, stockings, and other holiday shapes.", blurbKo: "트리, 산타, 양말처럼 연말에 만들기 좋은 모양이에요." },
+  { slug: "halloween", name: "Halloween", nameKo: "할로윈", keyword: "halloween paper squishy templates", keywordKo: "할로윈 종이 스퀴시 도안", blurb: "Pumpkins, ghosts, bats, and other friendly spooky shapes.", blurbKo: "호박, 유령, 박쥐처럼 무섭기보다 귀여운 할로윈 모양이에요." },
+  { slug: "fruit", name: "Fruit", nameKo: "과일", keyword: "fruit paper squishy templates", keywordKo: "과일 종이 스퀴시 도안", blurb: "Strawberries, watermelon, citrus, and other juicy shapes.", blurbKo: "딸기, 수박, 감귤처럼 상큼한 과일 모양이에요." },
+  { slug: "cute", name: "Cute", nameKo: "귀여운", keyword: "cute paper squishy templates", keywordKo: "귀여운 종이 스퀴시 도안", blurb: "Clouds, stars, hearts, and other kawaii charms.", blurbKo: "구름, 별, 하트처럼 작고 귀여운 모양이에요." },
+  { slug: "school", name: "School", nameKo: "학용품", keyword: "school paper squishy templates", keywordKo: "학용품 종이 스퀴시 도안", blurb: "Pencils, notebooks, backpacks, and classroom supplies.", blurbKo: "연필, 공책, 가방처럼 교실에서 쓰는 물건이에요." },
 ];
 
 export type Template = {
@@ -38,7 +43,7 @@ export type Template = {
   accent: string;
 };
 
-export const templates: Template[] = [
+const originalTemplates: Template[] = [
   {
     slug: "butter",
     category: "food",
@@ -191,6 +196,8 @@ export const templates: Template[] = [
   },
 ];
 
+export const templates: Template[] = [...originalTemplates, ...extraTemplates];
+
 export function getTemplate(slug: string): Template | undefined {
   return templates.find((item) => item.slug === slug);
 }
@@ -244,12 +251,35 @@ export const templatePath = (slug: string) => {
 
 export const categoryPath = (category: string) => `/templates/${category}/`;
 
+const WIDE_ART = new Set([
+  "butter", "christmas-butter", "strawberry-butter", "chocolate-butter", "matcha-butter",
+  "eraser", "ruler", "school-bus",
+]);
+const MID_ART = new Set([
+  "toast-bread", "croissant", "corgi", "capybara", "axolotl", "bat", "rainbow-cloud",
+  "butterfly", "dreamy-cloud",
+]);
+
 export const templateArtSize = (slug: string): [number, number] => {
-  if (slug === "butter" || slug === "christmas-butter") return [480, 300];
-  if (slug === "toast-bread") return [420, 400];
+  if (WIDE_ART.has(slug)) return slug === "ruler" ? [480, 220] : [480, 300];
+  if (slug === "toast-bread" || MID_ART.has(slug)) return [420, 400];
   if (slug === "boba-tea") return [360, 510];
   return [360, 500];
 };
+
+export const coloringPdf = (slug: string, paper: Paper) =>
+  `/downloads/${slug}/${slug}-coloring-${paper}.pdf`;
+
+export const POPULAR_SLUGS = [
+  "butter", "strawberry-milk", "boba-tea", "panda", "cat", "bunny",
+  "watermelon", "christmas-tree", "pumpkin", "rainbow-cloud",
+] as const;
+
+export const SIMULATOR_SLUGS = [
+  "butter", "strawberry-butter", "strawberry-milk", "boba-tea", "toast-bread",
+  "cat", "panda", "bunny", "watermelon", "christmas-tree", "pumpkin",
+  "rainbow-cloud", "penguin", "donut", "ghost", "frog",
+] as const;
 
 /**
  * One two-page PDF per paper size: page 1 in color, page 2 to color in.

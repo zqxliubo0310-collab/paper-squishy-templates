@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Apple paper squishy, front, color">
+  <title>Apple paper squishy, front, color</title>
+  
+        <path d="M 180 148 C 78 148 48 250 78 350 C 104 430 150 456 180 430 C 210 456 256 430 282 350 C 312 250 282 148 180 148 Z" fill="#D6453D" stroke="#2A241C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        <rect x="172" y="78" width="16" height="72" rx="6" fill="#8B5A2B" stroke="#2A241C" stroke-width="3.2"/>
+        <path d="M 188 108 Q 240 78 252 128 Q 214 118 188 108 Z" fill="#3E9A68" stroke="#2A241C" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+        
+    <ellipse cx="162.4" cy="286.6" rx="8.8" ry="5.5" fill="#F4A8A0" opacity="0.85"/>
+       <ellipse cx="197.6" cy="286.6" rx="8.8" ry="5.5" fill="#F4A8A0" opacity="0.85"/>
+    <circle cx="171.2" cy="274.5" r="4.620000000000001" fill="#2A241C"/>
+    <circle cx="188.8" cy="274.5" r="4.620000000000001" fill="#2A241C"/>
+    <circle cx="169.55" cy="271.2" r="2.4200000000000004" fill="#fff"/>
+       <circle cx="187.15" cy="271.2" r="2.4200000000000004" fill="#fff"/>
+    <path d="M 170.1 288.8 Q 180 297.6 189.9 288.8" fill="none" stroke="#2A241C" stroke-width="2.8600000000000003" stroke-linecap="round"/>
+  
+      
+</svg>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 400" width="420" height="400" role="img" aria-label="Croissant paper squishy, front, color">
+  <title>Croissant paper squishy, front, color</title>
+  
+        <path d="M 78 248 C 48 168 92 78 188 78 C 250 78 292 118 300 168 C 348 148 392 188 372 248 C 392 308 340 348 286 328 C 250 368 168 360 132 318 C 78 328 48 292 78 248 Z" fill="#E0A050" stroke="#2A241C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M 118 230 C 108 168 148 118 210 128 C 248 134 268 168 262 210" fill="none"/>
+        <path d="M 128 214 C 122 168 156 128 206 140" fill="none" stroke="#2A241C" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 176 250 C 168 196 204 156 250 176" fill="none" stroke="#2A241C" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 230 268 C 236 220 276 196 312 220" fill="none" stroke="#2A241C" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+        
+    <ellipse cx="183.2" cy="236.3" rx="8.4" ry="5.25" fill="#F4A8A0" opacity="0.85"/>
+       <ellipse cx="216.8" cy="236.3" rx="8.4" ry="5.25" fill="#F4A8A0" opacity="0.85"/>
+    <circle cx="191.6" cy="224.75" r="4.41" fill="#2A241C"/>
+    <circle cx="208.4" cy="224.75" r="4.41" fill="#2A241C"/>
+    <circle cx="190.025" cy="221.6" r="2.3100000000000005" fill="#fff"/>
+       <circle cx="206.825" cy="221.6" r="2.3100000000000005" fill="#fff"/>
+    <path d="M 190.55 238.4 Q 200 246.8 209.45 238.4" fill="none" stroke="#2A241C" stroke-width="2.7300000000000004" stroke-linecap="round"/>
+  
+      
+</svg>

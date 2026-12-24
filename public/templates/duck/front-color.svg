@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Duck paper squishy, front, color">
+  <title>Duck paper squishy, front, color</title>
+  
+        <ellipse cx="180" cy="290" rx="124" ry="140" fill="#F6E27A" stroke="#2A241C" stroke-width="5"/>
+        <circle cx="180" cy="168" r="78" fill="#F6E27A" stroke="#2A241C" stroke-width="5"/>
+        <path d="M 180 176 L 248 196 L 180 214 Z" fill="#E07030" stroke="#2A241C" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+        
+    <ellipse cx="151.2" cy="162.3" rx="8.4" ry="5.25" fill="#F4A8A0" opacity="0.85"/>
+       <ellipse cx="184.8" cy="162.3" rx="8.4" ry="5.25" fill="#F4A8A0" opacity="0.85"/>
+    <circle cx="159.6" cy="150.75" r="4.41" fill="#2A241C"/>
+    <circle cx="176.4" cy="150.75" r="4.41" fill="#2A241C"/>
+    <circle cx="158.025" cy="147.6" r="2.3100000000000005" fill="#fff"/>
+       <circle cx="174.825" cy="147.6" r="2.3100000000000005" fill="#fff"/>
+    <path d="M 158.55 164.4 Q 168 172.8 177.45 164.4" fill="none" stroke="#2A241C" stroke-width="2.7300000000000004" stroke-linecap="round"/>
+  
+      
+</svg>

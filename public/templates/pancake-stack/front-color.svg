@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Pancake stack paper squishy, front, color">
+  <title>Pancake stack paper squishy, front, color</title>
+  
+        <ellipse cx="180" cy="360" rx="132" ry="48" fill="#E8B86A" stroke="#2A241C" stroke-width="5"/>
+        <ellipse cx="180" cy="292" rx="128" ry="46" fill="#E8B86A" stroke="#2A241C" stroke-width="5"/>
+        <ellipse cx="180" cy="224" rx="124" ry="44" fill="#E8B86A" stroke="#2A241C" stroke-width="5"/>
+        <rect x="148" y="168" width="64" height="36" rx="8" fill="#F5C518" stroke="#2A241C" stroke-width="3.4"/>
+        <path d="M 120 200 Q 180 248 240 200" fill="#C4844A" stroke="#2A241C" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+        
+    <ellipse cx="163.2" cy="298.3" rx="8.4" ry="5.25" fill="#F4A8A0" opacity="0.85"/>
+       <ellipse cx="196.8" cy="298.3" rx="8.4" ry="5.25" fill="#F4A8A0" opacity="0.85"/>
+    <circle cx="171.6" cy="286.75" r="4.41" fill="#2A241C"/>
+    <circle cx="188.4" cy="286.75" r="4.41" fill="#2A241C"/>
+    <circle cx="170.025" cy="283.6" r="2.3100000000000005" fill="#fff"/>
+       <circle cx="186.825" cy="283.6" r="2.3100000000000005" fill="#fff"/>
+    <path d="M 170.55 300.4 Q 180 308.8 189.45 300.4" fill="none" stroke="#2A241C" stroke-width="2.7300000000000004" stroke-linecap="round"/>
+  
+      
+</svg>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Hot cocoa paper squishy, back, color">
+  <title>Hot cocoa paper squishy, back, color</title>
+  <g transform="translate(360, 0) scale(-1, 1)">
+        <path d="M 268 220 Q 330 220 330 290 Q 330 350 268 350" fill="#C44536" stroke="#2A241C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M 70 188 L 278 188 L 258 430 Q 256 456 232 456 L 116 456 Q 92 456 90 430 Z" fill="#C44536" stroke="#2A241C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        <ellipse cx="174" cy="188" rx="112" ry="28" fill="#FFF8EE" stroke="#2A241C" stroke-width="4.5"/>
+        <path d="M 96 230 L 252 230 L 240 300 L 108 300 Z" fill="#6B3E28" stroke="#2A241C" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="140" cy="168" r="16" fill="#FFF8EE" stroke="#2A241C" stroke-width="3"/>
+        <circle cx="174" cy="156" r="18" fill="#FFF8EE" stroke="#2A241C" stroke-width="3"/>
+        <circle cx="210" cy="168" r="16" fill="#FFF8EE" stroke="#2A241C" stroke-width="3"/>
+        
+      </g>
+</svg>

@@ -27,6 +27,8 @@ const category = getCategory(item.category);
 const categoryHref = `${prefix}/templates/${item.category}/`;
 const categoryName = ko ? (category?.nameKo ?? item.category) : (category?.name ?? item.category);
 const isFood = item.category === "food";
+const isChristmas = item.category === "christmas";
+const keyword = `${item.name} paper squishy template`;
 
 // Other Korean template titles stay as they were, since the snowman page ranks.
 // The tree page is retuned so “크리스마스 트리 스퀴시 도안” stays unbroken.
@@ -36,13 +38,15 @@ const title = ko
     ? "크리스마스 트리 스퀴시 도안 무료 프린트 · A4 PDF"
     : isFood
       ? `${item.nameKo} 도안 무료 다운로드 | 음식 종이 스퀴시 A4 PDF`
-      : `${item.nameKo} 종이 스퀴시 도안 무료 다운로드 | 크리스마스 만들기 도안`
-  : `${item.name} Paper Squishy Template (Free Printable)`;
+      : isChristmas
+        ? `${item.nameKo} 종이 스퀴시 도안 무료 다운로드 | 크리스마스 만들기 도안`
+        : `${item.nameKo} 종이 스퀴시 도안 무료 다운로드 | ${categoryName} A4 PDF`
+  : `${keyword} (Free Printable)`;
 const description = ko
   ? isChristmasTree
     ? `무료 PDF를 받아 A4·US Letter로 바로 프린트하세요. 가입 없이 컬러와 색칠용 2페이지를 인쇄할 수 있고, 완성 크기는 A4 기준 ${formatSizeCm(item.sizeA4)}입니다. 실제 크기(100%)로 출력하면 앞뒤가 맞습니다.`
     : `${item.shortKo} ${item.nameKo} 도안 무료 다운로드. 프린트 놀이 도안 · 앞·뒷면 · 컬러·색칠 2페이지 PDF · A4/Letter · 완성 ${formatSizeCm(item.sizeA4)}. 실제 크기(100%)로 인쇄하세요.`
-  : `Free ${item.name.toLowerCase()} paper squishy template, ${formatSizeCm(item.sizeLetter)} when finished. One two-page PDF with the color version and a black and white page to color in, in US Letter or A4.`;
+  : `Free ${keyword}, ${formatSizeCm(item.sizeLetter)} when finished. One two-page PDF with the color version and a black and white page to color in, in US Letter or A4.`;
 
 const faqs = ko
   ? [
@@ -124,8 +128,8 @@ const related = relatedTemplates(item.slug);
 
   <div class="detail-top" style={`--accent:${item.accent}`}>
     <div>
-      {ko && <span class="kicker">{isFood ? "음식·편의점 스퀴시 도안" : "크리스마스 만들기 도안"}</span>}
-      <h1>{ko ? (isChristmasTree ? "크리스마스 트리 스퀴시 도안 무료 프린트" : isFood ? `${name} 무료 다운로드` : `${name} 종이 스퀴시 도안 무료 다운로드`) : `${name} paper squishy template`}</h1>
+      {ko && <span class="kicker">{categoryName} 종이 스퀴시 도안</span>}
+      <h1>{ko ? (isChristmasTree ? "크리스마스 트리 스퀴시 도안 무료 프린트" : `${name} 무료 다운로드`) : keyword}</h1>
       <p class="lede">
         {ko
           ? isChristmasTree
@@ -186,6 +190,13 @@ const related = relatedTemplates(item.slug);
         <h2>{ko ? "이 도안에서 조심할 점" : "Worth knowing about this shape"}</h2>
         <p>{ko ? item.tipKo : item.tip}</p>
         <p><a href={`${prefix}/how-to-make-a-paper-squishy/`}>{ko ? "전체 튜토리얼과 충전재 비교 보기" : "Read the full guide, including which stuffing feels best"}</a></p>
+        <p>
+          <a href={`${prefix}/squishy-coloring-pages/${item.slug === "butter" ? "butter" : item.category}/`}>
+            {ko ? "이 도안의 색칠 페이지" : "Coloring page for this squishy"}
+          </a>
+          ·
+          <a href={`${prefix}/paper-squishy-simulator/`}>{ko ? "시뮬레이터에서 눌러 보기" : "Try it in the simulator"}</a>
+        </p>
       </div>
     </div>
   </section>
@@ -196,18 +207,18 @@ const related = relatedTemplates(item.slug);
   </section>
 
   <section class="section">
-    <h2>{ko ? (isFood ? "다른 무료 음식 도안" : "다른 무료 크리스마스 도안") : (isFood ? "More free food templates" : "More free Christmas templates")}</h2>
+    <h2>{ko ? `다른 ${categoryName} 도안` : `More ${categoryName.toLowerCase()} templates`}</h2>
     <div class="grid grid-related">
       {related.map((other) => <TemplateCard item={other} lang={lang} />)}
     </div>
     <p class="pack-link">
-      {isFood
+      {isChristmas
         ? (ko
-          ? <>다섯 종을 다 만들었다면 <a href="/ko/templates/food/">음식 도안 전체</a>를 다시 보시거나, <a href="/ko/templates/christmas/">홀리데이·시즌 한정 도안</a>으로 넘어가 보세요.</>
-          : <>Made all five? <a href="/templates/food/">See all the free food templates</a>, or try the <a href="/templates/christmas/">Holiday & Seasonal Templates</a>.</>)
+          ? <><a href="/ko/templates/christmas/">크리스마스 도안 전체</a>를 보시거나, <a href="/ko/christmas-pack/" data-analytics="pack_click_detail">크리스마스 컴플리트 팩</a>의 추가 20종을 확인해 보세요. ${PACK_PRICE_USD} 1회 결제입니다.</>
+          : <>See <a href="/templates/christmas/">all free Christmas templates</a>, or the <a href="/christmas-pack/" data-analytics="pack_click_detail">Christmas Complete Pack</a>: 20 extra designs, ${PACK_PRICE_USD} one-time.</>)
         : (ko
-          ? <>다섯 종을 다 만들었다면, <a href="/ko/christmas-pack/" data-analytics="pack_click_detail">크리스마스 컴플리트 팩</a>에 루돌프·핫초코를 포함한 추가 도안 20종이 있어요. ${PACK_PRICE_USD} 1회 결제 후 컬러+색칠용 A4·US Letter PDF 80개 ZIP을 바로 받을 수 있습니다. <a href="/ko/templates/christmas/">무료 도안 전체 보기</a></>
-          : <>Made all five? The <a href="/christmas-pack/" data-analytics="pack_click_detail">Christmas Complete Pack</a> adds 20 extra designs, including the reindeer and hot cocoa mug: ${PACK_PRICE_USD} one-time, instant ZIP of 80 PDFs (color + coloring, A4 + US Letter). Or <a href="/templates/christmas/">see all the free Christmas templates</a>.</>)}
+          ? <><a href={categoryHref}>{categoryName} 도안 전체</a>를 보시거나, <a href="/ko/squishy-coloring-pages/">색칠 도안</a>으로 넘어가 보세요.</>
+          : <>See <a href={categoryHref}>all {categoryName.toLowerCase()} templates</a>, or browse the <a href="/squishy-coloring-pages/">squishy coloring pages</a>.</>)}
     </p>
   </section>
 </BaseLayout>

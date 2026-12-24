@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Cookie paper squishy, front, color">
+  <title>Cookie paper squishy, front, color</title>
+  
+        <circle cx="180" cy="250" r="148" fill="#D4A06A" stroke="#2A241C" stroke-width="5"/>
+        <circle cx="118" cy="188" r="14" fill="#5A3424" stroke="#2A241C" stroke-width="3"/>
+        <circle cx="230" cy="168" r="12" fill="#5A3424" stroke="#2A241C" stroke-width="3"/>
+        <circle cx="248" cy="268" r="15" fill="#5A3424" stroke="#2A241C" stroke-width="3"/>
+        <circle cx="128" cy="300" r="13" fill="#5A3424" stroke="#2A241C" stroke-width="3"/>
+        <circle cx="196" cy="340" r="12" fill="#5A3424" stroke="#2A241C" stroke-width="3"/>
+        
+    <ellipse cx="162.07999999999998" cy="254.72" rx="8.96" ry="5.6000000000000005" fill="#F4A8A0" opacity="0.85"/>
+       <ellipse cx="197.92000000000002" cy="254.72" rx="8.96" ry="5.6000000000000005" fill="#F4A8A0" opacity="0.85"/>
+    <circle cx="171.04" cy="242.4" r="4.704000000000001" fill="#2A241C"/>
+    <circle cx="188.96" cy="242.4" r="4.704000000000001" fill="#2A241C"/>
+    <circle cx="169.36" cy="239.04" r="2.4640000000000004" fill="#fff"/>
+       <circle cx="187.28" cy="239.04" r="2.4640000000000004" fill="#fff"/>
+    <path d="M 169.92 256.96 Q 180 265.92 190.08 256.96" fill="none" stroke="#2A241C" stroke-width="2.9120000000000004" stroke-linecap="round"/>
+  
+      
+</svg>

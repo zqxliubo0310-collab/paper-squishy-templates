@@ -1,21 +1,31 @@
 import { absoluteUrl } from "../config";
-import { templates, templatePath } from "../data/templates";
+import { templates, templatePath, templateCategories } from "../data/templates";
 
 export type SiteLang = "en" | "ko";
 
 const bilingualExact = new Set([
   "/",
   "/ko/",
-  "/templates/food/",
-  "/ko/templates/food/",
-  "/templates/christmas/",
-  "/ko/templates/christmas/",
+  ...templateCategories.flatMap((item) => [
+    `/templates/${item.slug}/`,
+    `/ko/templates/${item.slug}/`,
+  ]),
   "/christmas-pack/",
   "/ko/christmas-pack/",
   "/how-to-make-a-paper-squishy/",
   "/ko/how-to-make-a-paper-squishy/",
   "/ai-paper-squishy/",
   "/ko/ai-paper-squishy/",
+  "/squishy-coloring-pages/",
+  "/ko/squishy-coloring-pages/",
+  "/squishy-coloring-pages/butter/",
+  "/ko/squishy-coloring-pages/butter/",
+  ...["food", "animal", "christmas", "cute", "halloween", "fruit", "school"].flatMap((slug) => [
+    `/squishy-coloring-pages/${slug}/`,
+    `/ko/squishy-coloring-pages/${slug}/`,
+  ]),
+  "/paper-squishy-simulator/",
+  "/ko/paper-squishy-simulator/",
   ...templates.flatMap((item) => [
     templatePath(item.slug),
     `/ko${templatePath(item.slug)}`,
@@ -75,11 +85,16 @@ export function isKoreanPath(path: string): boolean {
 
 export const indexedPathsEn = [
   "/",
-  "/templates/food/",
-  "/templates/christmas/",
+  ...templateCategories.map((item) => `/templates/${item.slug}/`),
   "/christmas-pack/",
   "/how-to-make-a-paper-squishy/",
   "/ai-paper-squishy/",
+  "/squishy-coloring-pages/",
+  "/squishy-coloring-pages/butter/",
+  ...["food", "animal", "christmas", "cute", "halloween", "fruit", "school"].map(
+    (slug) => `/squishy-coloring-pages/${slug}/`,
+  ),
+  "/paper-squishy-simulator/",
   "/terms/",
   "/privacy/",
   ...templates.map((item) => templatePath(item.slug)),
@@ -87,10 +102,15 @@ export const indexedPathsEn = [
 
 export const indexedPathsKo = [
   "/ko/",
-  "/ko/templates/food/",
-  "/ko/templates/christmas/",
+  ...templateCategories.map((item) => `/ko/templates/${item.slug}/`),
   "/ko/christmas-pack/",
   "/ko/how-to-make-a-paper-squishy/",
   "/ko/ai-paper-squishy/",
+  "/ko/squishy-coloring-pages/",
+  "/ko/squishy-coloring-pages/butter/",
+  ...["food", "animal", "christmas", "cute", "halloween", "fruit", "school"].map(
+    (slug) => `/ko/squishy-coloring-pages/${slug}/`,
+  ),
+  "/ko/paper-squishy-simulator/",
   ...templates.map((item) => `/ko${templatePath(item.slug)}`),
 ];

@@ -4,7 +4,7 @@ import TemplateCard from "./TemplateCard.astro";
 import CraftSteps from "./CraftSteps.astro";
 import FaqList from "./FaqList.astro";
 import SeedanceCallout from "./SeedanceCallout.astro";
-import { templatesInCategory, getCategory } from "../data/templates";
+import { templatesInCategory, getCategory, templateCategories } from "../data/templates";
 import { PACK_PRICE_USD } from "../data/christmas-pack";
 import type { SiteLang } from "../lib/i18n";
 interface Props { lang: SiteLang; category?: string; }
@@ -13,58 +13,49 @@ const ko = lang === "ko";
 const prefix = ko ? "/ko" : "";
 const items = templatesInCategory(category);
 const cat = getCategory(category);
+if (!cat) throw new Error(`Unknown category: ${category}`);
+const count = items.length;
 const isFood = category === "food";
-const title = isFood
-  ? (ko
-    ? "음식·편의점 종이 스퀴시 만들기 무료 도안 5종 (버터, 딸기우유 A4 PDF 프린트)"
-    : "5 Free Printable Food Paper Squishy Templates (A4 & Letter PDF · No Sign-Up)")
-  : (ko
-    ? "크리스마스 트리 스퀴시 도안 · 무료 A4 PDF 프린트 (가입 없음)"
-    : "Christmas Paper Squishy Templates (Free Printable PDFs)");
-const description = isFood
-  ? (ko
-    ? "버터, 딸기우유, 식빵, 과자 봉지, 버블티까지 인기 음식 종이 스퀴시 만들기 무료 도안 5종을 A4 PDF로 바로 다운로드하세요. 컬러 도안과 색칠 도안 모두 회원가입 없이 집에서 무료로 인쇄할 수 있습니다."
-    : "Download 5 free printable kawaii food paper squishy templates (Butter, Strawberry Milk, Toast, Chips & Boba Tea). Includes Color & Coloring PDFs in A4 & US Letter sizes. Print, cut, tape, and stuff!")
-  : (ko
-    ? "크리스마스 트리 스퀴시 도안을 포함해 눈사람, 진저브레드, 캔디케인, 버터까지 무료 5종을 A4 PDF로 프린트하세요. 앞뒷면이 맞는 컬러·색칠용 2페이지이며, 가입 없이 집에서 바로 인쇄할 수 있습니다. US Letter 파일도 있습니다."
-    : "Make your own Christmas paper squishy with five free templates. Color + coloring pages in one PDF, A4 and US Letter, no signup.");
-const faqs = isFood
-  ? (ko
-    ? [
-        { q: "종이 스퀴시 도안 a4로 바로 프린트할 수 있나요?", a: "네. 음식·편의점 스퀴시 5종 모두 A4 PDF가 있고, 실제 크기(100%)로 인쇄하면 됩니다. US Letter 파일도 따로 있어요." },
-        { q: "스퀴시만들기무료도안인데 가입이 필요한가요?", a: "필요 없습니다. 버터, 딸기우유, 식빵, 과자 봉지, 버블티 도안을 회원가입 없이 집에서 바로 받을 수 있어요." },
-        { q: "스퀴시북에 넣을 편의점 소품으로 써도 되나요?", a: "네. 과자 봉지와 딸기우유처럼 직사각형에 가까운 도안은 스퀴시북이나 미니 편의점 놀이에 넣기 좋습니다. 완성한 뒤 표지나 포켓에 모아 두시면 됩니다." },
-        { q: "색칠 도안도 같이 들어 있나요?", a: "네. 각 PDF는 2페이지예요. 1페이지가 컬러 도안, 2페이지가 같은 그림의 흑백 색칠 도안입니다." },
-      ]
-    : [
-        { q: "Are these food paper squishy templates free?", a: "Yes. All five kawaii food designs are free to download and print, with no sign-up and no email." },
-        { q: "Do the PDFs include A4 and US Letter?", a: "Yes. Each template has a two-page PDF for A4 and another for US Letter. Page 1 is the color version and page 2 is the coloring page." },
-        { q: "Which food squishy should a beginner make first?", a: "Start with the classic butter. It's a rounded rectangle, so small hands have almost nothing to steer around." },
-        { q: "Can I use these in a classroom?", a: "Yes. They're free for home, family, and classroom use. Please link to this page rather than re-uploading the files." },
-      ])
-  : [];
+const isChristmas = category === "christmas";
+const title = ko
+  ? `${cat.nameKo} 종이 스퀴시 도안 ${count}종 · 무료 A4 PDF`
+  : `${cat.name} Paper Squishy Templates (${count} Free Printable PDFs)`;
+const description = ko
+  ? `${cat.blurbKo} ${cat.nameKo} 종이 스퀴시 도안 ${count}종을 A4·US Letter PDF로 바로 받으세요. 컬러와 색칠용이 한 파일에 들어 있고 가입은 필요 없습니다.`
+  : `${cat.blurb} ${count} free ${cat.keyword}, each with a color page and a coloring page in A4 and US Letter. Print at home, no signup.`;
+const faqs = [
+  {
+    q: ko ? `${cat.nameKo} 도안은 무료인가요?` : `Are these ${cat.name.toLowerCase()} paper squishy templates free?`,
+    a: ko
+      ? `네. ${count}종 모두 가입 없이 받을 수 있고, 각 PDF는 컬러 1페이지와 색칠용 1페이지입니다.`
+      : `Yes. All ${count} designs are free to download and print, with no sign-up. Each PDF has a color page and a coloring page.`,
+  },
+  {
+    q: ko ? "A4와 US Letter가 모두 있나요?" : "Do the PDFs include A4 and US Letter?",
+    a: ko
+      ? "네. 도안마다 A4 파일과 US Letter 파일이 따로 있습니다. 실제 크기(100%)로 인쇄하세요."
+      : "Yes. Each template has a two-page PDF for A4 and another for US Letter. Print at 100% / Actual size.",
+  },
+  {
+    q: ko ? "색칠용만 인쇄할 수 있나요?" : "Can I print just the coloring page?",
+    a: ko
+      ? `네. 색칠용 페이지는 이 사이트의 색칠 도안 모음에서도 받을 수 있어요.`
+      : `Yes. The black and white pages are also collected on the squishy coloring pages hub.`,
+  },
+];
 ---
 <BaseLayout title={title} description={description} path={`${prefix}/templates/${category}/`} lang={lang}
-  ogTitle={ko || isFood ? title : undefined} ogDescription={ko || isFood ? description : undefined}
-  ogImage={isFood ? "/images/previews/butter.png" : undefined}>
+  ogImage={`/images/previews/${items[0]?.slug ?? "butter"}.png`}>
   <p class="crumb">
     <a href={ko ? "/ko/" : "/"}>{ko ? "홈" : "Home"}</a> ›
-    <a href={`${prefix}/#free-downloads`}>{ko ? "도안" : "Templates"}</a> ›
-    <span aria-current="page">{ko ? (cat?.nameKo ?? "크리스마스") : (cat?.name ?? "Christmas")}</span>
+    <a href={`${prefix}/#categories`}>{ko ? "도안" : "Templates"}</a> ›
+    <span aria-current="page">{ko ? cat.nameKo : cat.name}</span>
   </p>
-  <h1>
-    {isFood
-      ? (ko ? "음식·편의점 종이 스퀴시 만들기 무료 도안" : "Free printable food paper squishy templates")
-      : (ko ? "크리스마스 트리 스퀴시 도안 · 무료 프린트" : "Christmas paper squishy templates")}
-  </h1>
+  <h1>{ko ? `${cat.nameKo} 종이 스퀴시 도안` : `${cat.name} paper squishy templates`}</h1>
   <p class="lede">
-    {isFood
-      ? (ko
-        ? "종이 스퀴시 도안 a4로 바로 프린트할 수 있는 음식/편의점 스퀴시 5종이에요. 버터, 딸기우유, 식빵, 과자 봉지, 버블티까지 스퀴시만들기무료도안으로 받을 수 있고, 스퀴시북에 넣을 소품으로도 잘 맞습니다. 처음이라면 버터부터 해 보세요."
-        : "Five original kawaii food designs, all free. Each PDF has color + coloring pages in A4 and US Letter. Start with the classic butter if this is your first one: it's a rounded rectangle with almost nothing to cut around.")
-      : (ko
-        ? "크리스마스 트리 스퀴시 도안을 포함해 오리지널 5종이 전부 무료예요. A4 PDF로 프린트하면 되고 가입은 필요 없습니다. 처음이라면 크리스마스 버터나 눈사람부터 해 보세요. 캔디케인은 갈고리 안쪽 곡선이 좁아서 마지막에 두는 편이 낫습니다."
-        : "Five original designs, all free, if you want to make your own Christmas paper squishy. Each PDF has color + coloring pages. Start with the Christmas butter or the snowman if this is your first one, and leave the candy cane until last, since the inside of that hook is a tight curve.")}
+    {ko
+      ? `${cat.blurbKo} ${count}종 모두 무료이고, PDF 한 파일에 컬러본과 색칠용이 들어 있어요. A4와 US Letter를 고를 수 있습니다.`
+      : `${cat.blurb} All ${count} designs are free. Each PDF has color + coloring pages in A4 and US Letter.`}
   </p>
 
   <div class="grid grid-templates">
@@ -75,47 +66,48 @@ const faqs = isFood
     <h2 class="section-title">{ko ? "만드는 순서" : "How they all go together"}</h2>
     <p class="section-intro">
       {ko
-        ? "다섯 종 모두 같은 방법입니다. 도안마다 완성 크기와 조심할 점은 각 도안 페이지에 적어 두었어요."
-        : "The method is identical for all five. Each template page lists that design's finished size and the one spot where the cutting gets awkward."}
+        ? "모든 도안이 같은 방법입니다. 완성 크기와 조심할 점은 각 도안 페이지에 적어 두었어요."
+        : "The method is the same for every design. Each template page lists that shape's finished size and the one spot where cutting gets awkward."}
     </p>
     <CraftSteps lang={lang} />
-    <p class="pack-link"><a href={`${prefix}/how-to-make-a-paper-squishy/`}>{ko ? "준비물과 충전재 비교까지 담은 전체 튜토리얼 →" : "Full guide with materials and stuffing compared →"}</a></p>
+    <p class="pack-link"><a href={`${prefix}/how-to-make-a-paper-squishy/`}>{ko ? "전체 튜토리얼 →" : "Full guide →"}</a></p>
   </section>
 
-  {faqs.length > 0 && (
-    <section class="faq section">
-      <h2>{ko ? "자주 묻는 질문" : "Questions"}</h2>
-      <FaqList faqs={faqs} />
-    </section>
-  )}
+  <section class="faq section">
+    <h2>{ko ? "자주 묻는 질문" : "Questions"}</h2>
+    <FaqList faqs={faqs} />
+  </section>
+
+  <p class="pack-link">
+    <a href={`${prefix}/squishy-coloring-pages/`}>{ko ? "색칠 도안 보기 →" : "See the coloring pages →"}</a>
+    ·
+    <a href={`${prefix}/paper-squishy-simulator/`}>{ko ? "스퀴시 시뮬레이터 →" : "Try the paper squishy simulator →"}</a>
+  </p>
 
   {isFood && <SeedanceCallout lang={lang} />}
 
-  {isFood ? (
+  {isChristmas ? (
     <aside class="pack-promo">
-      <span class="kicker">{ko ? "시즌 도안" : "Holiday templates"}</span>
-      <h2>{ko ? "홀리데이·시즌 한정 도안" : "Holiday & Seasonal Templates"}</h2>
-      <p>
-        {ko
-          ? "크리스마스 트리, 눈사람, 진저브레드, 캔디케인, 크리스마스 버터 5종도 그대로 무료예요. 연말 만들기나 교실 활동에 이어서 쓰실 수 있습니다."
-          : "The five Christmas designs stay free as well, including the tree, snowman, gingerbread cookie, candy cane, and holiday butter."}
-      </p>
-      <a class="btn btn-primary" href={`${prefix}/templates/christmas/`}>
-        {ko ? "크리스마스 도안 보기" : "See the Christmas templates"}
-      </a>
-    </aside>
-  ) : (
-    <aside class="pack-promo">
-      <span class="kicker">{ko ? "유료 팩" : "Want more than five?"}</span>
+      <span class="kicker">{ko ? "유료 팩" : "Want more Christmas designs?"}</span>
       <h2>{ko ? "크리스마스 컴플리트 팩" : "Christmas Complete Pack"}</h2>
       <p>
         {ko
-          ? `무료 5종 외에 크리스마스 만들기 도안 20종을 $${PACK_PRICE_USD} USD에 받을 수 있어요. 컬러·색칠용과 A4·US Letter까지 PDF 80개가 ZIP 하나에 들어 있고, 결제 확인 후 감사 페이지에서 바로 받습니다.`
-          : `Twenty more Christmas designs for $${PACK_PRICE_USD}, paid once. Color and coloring in both paper sizes comes to 80 PDFs, delivered as one ZIP on the thank-you page.`}
+          ? `무료 크리스마스 도안 외에 추가 20종을 $${PACK_PRICE_USD} USD에 받을 수 있어요. 컬러·색칠용과 A4·US Letter까지 PDF 80개가 ZIP 하나에 들어 있습니다.`
+          : `Twenty extra Christmas designs for $${PACK_PRICE_USD}, paid once. Color and coloring in both paper sizes comes to 80 PDFs in one ZIP.`}
       </p>
       <a class="btn btn-primary" href={`${prefix}/christmas-pack/`} data-analytics="pack_click_category">
         {ko ? "팩 보기" : "See the Christmas pack"}
       </a>
+    </aside>
+  ) : (
+    <aside class="pack-promo">
+      <span class="kicker">{ko ? "다른 분류" : "More categories"}</span>
+      <h2>{ko ? "다른 종이 스퀴시 도안" : "Browse the other categories"}</h2>
+      <p class="category-jump">
+        {templateCategories.filter((item) => item.slug !== category).map((item) => (
+          <a href={`${prefix}/templates/${item.slug}/`}>{ko ? item.nameKo : item.name}</a>
+        ))}
+      </p>
     </aside>
   )}
 </BaseLayout>

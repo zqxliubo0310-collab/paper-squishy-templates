@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Coconut paper squishy, front, coloring">
+  <title>Coconut paper squishy, front, coloring</title>
+  
+        <circle cx="180" cy="270" r="148" fill="#fff" stroke="#2A241C" stroke-width="5"/>
+        <circle cx="180" cy="270" r="108" fill="#fff" stroke="#2A241C" stroke-width="4"/>
+        <circle cx="148" cy="230" r="10" fill="#2A241C"/>
+        <circle cx="212" cy="230" r="10" fill="#2A241C"/>
+        <circle cx="180" cy="268" r="10" fill="#2A241C"/>
+        
+    
+    <circle cx="172" cy="305" r="4.2" fill="#2A241C"/>
+    <circle cx="188" cy="305" r="4.2" fill="#2A241C"/>
+    
+    <path d="M 171 318 Q 180 326 189 318" fill="none" stroke="#2A241C" stroke-width="2.6" stroke-linecap="round"/>
+  
+      
+</svg>

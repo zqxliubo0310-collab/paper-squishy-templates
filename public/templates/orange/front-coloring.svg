@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Orange paper squishy, front, coloring">
+  <title>Orange paper squishy, front, coloring</title>
+  
+        <circle cx="180" cy="270" r="148" fill="#fff" stroke="#2A241C" stroke-width="5"/>
+        <path d="M 180 122 Q 220 78 248 128 Q 210 120 180 122 Z" fill="#fff" stroke="#2A241C" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="180" cy="128" r="8" fill="#fff" stroke="#2A241C" stroke-width="2.6"/>
+        
+    
+    <circle cx="171.04" cy="264.4" r="4.704000000000001" fill="#2A241C"/>
+    <circle cx="188.96" cy="264.4" r="4.704000000000001" fill="#2A241C"/>
+    
+    <path d="M 169.92 278.96 Q 180 287.92 190.08 278.96" fill="none" stroke="#2A241C" stroke-width="2.9120000000000004" stroke-linecap="round"/>
+  
+      
+</svg>

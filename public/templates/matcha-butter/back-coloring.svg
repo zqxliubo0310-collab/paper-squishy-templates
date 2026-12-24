@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" role="img" aria-label="Matcha butter paper squishy, back, coloring">
+  <title>Matcha butter paper squishy, back, coloring</title>
+  <g transform="translate(480, 0) scale(-1, 1)">
+    <rect x="28" y="54" width="424" height="192" rx="36" fill="#fff" stroke="#2A241C" stroke-width="5"/>
+    <rect x="84" y="54" width="312" height="192" rx="0" fill="#fff" stroke="#2A241C" stroke-width="5"/>
+    <rect x="84" y="54" width="22" height="192" rx="0" fill="#fff" stroke="#2A241C" stroke-width="3.5"/>
+    <rect x="374" y="54" width="22" height="192" rx="0" fill="#fff" stroke="#2A241C" stroke-width="3.5"/>
+    
+    <rect x="156" y="168" width="168" height="48" rx="10" fill="#fff" stroke="#2A241C" stroke-width="3.4"/>
+    
+  </g><text x="240" y="198" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="16" font-weight="700" fill="#2A241C" letter-spacing="1.2">MATCHA</text>
+</svg>

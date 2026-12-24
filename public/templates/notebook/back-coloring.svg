@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Notebook paper squishy, back, coloring">
+  <title>Notebook paper squishy, back, coloring</title>
+  <g transform="translate(360, 0) scale(-1, 1)">
+        <rect x="78" y="48" width="220" height="410" rx="16" fill="#fff" stroke="#2A241C" stroke-width="5"/>
+        <rect x="108" y="72" width="170" height="362" rx="8" fill="#fff" stroke="#2A241C" stroke-width="3.6"/>
+        <circle cx="78" cy="100" r="10" fill="#fff" stroke="#2A241C" stroke-width="2.6"/>
+        <circle cx="78" cy="160" r="10" fill="#fff" stroke="#2A241C" stroke-width="2.6"/>
+        <circle cx="78" cy="220" r="10" fill="#fff" stroke="#2A241C" stroke-width="2.6"/>
+        <circle cx="78" cy="280" r="10" fill="#fff" stroke="#2A241C" stroke-width="2.6"/>
+        <circle cx="78" cy="340" r="10" fill="#fff" stroke="#2A241C" stroke-width="2.6"/>
+        <circle cx="78" cy="400" r="10" fill="#fff" stroke="#2A241C" stroke-width="2.6"/>
+        
+      </g>
+</svg>

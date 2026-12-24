@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Kiwi paper squishy, front, color">
+  <title>Kiwi paper squishy, front, color</title>
+  
+        <ellipse cx="180" cy="260" rx="140" ry="160" fill="#8B6A3A" stroke="#2A241C" stroke-width="5"/>
+        <ellipse cx="180" cy="260" rx="108" ry="128" fill="#C5D86A" stroke="#2A241C" stroke-width="4"/>
+        <circle cx="180" cy="260" r="22" fill="#F4F0C8" stroke="#2A241C" stroke-width="3"/>
+        
+    <ellipse cx="164.8" cy="205.7" rx="7.6" ry="4.75" fill="#F4A8A0" opacity="0.85"/>
+       <ellipse cx="195.2" cy="205.7" rx="7.6" ry="4.75" fill="#F4A8A0" opacity="0.85"/>
+    <circle cx="172.4" cy="195.25" r="3.9899999999999998" fill="#2A241C"/>
+    <circle cx="187.6" cy="195.25" r="3.9899999999999998" fill="#2A241C"/>
+    <circle cx="170.975" cy="192.4" r="2.09" fill="#fff"/>
+       <circle cx="186.175" cy="192.4" r="2.09" fill="#fff"/>
+    <path d="M 171.45 207.6 Q 180 215.2 188.55 207.6" fill="none" stroke="#2A241C" stroke-width="2.4699999999999998" stroke-linecap="round"/>
+  
+      
+</svg>

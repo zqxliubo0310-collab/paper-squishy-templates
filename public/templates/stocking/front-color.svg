@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Stocking paper squishy, front, color">
+  <title>Stocking paper squishy, front, color</title>
+  
+        <path d="M 108 48 L 252 48 L 252 250 Q 252 330 300 360 Q 330 390 300 430 Q 250 468 180 430 Q 120 468 92 420 Q 70 380 108 340 L 108 48 Z" fill="#C44536" stroke="#2A241C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        <rect x="96" y="48" width="168" height="56" rx="12" fill="#FFFBFF" stroke="#2A241C" stroke-width="4.2"/>
+        
+    <ellipse cx="162.72" cy="226.48" rx="8.64" ry="5.4" fill="#F4A8A0" opacity="0.85"/>
+       <ellipse cx="197.28" cy="226.48" rx="8.64" ry="5.4" fill="#F4A8A0" opacity="0.85"/>
+    <circle cx="171.36" cy="214.6" r="4.5360000000000005" fill="#2A241C"/>
+    <circle cx="188.64" cy="214.6" r="4.5360000000000005" fill="#2A241C"/>
+    <circle cx="169.74" cy="211.36" r="2.3760000000000003" fill="#fff"/>
+       <circle cx="187.02" cy="211.36" r="2.3760000000000003" fill="#fff"/>
+    <path d="M 170.28 228.64 Q 180 237.28 189.72 228.64" fill="none" stroke="#2A241C" stroke-width="2.8080000000000003" stroke-linecap="round"/>
+  
+      
+</svg>

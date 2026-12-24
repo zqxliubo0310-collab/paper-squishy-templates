@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 400" width="420" height="400" role="img" aria-label="Axolotl paper squishy, front, coloring">
+  <title>Axolotl paper squishy, front, coloring</title>
+  
+        <path d="M 92 150 C 40 110 28 150 70 168 C 24 176 36 214 78 206 C 30 230 58 262 96 236" fill="#fff" stroke="#2A241C" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M 328 150 C 380 110 392 150 350 168 C 396 176 384 214 342 206 C 390 230 362 262 324 236" fill="#fff" stroke="#2A241C" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+        <ellipse cx="210" cy="220" rx="128" ry="112" fill="#fff" stroke="#2A241C" stroke-width="5"/>
+        
+    
+    <circle cx="201.36" cy="208.6" r="4.5360000000000005" fill="#2A241C"/>
+    <circle cx="218.64" cy="208.6" r="4.5360000000000005" fill="#2A241C"/>
+    
+    <path d="M 200.28 222.64 Q 210 231.28 219.72 222.64" fill="none" stroke="#2A241C" stroke-width="2.8080000000000003" stroke-linecap="round"/>
+  
+      
+</svg>

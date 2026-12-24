@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Hamster paper squishy, front, coloring">
+  <title>Hamster paper squishy, front, coloring</title>
+  
+    <circle cx="108" cy="148" r="28" fill="#fff" stroke="#2A241C" stroke-width="4"/><circle cx="252" cy="148" r="28" fill="#fff" stroke="#2A241C" stroke-width="4"/>
+    <ellipse cx="180" cy="286" rx="130" ry="148" fill="#fff" stroke="#2A241C" stroke-width="5"/>
+    
+    <ellipse cx="112" cy="268" rx="28" ry="22" fill="#fff" stroke="#2A241C" stroke-width="3"/><ellipse cx="248" cy="268" rx="28" ry="22" fill="#fff" stroke="#2A241C" stroke-width="3"/>
+    
+    
+    <circle cx="171.2" cy="244.5" r="4.620000000000001" fill="#2A241C"/>
+    <circle cx="188.8" cy="244.5" r="4.620000000000001" fill="#2A241C"/>
+    
+    <path d="M 170.1 258.8 Q 180 267.6 189.9 258.8" fill="none" stroke="#2A241C" stroke-width="2.8600000000000003" stroke-linecap="round"/>
+  
+  
+</svg>

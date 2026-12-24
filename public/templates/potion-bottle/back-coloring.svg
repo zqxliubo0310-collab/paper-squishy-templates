@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Potion bottle paper squishy, back, coloring">
+  <title>Potion bottle paper squishy, back, coloring</title>
+  <g transform="translate(360, 0) scale(-1, 1)">
+        <rect x="148" y="48" width="64" height="48" rx="8" fill="#fff" stroke="#2A241C" stroke-width="4"/>
+        <rect x="156" y="92" width="48" height="48" rx="6" fill="#fff" stroke="#2A241C" stroke-width="4"/>
+        <path d="M 78 168 Q 78 140 120 140 L 240 140 Q 282 140 282 168 L 300 400 Q 300 456 180 456 Q 60 456 60 400 Z" fill="#fff" stroke="#2A241C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M 78 260 L 282 260 L 292 400 Q 292 440 180 440 Q 68 440 68 400 Z" fill="#fff" stroke="#2A241C" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+        
+      </g>
+</svg>

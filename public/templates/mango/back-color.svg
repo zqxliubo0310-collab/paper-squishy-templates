@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Mango paper squishy, back, color">
+  <title>Mango paper squishy, back, color</title>
+  <g transform="translate(360, 0) scale(-1, 1)">
+        <path d="M 150 78 C 250 60 330 150 310 270 C 292 390 210 456 140 430 C 60 400 40 280 70 180 C 90 110 110 88 150 78 Z" fill="#F0A030" stroke="#2A241C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M 150 86 Q 190 40 230 86 Q 190 78 150 86 Z" fill="#3E9A68" stroke="#2A241C" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+        
+      </g>
+</svg>

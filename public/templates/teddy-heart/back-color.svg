@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Teddy heart paper squishy, back, color">
+  <title>Teddy heart paper squishy, back, color</title>
+  <g transform="translate(360, 0) scale(-1, 1)">
+        <circle cx="108" cy="128" r="32" fill="#C4844A" stroke="#2A241C" stroke-width="4"/>
+        <circle cx="252" cy="128" r="32" fill="#C4844A" stroke="#2A241C" stroke-width="4"/>
+        <ellipse cx="180" cy="250" rx="120" ry="140" fill="#C4844A" stroke="#2A241C" stroke-width="5"/>
+        <path d="M 180 360 C 130 320 124 280 150 262 C 166 250 180 268 180 280 C 180 268 194 250 210 262 C 236 280 230 320 180 360 Z" fill="#E24B7A" stroke="#2A241C" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+        
+      </g>
+</svg>

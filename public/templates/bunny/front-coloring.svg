@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Bunny paper squishy, front, coloring">
+  <title>Bunny paper squishy, front, coloring</title>
+  
+    <ellipse cx="128" cy="100" rx="26" ry="96" fill="#fff" stroke="#2A241C" stroke-width="4.5"/><ellipse cx="232" cy="100" rx="26" ry="96" fill="#fff" stroke="#2A241C" stroke-width="4.5"/><ellipse cx="128" cy="112" rx="12" ry="68" fill="#fff" stroke="#2A241C" stroke-width="2.6"/><ellipse cx="232" cy="112" rx="12" ry="68" fill="#fff" stroke="#2A241C" stroke-width="2.6"/>
+    <ellipse cx="180" cy="300" rx="124" ry="148" fill="#fff" stroke="#2A241C" stroke-width="5"/>
+    <path d="M 122 318 Q 180 378 238 318 Q 180 412 122 318 Z" fill="#fff" stroke="#2A241C" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+    
+    
+    
+    <circle cx="171.2" cy="262.5" r="4.620000000000001" fill="#2A241C"/>
+    <circle cx="188.8" cy="262.5" r="4.620000000000001" fill="#2A241C"/>
+    
+    <path d="M 170.1 276.8 Q 180 285.6 189.9 276.8" fill="none" stroke="#2A241C" stroke-width="2.8600000000000003" stroke-linecap="round"/>
+  
+  
+</svg>

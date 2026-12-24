@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Chick paper squishy, back, coloring">
+  <title>Chick paper squishy, back, coloring</title>
+  <g transform="translate(360, 0) scale(-1, 1)">
+        <circle cx="180" cy="270" r="140" fill="#fff" stroke="#2A241C" stroke-width="5"/>
+        <path d="M 168 88 Q 180 48 196 88" fill="#fff" stroke="#2A241C" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M 180 250 L 214 264 L 180 276 Z" fill="#fff" stroke="#2A241C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+        
+      </g>
+</svg>

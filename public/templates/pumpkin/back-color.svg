@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Pumpkin paper squishy, back, color">
+  <title>Pumpkin paper squishy, back, color</title>
+  <g transform="translate(360, 0) scale(-1, 1)">
+        <rect x="168" y="48" width="24" height="48" rx="8" fill="#2F7A58" stroke="#2A241C" stroke-width="3.6"/>
+        <ellipse cx="180" cy="280" rx="148" ry="140" fill="#E07030" stroke="#2A241C" stroke-width="5"/>
+        <path d="M 180 150 Q 180 280 180 410" fill="none" stroke="#2A241C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 110 170 Q 90 280 120 400" fill="none" stroke="#2A241C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 250 170 Q 270 280 240 400" fill="none" stroke="#2A241C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        
+      </g>
+</svg>

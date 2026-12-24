@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Cat paper squishy, front, color">
+  <title>Cat paper squishy, front, color</title>
+  
+    <path d="M 78 168 L 108 48 L 156 148 Z" fill="#F0C48A" stroke="#2A241C" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M 282 168 L 252 48 L 204 148 Z" fill="#F0C48A" stroke="#2A241C" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M 96 148 L 112 78 L 140 140 Z" fill="#F4A8A0" stroke="#2A241C" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M 264 148 L 248 78 L 220 140 Z" fill="#F4A8A0" stroke="#2A241C" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+    <ellipse cx="180" cy="280" rx="128" ry="150" fill="#F0C48A" stroke="#2A241C" stroke-width="5"/>
+    <path d="M 118 300 Q 180 360 242 300 Q 180 400 118 300 Z" fill="#FFF4E4" stroke="#2A241C" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 78 250 L 28 236" fill="none" stroke="#2A241C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M 78 268 L 24 268" fill="none" stroke="#2A241C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M 282 250 L 332 236" fill="none" stroke="#2A241C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M 282 268 L 336 268" fill="none" stroke="#2A241C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M 268 360 Q 330 340 318 400 Q 300 430 268 400" fill="#F0C48A" stroke="#2A241C" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    
+    <ellipse cx="162.4" cy="254.6" rx="8.8" ry="5.5" fill="#F4A8A0" opacity="0.85"/>
+       <ellipse cx="197.6" cy="254.6" rx="8.8" ry="5.5" fill="#F4A8A0" opacity="0.85"/>
+    <circle cx="171.2" cy="242.5" r="4.620000000000001" fill="#2A241C"/>
+    <circle cx="188.8" cy="242.5" r="4.620000000000001" fill="#2A241C"/>
+    <circle cx="169.55" cy="239.2" r="2.4200000000000004" fill="#fff"/>
+       <circle cx="187.15" cy="239.2" r="2.4200000000000004" fill="#fff"/>
+    <path d="M 170.1 256.8 Q 180 265.6 189.9 256.8" fill="none" stroke="#2A241C" stroke-width="2.8600000000000003" stroke-linecap="round"/>
+  
+  
+</svg>

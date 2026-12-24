@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Boba charm paper squishy, front, color">
+  <title>Boba charm paper squishy, front, color</title>
+  
+        <circle cx="180" cy="78" r="18" fill="#E8B84A" stroke="#2A241C" stroke-width="3.4"/>
+        <path d="M 96 140 L 264 140 L 246 430 Q 244 456 220 456 L 140 456 Q 116 456 114 430 Z" fill="#F4D7B0" stroke="#2A241C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M 112 210 L 248 210 L 236 400 L 124 400 Z" fill="#C9844A" stroke="#2A241C" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="150" cy="370" r="10" fill="#3A2A22" stroke="#2A241C" stroke-width="2.6"/>
+        <circle cx="180" cy="382" r="10" fill="#3A2A22" stroke="#2A241C" stroke-width="2.6"/>
+        <circle cx="210" cy="370" r="10" fill="#3A2A22" stroke="#2A241C" stroke-width="2.6"/>
+        
+    <ellipse cx="164" cy="286" rx="8" ry="5" fill="#F4A8A0" opacity="0.85"/>
+       <ellipse cx="196" cy="286" rx="8" ry="5" fill="#F4A8A0" opacity="0.85"/>
+    <circle cx="172" cy="275" r="4.2" fill="#2A241C"/>
+    <circle cx="188" cy="275" r="4.2" fill="#2A241C"/>
+    <circle cx="170.5" cy="272" r="2.2" fill="#fff"/>
+       <circle cx="186.5" cy="272" r="2.2" fill="#fff"/>
+    <path d="M 171 288 Q 180 296 189 288" fill="none" stroke="#2A241C" stroke-width="2.6" stroke-linecap="round"/>
+  
+      
+</svg>

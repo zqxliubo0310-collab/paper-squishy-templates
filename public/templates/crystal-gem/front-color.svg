@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Crystal gem paper squishy, front, color">
+  <title>Crystal gem paper squishy, front, color</title>
+  
+        <path d="M 180 48 L 300 180 L 250 430 L 110 430 L 60 180 Z" fill="#7EC8E3" stroke="#2A241C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M 180 48 L 180 430" fill="none" stroke="#2A241C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 60 180 L 300 180" fill="none" stroke="#2A241C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 180 180 L 110 430" fill="none" stroke="#2A241C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 180 180 L 250 430" fill="none" stroke="#2A241C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        
+    <ellipse cx="164" cy="256" rx="8" ry="5" fill="#F4A8A0" opacity="0.85"/>
+       <ellipse cx="196" cy="256" rx="8" ry="5" fill="#F4A8A0" opacity="0.85"/>
+    <circle cx="172" cy="245" r="4.2" fill="#2A241C"/>
+    <circle cx="188" cy="245" r="4.2" fill="#2A241C"/>
+    <circle cx="170.5" cy="242" r="2.2" fill="#fff"/>
+       <circle cx="186.5" cy="242" r="2.2" fill="#fff"/>
+    <path d="M 171 258 Q 180 266 189 258" fill="none" stroke="#2A241C" stroke-width="2.6" stroke-linecap="round"/>
+  
+      
+</svg>

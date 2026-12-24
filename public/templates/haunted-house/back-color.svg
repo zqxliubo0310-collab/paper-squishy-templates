@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Haunted house paper squishy, back, color">
+  <title>Haunted house paper squishy, back, color</title>
+  <g transform="translate(360, 0) scale(-1, 1)">
+        <path d="M 48 220 L 180 78 L 312 220 Z" fill="#2A241C" stroke="#2A241C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        <rect x="72" y="220" width="216" height="220" rx="8" fill="#5A4A6A" stroke="#2A241C" stroke-width="5"/>
+        <rect x="108" y="260" width="48" height="48" rx="4" fill="#F5C518" stroke="#2A241C" stroke-width="3.2"/>
+        <rect x="204" y="260" width="48" height="48" rx="4" fill="#F5C518" stroke="#2A241C" stroke-width="3.2"/>
+        <rect x="150" y="340" width="60" height="100" rx="6" fill="#3A2A22" stroke="#2A241C" stroke-width="3.4"/>
+        
+      </g>
+</svg>

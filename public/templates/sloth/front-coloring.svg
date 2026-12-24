@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Sloth paper squishy, front, coloring">
+  <title>Sloth paper squishy, front, coloring</title>
+  
+    
+    <ellipse cx="180" cy="280" rx="128" ry="160" fill="#fff" stroke="#2A241C" stroke-width="5"/>
+    
+    <ellipse cx="132" cy="228" rx="34" ry="40" fill="#fff" stroke="#2A241C" stroke-width="3.2"/><ellipse cx="228" cy="228" rx="34" ry="40" fill="#fff" stroke="#2A241C" stroke-width="3.2"/><ellipse cx="180" cy="268" rx="28" ry="18" fill="#fff" stroke="#2A241C" stroke-width="3"/><path d="M 70 300 Q 40 340 78 380" fill="#fff" stroke="#2A241C" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M 290 300 Q 320 340 282 380" fill="#fff" stroke="#2A241C" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    
+    
+    <circle cx="171.2" cy="234.5" r="4.620000000000001" fill="#2A241C"/>
+    <circle cx="188.8" cy="234.5" r="4.620000000000001" fill="#2A241C"/>
+    
+    <path d="M 170.1 248.8 Q 180 257.6 189.9 248.8" fill="none" stroke="#2A241C" stroke-width="2.8600000000000003" stroke-linecap="round"/>
+  
+  
+</svg>

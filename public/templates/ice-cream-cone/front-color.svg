@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Ice cream cone paper squishy, front, color">
+  <title>Ice cream cone paper squishy, front, color</title>
+  
+        <path d="M 108 268 L 180 468 L 252 268 Z" fill="#E0A050" stroke="#2A241C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M 128 300 L 232 300" fill="none" stroke="#2A241C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 142 348 L 218 348" fill="none" stroke="#2A241C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 156 396 L 204 396" fill="none" stroke="#2A241C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="180" cy="214" r="78" fill="#F7C6D4" stroke="#2A241C" stroke-width="5"/>
+        <circle cx="180" cy="128" r="62" fill="#F6E2B8" stroke="#2A241C" stroke-width="5"/>
+        
+    <ellipse cx="163.2" cy="220.3" rx="8.4" ry="5.25" fill="#F4A8A0" opacity="0.85"/>
+       <ellipse cx="196.8" cy="220.3" rx="8.4" ry="5.25" fill="#F4A8A0" opacity="0.85"/>
+    <circle cx="171.6" cy="208.75" r="4.41" fill="#2A241C"/>
+    <circle cx="188.4" cy="208.75" r="4.41" fill="#2A241C"/>
+    <circle cx="170.025" cy="205.6" r="2.3100000000000005" fill="#fff"/>
+       <circle cx="186.825" cy="205.6" r="2.3100000000000005" fill="#fff"/>
+    <path d="M 170.55 222.4 Q 180 230.8 189.45 222.4" fill="none" stroke="#2A241C" stroke-width="2.7300000000000004" stroke-linecap="round"/>
+  
+      
+</svg>

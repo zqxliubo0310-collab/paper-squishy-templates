@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Lollipop paper squishy, front, color">
+  <title>Lollipop paper squishy, front, color</title>
+  
+        <rect x="168" y="250" width="24" height="210" rx="10" fill="#F7E7C6" stroke="#2A241C" stroke-width="4"/>
+        <circle cx="180" cy="168" r="120" fill="#F4A0B4" stroke="#2A241C" stroke-width="5"/>
+        <path d="M 180 48 A 120 120 0 0 1 300 168" fill="none"/>
+        <path d="M 120 120 Q 180 168 240 120" fill="none" stroke="#E24B5A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 100 180 Q 180 220 260 180" fill="none" stroke="#4A90C8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        
+    <ellipse cx="163.2" cy="174.3" rx="8.4" ry="5.25" fill="#F4A8A0" opacity="0.85"/>
+       <ellipse cx="196.8" cy="174.3" rx="8.4" ry="5.25" fill="#F4A8A0" opacity="0.85"/>
+    <circle cx="171.6" cy="162.75" r="4.41" fill="#2A241C"/>
+    <circle cx="188.4" cy="162.75" r="4.41" fill="#2A241C"/>
+    <circle cx="170.025" cy="159.6" r="2.3100000000000005" fill="#fff"/>
+       <circle cx="186.825" cy="159.6" r="2.3100000000000005" fill="#fff"/>
+    <path d="M 170.55 176.4 Q 180 184.8 189.45 176.4" fill="none" stroke="#2A241C" stroke-width="2.7300000000000004" stroke-linecap="round"/>
+  
+      
+</svg>

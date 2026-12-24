@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Snow globe paper squishy, back, coloring">
+  <title>Snow globe paper squishy, back, coloring</title>
+  <g transform="translate(360, 0) scale(-1, 1)">
+        <circle cx="180" cy="220" r="148" fill="#fff" stroke="#2A241C" stroke-width="5"/>
+        <path d="M 180 140 L 230 230 L 130 230 Z" fill="#fff" stroke="#2A241C" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+        <rect x="168" y="230" width="24" height="28" rx="4" fill="#fff" stroke="#2A241C" stroke-width="3"/>
+        <rect x="78" y="360" width="204" height="78" rx="16" fill="#fff" stroke="#2A241C" stroke-width="5"/>
+        <circle cx="120" cy="180" r="6" fill="#fff" stroke="#2A241C" stroke-width="2"/>
+        <circle cx="230" cy="160" r="5" fill="#fff" stroke="#2A241C" stroke-width="2"/>
+        <circle cx="200" cy="200" r="4" fill="#fff" stroke="#2A241C" stroke-width="2"/>
+        
+      </g>
+</svg>

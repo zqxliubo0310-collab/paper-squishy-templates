@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Strawberry paper squishy, front, color">
+  <title>Strawberry paper squishy, front, color</title>
+  
+        <path d="M 180 148 C 78 168 58 280 180 448 C 302 280 282 168 180 148 Z" fill="#E24B5A" stroke="#2A241C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M 108 156 Q 140 78 180 132 Q 220 78 252 156 Q 180 128 108 156 Z" fill="#3E9A68" stroke="#2A241C" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="140" cy="250" r="4" fill="#F7E7C6"/>
+        <circle cx="180" cy="230" r="4" fill="#F7E7C6"/>
+        <circle cx="220" cy="250" r="4" fill="#F7E7C6"/>
+        <circle cx="160" cy="300" r="4" fill="#F7E7C6"/>
+        <circle cx="200" cy="310" r="4" fill="#F7E7C6"/>
+        
+    <ellipse cx="162.4" cy="276.6" rx="8.8" ry="5.5" fill="#F4A8A0" opacity="0.85"/>
+       <ellipse cx="197.6" cy="276.6" rx="8.8" ry="5.5" fill="#F4A8A0" opacity="0.85"/>
+    <circle cx="171.2" cy="264.5" r="4.620000000000001" fill="#2A241C"/>
+    <circle cx="188.8" cy="264.5" r="4.620000000000001" fill="#2A241C"/>
+    <circle cx="169.55" cy="261.2" r="2.4200000000000004" fill="#fff"/>
+       <circle cx="187.15" cy="261.2" r="2.4200000000000004" fill="#fff"/>
+    <path d="M 170.1 278.8 Q 180 287.6 189.9 278.8" fill="none" stroke="#2A241C" stroke-width="2.8600000000000003" stroke-linecap="round"/>
+  
+      
+</svg>

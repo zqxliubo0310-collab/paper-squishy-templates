@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Sloth paper squishy, back, color">
+  <title>Sloth paper squishy, back, color</title>
+  <g transform="translate(360, 0) scale(-1, 1)">
+    
+    <ellipse cx="180" cy="280" rx="128" ry="160" fill="#C4B49A" stroke="#2A241C" stroke-width="5"/>
+    
+    <ellipse cx="132" cy="228" rx="34" ry="40" fill="#8A7560" stroke="#2A241C" stroke-width="3.2"/><ellipse cx="228" cy="228" rx="34" ry="40" fill="#8A7560" stroke="#2A241C" stroke-width="3.2"/><ellipse cx="180" cy="268" rx="28" ry="18" fill="#EFE4D0" stroke="#2A241C" stroke-width="3"/><path d="M 70 300 Q 40 340 78 380" fill="#C4B49A" stroke="#2A241C" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M 290 300 Q 320 340 282 380" fill="#C4B49A" stroke="#2A241C" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    
+  </g>
+</svg>

@@ -120,7 +120,7 @@ export function homeFaqs(lang: SiteLang, howToUrl: string): Faq[] {
       },
       {
         q: "도안은 정말 무료인가요? 교실에서 써도 되나요?",
-        a: `음식 스퀴시 무료 도안 5종과 크리스마스 스퀴시 무료 도안 5종은 가입이나 이메일 없이 받을 수 있고, 집·가족·교실에서 인쇄해 쓰실 수 있어요. 스퀴시만들기무료도안을 찾는 경우에도 이 페이지에서 바로 프린트하면 됩니다. 파일 자체를 재판매하거나 다른 곳에 그대로 올리지만 말아 주세요. 만드는 순서는 튜토리얼에 정리해 두었습니다: ${howToUrl}`,
+        a: `무료 종이 스퀴시 도안 120종은 가입이나 이메일 없이 받을 수 있고, 집·가족·교실에서 인쇄해 쓰실 수 있어요. 스퀴시만들기무료도안을 찾는 경우에도 이 페이지에서 바로 프린트하면 됩니다. 파일 자체를 재판매하거나 다른 곳에 그대로 올리지만 말아 주세요. 만드는 순서는 튜토리얼에 정리해 두었습니다: ${howToUrl}`,
       },
     ];
   }
@@ -155,7 +155,7 @@ export function homeFaqs(lang: SiteLang, howToUrl: string): Faq[] {
     },
     {
       q: "Are the templates really free, and can I use them in a classroom?",
-      a: `The five food templates and the five Christmas templates are free with no sign-up and no email, and you're welcome to print them at home or for a class. Please don't resell the files or re-upload them elsewhere. The full steps live on the how-to page: ${howToUrl}`,
+      a: `All 120 free paper squishy templates are free with no sign-up and no email, and you're welcome to print them at home or for a class. Please don't resell the files or re-upload them elsewhere. The full steps live on the how-to page: ${howToUrl}`,
     },
   ];
 }

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Wreath paper squishy, back, color">
+  <title>Wreath paper squishy, back, color</title>
+  <g transform="translate(360, 0) scale(-1, 1)">
+        <circle cx="180" cy="250" r="148" fill="#2F7A58" stroke="#2A241C" stroke-width="5"/>
+        <circle cx="180" cy="250" r="78" fill="#fff" stroke="#2A241C" stroke-width="5"/>
+        <circle cx="118" cy="168" r="10" fill="#C44536" stroke="#2A241C" stroke-width="2.6"/>
+        <circle cx="242" cy="168" r="10" fill="#C44536" stroke="#2A241C" stroke-width="2.6"/>
+        <circle cx="108" cy="300" r="10" fill="#C44536" stroke="#2A241C" stroke-width="2.6"/>
+        <circle cx="252" cy="300" r="10" fill="#C44536" stroke="#2A241C" stroke-width="2.6"/>
+        <path d="M 180 390 C 140 350 118 390 156 410 C 140 430 180 448 180 410 C 180 448 220 430 204 410 C 242 390 220 350 180 390 Z" fill="#C44536" stroke="#2A241C" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+        
+      </g>
+</svg>

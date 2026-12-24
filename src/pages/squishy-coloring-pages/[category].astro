@@ -1,0 +1,9 @@
+---
+import ColoringHub from "../../components/ColoringHub.astro";
+export function getStaticPaths() {
+  return ["food", "animal", "christmas", "cute", "halloween", "fruit", "school"].map((category) => ({
+    params: { category },
+  }));
+}
+---
+<ColoringHub lang="en" category={Astro.params.category} />

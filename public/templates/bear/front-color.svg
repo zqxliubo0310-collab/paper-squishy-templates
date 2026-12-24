@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Bear paper squishy, front, color">
+  <title>Bear paper squishy, front, color</title>
+  
+    <circle cx="100" cy="132" r="40" fill="#C4844A" stroke="#2A241C" stroke-width="4.5"/><circle cx="260" cy="132" r="40" fill="#C4844A" stroke="#2A241C" stroke-width="4.5"/><circle cx="100" cy="132" r="20" fill="#E8C9A0" stroke="#2A241C" stroke-width="3"/><circle cx="260" cy="132" r="20" fill="#E8C9A0" stroke="#2A241C" stroke-width="3"/>
+    <ellipse cx="180" cy="286" rx="132" ry="154" fill="#C4844A" stroke="#2A241C" stroke-width="5"/>
+    <path d="M 120 310 Q 180 378 240 310 Q 180 412 120 310 Z" fill="#F3E0C8" stroke="#2A241C" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+    <ellipse cx="180" cy="278" rx="36" ry="24" fill="#E8C9A0" stroke="#2A241C" stroke-width="3"/>
+    
+    <ellipse cx="162.4" cy="256.6" rx="8.8" ry="5.5" fill="#F4A8A0" opacity="0.85"/>
+       <ellipse cx="197.6" cy="256.6" rx="8.8" ry="5.5" fill="#F4A8A0" opacity="0.85"/>
+    <circle cx="171.2" cy="244.5" r="4.620000000000001" fill="#2A241C"/>
+    <circle cx="188.8" cy="244.5" r="4.620000000000001" fill="#2A241C"/>
+    <circle cx="169.55" cy="241.2" r="2.4200000000000004" fill="#fff"/>
+       <circle cx="187.15" cy="241.2" r="2.4200000000000004" fill="#fff"/>
+    <path d="M 170.1 258.8 Q 180 267.6 189.9 258.8" fill="none" stroke="#2A241C" stroke-width="2.8600000000000003" stroke-linecap="round"/>
+  
+  
+</svg>

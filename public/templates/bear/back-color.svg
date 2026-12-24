@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Bear paper squishy, back, color">
+  <title>Bear paper squishy, back, color</title>
+  <g transform="translate(360, 0) scale(-1, 1)">
+    <circle cx="100" cy="132" r="40" fill="#C4844A" stroke="#2A241C" stroke-width="4.5"/><circle cx="260" cy="132" r="40" fill="#C4844A" stroke="#2A241C" stroke-width="4.5"/><circle cx="100" cy="132" r="20" fill="#E8C9A0" stroke="#2A241C" stroke-width="3"/><circle cx="260" cy="132" r="20" fill="#E8C9A0" stroke="#2A241C" stroke-width="3"/>
+    <ellipse cx="180" cy="286" rx="132" ry="154" fill="#C4844A" stroke="#2A241C" stroke-width="5"/>
+    <path d="M 120 310 Q 180 378 240 310 Q 180 412 120 310 Z" fill="#F3E0C8" stroke="#2A241C" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+    <ellipse cx="180" cy="278" rx="36" ry="24" fill="#E8C9A0" stroke="#2A241C" stroke-width="3"/>
+    
+  </g>
+</svg>

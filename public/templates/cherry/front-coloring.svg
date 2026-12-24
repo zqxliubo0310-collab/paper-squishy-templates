@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Cherry paper squishy, front, coloring">
+  <title>Cherry paper squishy, front, coloring</title>
+  
+        <path d="M 180 78 Q 140 140 128 200" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 180 78 Q 230 140 242 200" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 180 78 Q 210 48 248 78 Q 210 70 180 78 Z" fill="#fff" stroke="#2A241C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="128" cy="280" r="88" fill="#fff" stroke="#2A241C" stroke-width="5"/>
+        <circle cx="242" cy="292" r="84" fill="#fff" stroke="#2A241C" stroke-width="5"/>
+        
+    
+    <circle cx="120.4" cy="271.25" r="3.9899999999999998" fill="#2A241C"/>
+    <circle cx="135.6" cy="271.25" r="3.9899999999999998" fill="#2A241C"/>
+    
+    <path d="M 119.45 283.6 Q 128 291.2 136.55 283.6" fill="none" stroke="#2A241C" stroke-width="2.4699999999999998" stroke-linecap="round"/>
+  
+      
+</svg>
