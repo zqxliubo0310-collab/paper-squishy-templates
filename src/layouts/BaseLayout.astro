@@ -57,6 +57,7 @@ const foodHref = lang === "ko" ? "/ko/templates/food/" : "/templates/food/";
 const christmasHref = lang === "ko" ? "/ko/templates/christmas/" : "/templates/christmas/";
 const packHref = lang === "ko" ? "/ko/christmas-pack/" : "/christmas-pack/";
 const howToHref = lang === "ko" ? "/ko/how-to-make-a-paper-squishy/" : "/how-to-make-a-paper-squishy/";
+const aiHref = lang === "ko" ? "/ko/ai-paper-squishy/" : "/ai-paper-squishy/";
 ---
 
 <!doctype html>
@@ -95,12 +96,14 @@ const howToHref = lang === "ko" ? "/ko/how-to-make-a-paper-squishy/" : "/how-to-
           <>
             <a href={foodHref} aria-current={current.includes("/templates/food") ? "page" : undefined}>도안</a>
             <a href={howToHref} aria-current={current.includes("/how-to-make-a-paper-squishy") ? "page" : undefined}>만드는 방법</a>
+            <a href={aiHref} aria-current={current.includes("/ai-paper-squishy") ? "page" : undefined}>Seedance 2.6</a>
             <a href={packHref} aria-current={current.includes("/christmas-pack") ? "page" : undefined}>크리스마스 팩 (${PACK_PRICE_USD})</a>
           </>
         ) : (
           <>
             <a href={foodHref} aria-current={current.startsWith("/templates/food") ? "page" : undefined}>Templates</a>
             <a href={howToHref} aria-current={current.startsWith("/how-to-make-a-paper-squishy") ? "page" : undefined}>How to make</a>
+            <a href={aiHref} aria-current={current.startsWith("/ai-paper-squishy") ? "page" : undefined}>Seedance 2.6</a>
             <a href={packHref} aria-current={current.startsWith("/christmas-pack") ? "page" : undefined}>Christmas Pack (${PACK_PRICE_USD})</a>
           </>
         )}
@@ -131,6 +134,8 @@ const howToHref = lang === "ko" ? "/ko/how-to-make-a-paper-squishy/" : "/how-to-
           <p>
             <a href="/ko/templates/food/">음식 도안</a>
             ·
+            <a href="/ko/ai-paper-squishy/">Seedance 2.6 AI 종이 스퀴시</a>
+            ·
             <a href="/ko/templates/christmas/">크리스마스 도안</a>
             ·
             <a href="/ko/christmas-pack/">크리스마스 컴플리트 팩</a>
@@ -151,6 +156,8 @@ const howToHref = lang === "ko" ? "/ko/how-to-make-a-paper-squishy/" : "/how-to-
           </p>
           <p>
             <a href="/templates/food/">Food templates</a>
+            ·
+            <a href="/ai-paper-squishy/">Seedance 2.6 AI paper squishy</a>
             ·
             <a href="/templates/christmas/">Christmas templates</a>
             ·
@@ -174,6 +181,52 @@ const howToHref = lang === "ko" ? "/ko/how-to-make-a-paper-squishy/" : "/how-to-
     </footer>
     <DownloadPrompt lang={lang} />
     <AnalyticsEvents />
+    <script>
+      const resetCopyButtons = new WeakMap();
+
+      async function copyText(text) {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(text);
+          return;
+        }
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.left = "-9999px";
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand("copy");
+        area.remove();
+      }
+
+      document.addEventListener("click", async (event) => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        const button = target.closest("[data-copy-prompt]");
+        if (!(button instanceof HTMLButtonElement)) return;
+        const promptId = button.dataset.copyPrompt;
+        const source = promptId ? document.getElementById(promptId) : null;
+        const text = source?.textContent?.trim() ?? "";
+        if (!text) return;
+        try {
+          await copyText(text);
+        } catch {
+          return;
+        }
+        const copyLabel = button.dataset.copyLabel || "Copy Prompt";
+        const copiedLabel = button.dataset.copiedLabel || "Copied!";
+        button.textContent = copiedLabel;
+        button.classList.add("is-copied");
+        const previous = resetCopyButtons.get(button);
+        if (previous) window.clearTimeout(previous);
+        const timer = window.setTimeout(() => {
+          button.textContent = copyLabel;
+          button.classList.remove("is-copied");
+        }, 1600);
+        resetCopyButtons.set(button, timer);
+      });
+    </script>
     <Analytics />
   </body>
 </html>

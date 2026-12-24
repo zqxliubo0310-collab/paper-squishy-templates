@@ -14,6 +14,8 @@ const bilingualExact = new Set([
   "/ko/christmas-pack/",
   "/how-to-make-a-paper-squishy/",
   "/ko/how-to-make-a-paper-squishy/",
+  "/ai-paper-squishy/",
+  "/ko/ai-paper-squishy/",
   ...templates.flatMap((item) => [
     templatePath(item.slug),
     `/ko${templatePath(item.slug)}`,
@@ -77,6 +79,7 @@ export const indexedPathsEn = [
   "/templates/christmas/",
   "/christmas-pack/",
   "/how-to-make-a-paper-squishy/",
+  "/ai-paper-squishy/",
   "/terms/",
   "/privacy/",
   ...templates.map((item) => templatePath(item.slug)),
@@ -88,5 +91,6 @@ export const indexedPathsKo = [
   "/ko/templates/christmas/",
   "/ko/christmas-pack/",
   "/ko/how-to-make-a-paper-squishy/",
+  "/ko/ai-paper-squishy/",
   ...templates.map((item) => `/ko${templatePath(item.slug)}`),
 ];

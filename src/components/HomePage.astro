@@ -4,6 +4,7 @@ import TemplateCard from "./TemplateCard.astro";
 import FeaturedTemplate from "./FeaturedTemplate.astro";
 import CraftSteps from "./CraftSteps.astro";
 import FaqList from "./FaqList.astro";
+import SeedanceCallout from "./SeedanceCallout.astro";
 import { otherTemplates, templatesInCategory } from "../data/templates";
 import { homeFaqs, craftSteps } from "../data/craft";
 import {
@@ -178,6 +179,7 @@ const jsonLd = [
         : `20 extra designs · $${PACK_PRICE_USD} one-time · instant ZIP of 80 PDFs (color + coloring, A4 + US Letter)`}
     </p>
   </section>
+  <SeedanceCallout lang={lang} />
   {ko && <p class="home-fineprint">집에서 A4로 바로 출력할 수 있는 스퀴시만들기무료도안입니다. 음식·편의점 스퀴시와 크리스마스 스퀴시 무료 도안 모두 같은 방식으로 프린트하면 됩니다.</p>}
   </div>
 </BaseLayout>

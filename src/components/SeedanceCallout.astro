@@ -1,0 +1,55 @@
+---
+import CopyPrompt from "./CopyPrompt.astro";
+import {
+  SEEDANCE_HOME,
+  SEEDANCE_MODEL,
+  featuredSeedancePrompt,
+  seedancePreviewSrc,
+  seedanceTemplate,
+} from "../data/seedance";
+import type { SiteLang } from "../lib/i18n";
+
+interface Props { lang: SiteLang; }
+const { lang } = Astro.props;
+const ko = lang === "ko";
+const item = seedanceTemplate(featuredSeedancePrompt.slug);
+const promptId = `seedance-callout-${featuredSeedancePrompt.slug}`;
+const guideHref = ko ? "/ko/ai-paper-squishy/" : "/ai-paper-squishy/";
+const name = ko ? item.nameKo : item.name;
+---
+<aside class="seedance-callout" aria-labelledby="seedance-callout-heading">
+  <span class="kicker">{ko ? "Seedance 2.6 (seedance-2.6) AI 제작 가이드" : "Made for Seedance 2.6 (seedance-2.6)"}</span>
+  <h2 id="seedance-callout-heading">
+    {ko ? "Seedance 2.6 AI 종이 스퀴시 영상·프롬프트" : "Make AI Paper Squishy Videos with Seedance 2.6"}
+  </h2>
+  <p>
+    {ko
+      ? "아래 그림은 인쇄용 종이 도안입니다. Seedance 2.6이 그린 그림이 아니에요. 완성한 스퀴시를 찍거나 도안을 참고해, seedance-2.6으로 누르기 영상을 만들 때 쓰는 예시 프롬프트입니다."
+      : "The drawing below is the printable paper template, not a Seedance 2.6 render. Copy the example prompt, then use seedance-2.6 to turn a photo of the finished squishy into a squeeze clip."}
+  </p>
+  <div class="seedance-callout-grid">
+    <figure class="seedance-ref">
+      <img
+        src={seedancePreviewSrc(item.slug)}
+        alt={ko ? `${name} 인쇄용 종이 도안 참고 이미지` : `${name} printable paper template reference`}
+        width="360" height="220" loading="lazy"
+      />
+      <figcaption>{ko ? "종이 도안 참고" : "Paper template reference"}</figcaption>
+    </figure>
+    <div class="seedance-callout-prompt">
+      <p class="model-tag">{SEEDANCE_MODEL}</p>
+      <pre id={promptId} class="prompt-text">{featuredSeedancePrompt.prompt}</pre>
+      <div class="btn-row">
+        <CopyPrompt promptId={promptId} lang={lang} />
+        <a class="btn btn-primary" href={SEEDANCE_HOME} target="_blank" rel="noopener" data-analytics="seedance_try_click">
+          {ko ? "Seedance 2.6로 만들기" : "Try with Seedance 2.6"}
+        </a>
+      </div>
+    </div>
+  </div>
+  <p class="pack-link">
+    <a href={guideHref}>{ko ? "예시 프롬프트 5개 모두 보기 →" : "See all 5 example prompts →"}</a>
+    ·
+    <a href={SEEDANCE_HOME} target="_blank" rel="noopener">{ko ? "Seedance 2.6 영상 생성기" : "Seedance 2.6 Video Generator"}</a>
+  </p>
+</aside>
