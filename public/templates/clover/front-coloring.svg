@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Clover paper squishy, front, coloring">
+  <title>Clover paper squishy, front, coloring</title>
+  
+        <circle cx="180" cy="168" r="62" fill="#fff" stroke="#2A241C" stroke-width="4.5"/>
+        <circle cx="118" cy="240" r="62" fill="#fff" stroke="#2A241C" stroke-width="4.5"/>
+        <circle cx="242" cy="240" r="62" fill="#fff" stroke="#2A241C" stroke-width="4.5"/>
+        <circle cx="180" cy="300" r="62" fill="#fff" stroke="#2A241C" stroke-width="4.5"/>
+        <rect x="168" y="340" width="24" height="110" rx="8" fill="#fff" stroke="#2A241C" stroke-width="4"/>
+        
+    
+    <circle cx="172.4" cy="235.25" r="3.9899999999999998" fill="#2A241C"/>
+    <circle cx="187.6" cy="235.25" r="3.9899999999999998" fill="#2A241C"/>
+    
+    <path d="M 171.45 247.6 Q 180 255.2 188.55 247.6" fill="none" stroke="#2A241C" stroke-width="2.4699999999999998" stroke-linecap="round"/>
+  
+      
+</svg>

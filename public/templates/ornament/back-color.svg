@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Ornament paper squishy, back, color">
+  <title>Ornament paper squishy, back, color</title>
+  <g transform="translate(360, 0) scale(-1, 1)">
+        <rect x="162" y="48" width="36" height="36" rx="6" fill="#E8B84A" stroke="#2A241C" stroke-width="3.6"/>
+        <path d="M 180 48 Q 180 28 196 28" fill="none"/>
+        <path d="M 180 48 Q 196 28 210 48" fill="none" stroke="#2A241C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="180" cy="270" r="148" fill="#C44536" stroke="#2A241C" stroke-width="5"/>
+        <path d="M 48 250 Q 180 210 312 250" fill="#F7E7C6" stroke="#2A241C" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M 56 310 Q 180 270 304 310" fill="#F7E7C6" stroke="#2A241C" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+        
+      </g>
+</svg>

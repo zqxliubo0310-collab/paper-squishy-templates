@@ -1,0 +1,9 @@
+---
+import CategoryPage from "../../../../components/CategoryPage.astro";
+import { KOREAN_CATEGORY_SLUGS } from "../../../../data/templates";
+export function getStaticPaths() {
+  return KOREAN_CATEGORY_SLUGS.map((category) => ({ params: { category } }));
+}
+const category = Astro.params.category!;
+---
+<CategoryPage lang="ko" category={category} />

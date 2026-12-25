@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Mummy paper squishy, back, coloring">
+  <title>Mummy paper squishy, back, coloring</title>
+  <g transform="translate(360, 0) scale(-1, 1)">
+        <ellipse cx="180" cy="270" rx="120" ry="170" fill="#fff" stroke="#2A241C" stroke-width="5"/>
+        <path d="M 78 180 Q 180 210 282 170" fill="none" stroke="#2A241C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 70 230 Q 180 260 290 220" fill="none" stroke="#2A241C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 72 290 Q 180 320 288 280" fill="none" stroke="#2A241C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 80 350 Q 180 380 280 340" fill="none" stroke="#2A241C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        
+      </g>
+</svg>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Dumpling paper squishy, front, color">
+  <title>Dumpling paper squishy, front, color</title>
+  
+        <path d="M 52 250 C 52 150 108 92 180 92 C 252 92 308 150 308 250 C 308 360 256 438 180 438 C 104 438 52 360 52 250 Z" fill="#F6E2B8" stroke="#2A241C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M 78 168 C 108 118 148 108 180 128 C 212 108 252 118 282 168 C 240 148 120 148 78 168 Z" fill="#E8C98A" stroke="#2A241C" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M 108 150 Q 128 118 148 150" fill="none" stroke="#2A241C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 148 142 Q 180 108 212 142" fill="none" stroke="#2A241C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 212 150 Q 232 118 252 150" fill="none" stroke="#2A241C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        
+    <ellipse cx="161.6" cy="274.9" rx="9.2" ry="5.75" fill="#F4A8A0" opacity="0.85"/>
+       <ellipse cx="198.4" cy="274.9" rx="9.2" ry="5.75" fill="#F4A8A0" opacity="0.85"/>
+    <circle cx="170.8" cy="262.25" r="4.83" fill="#2A241C"/>
+    <circle cx="189.2" cy="262.25" r="4.83" fill="#2A241C"/>
+    <circle cx="169.075" cy="258.8" r="2.53" fill="#fff"/>
+       <circle cx="187.475" cy="258.8" r="2.53" fill="#fff"/>
+    <path d="M 169.65 277.2 Q 180 286.4 190.35 277.2" fill="none" stroke="#2A241C" stroke-width="2.9899999999999998" stroke-linecap="round"/>
+  
+      
+</svg>

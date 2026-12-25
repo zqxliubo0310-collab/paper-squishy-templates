@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Paw print paper squishy, front, color">
+  <title>Paw print paper squishy, front, color</title>
+  
+        <ellipse cx="180" cy="310" rx="78" ry="68" fill="#F4A8A0" stroke="#2A241C" stroke-width="5"/>
+        <ellipse cx="100" cy="200" rx="32" ry="40" fill="#F4A8A0" stroke="#2A241C" stroke-width="4.2"/>
+        <ellipse cx="150" cy="150" rx="32" ry="40" fill="#F4A8A0" stroke="#2A241C" stroke-width="4.2"/>
+        <ellipse cx="210" cy="150" rx="32" ry="40" fill="#F4A8A0" stroke="#2A241C" stroke-width="4.2"/>
+        <ellipse cx="260" cy="200" rx="32" ry="40" fill="#F4A8A0" stroke="#2A241C" stroke-width="4.2"/>
+        
+    <ellipse cx="165.6" cy="315.4" rx="7.2" ry="4.5" fill="#F4A8A0" opacity="0.85"/>
+       <ellipse cx="194.4" cy="315.4" rx="7.2" ry="4.5" fill="#F4A8A0" opacity="0.85"/>
+    <circle cx="172.8" cy="305.5" r="3.7800000000000002" fill="#2A241C"/>
+    <circle cx="187.2" cy="305.5" r="3.7800000000000002" fill="#2A241C"/>
+    <circle cx="171.45" cy="302.8" r="1.9800000000000002" fill="#fff"/>
+       <circle cx="185.85" cy="302.8" r="1.9800000000000002" fill="#fff"/>
+    <path d="M 171.9 317.2 Q 180 324.4 188.1 317.2" fill="none" stroke="#2A241C" stroke-width="2.3400000000000003" stroke-linecap="round"/>
+  
+      
+</svg>

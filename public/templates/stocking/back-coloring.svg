@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Stocking paper squishy, back, coloring">
+  <title>Stocking paper squishy, back, coloring</title>
+  <g transform="translate(360, 0) scale(-1, 1)">
+        <path d="M 108 48 L 252 48 L 252 250 Q 252 330 300 360 Q 330 390 300 430 Q 250 468 180 430 Q 120 468 92 420 Q 70 380 108 340 L 108 48 Z" fill="#fff" stroke="#2A241C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        <rect x="96" y="48" width="168" height="56" rx="12" fill="#fff" stroke="#2A241C" stroke-width="4.2"/>
+        
+      </g>
+</svg>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Ramen cup paper squishy, back, coloring">
+  <title>Ramen cup paper squishy, back, coloring</title>
+  <g transform="translate(360, 0) scale(-1, 1)">
+        <path d="M 70 148 L 290 148 L 262 456 Q 260 474 242 474 L 118 474 Q 100 474 98 456 Z" fill="#fff" stroke="#2A241C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        <ellipse cx="180" cy="148" rx="118" ry="28" fill="#fff" stroke="#2A241C" stroke-width="4.5"/>
+        <path d="M 96 214 Q 180 188 264 214 L 250 300 Q 180 278 110 300 Z" fill="#fff" stroke="#2A241C" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M 120 230 Q 150 248 180 228 Q 210 248 240 230" fill="none" stroke="#2A241C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        
+      </g><text x="180" y="400" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="16" font-weight="700" fill="#2A241C" letter-spacing="1.2">RAMEN</text>
+</svg>

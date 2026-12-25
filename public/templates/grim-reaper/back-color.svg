@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Grim reaper paper squishy, back, color">
+  <title>Grim reaper paper squishy, back, color</title>
+  <g transform="translate(360, 0) scale(-1, 1)">
+        <path d="M 70 180 C 70 70 130 36 180 36 C 230 36 290 70 290 180 L 310 456 L 50 456 Z" fill="#2A241C" stroke="#2A241C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="180" cy="200" r="62" fill="#FFFBFF" stroke="#2A241C" stroke-width="4.5"/>
+        
+      </g>
+</svg>

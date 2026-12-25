@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Crystal gem paper squishy, back, coloring">
+  <title>Crystal gem paper squishy, back, coloring</title>
+  <g transform="translate(360, 0) scale(-1, 1)">
+        <path d="M 180 48 L 300 180 L 250 430 L 110 430 L 60 180 Z" fill="#fff" stroke="#2A241C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M 180 48 L 180 430" fill="none" stroke="#2A241C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 60 180 L 300 180" fill="none" stroke="#2A241C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 180 180 L 110 430" fill="none" stroke="#2A241C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 180 180 L 250 430" fill="none" stroke="#2A241C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        
+      </g>
+</svg>

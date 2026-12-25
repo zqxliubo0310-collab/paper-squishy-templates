@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Pumpkin paper squishy, front, color">
+  <title>Pumpkin paper squishy, front, color</title>
+  
+        <rect x="168" y="48" width="24" height="48" rx="8" fill="#2F7A58" stroke="#2A241C" stroke-width="3.6"/>
+        <ellipse cx="180" cy="280" rx="148" ry="140" fill="#E07030" stroke="#2A241C" stroke-width="5"/>
+        <path d="M 180 150 Q 180 280 180 410" fill="none" stroke="#2A241C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 110 170 Q 90 280 120 400" fill="none" stroke="#2A241C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 250 170 Q 270 280 240 400" fill="none" stroke="#2A241C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        
+    <ellipse cx="162.07999999999998" cy="276.72" rx="8.96" ry="5.6000000000000005" fill="#F4A8A0" opacity="0.85"/>
+       <ellipse cx="197.92000000000002" cy="276.72" rx="8.96" ry="5.6000000000000005" fill="#F4A8A0" opacity="0.85"/>
+    <circle cx="171.04" cy="264.4" r="4.704000000000001" fill="#2A241C"/>
+    <circle cx="188.96" cy="264.4" r="4.704000000000001" fill="#2A241C"/>
+    <circle cx="169.36" cy="261.04" r="2.4640000000000004" fill="#fff"/>
+       <circle cx="187.28" cy="261.04" r="2.4640000000000004" fill="#fff"/>
+    <path d="M 169.92 278.96 Q 180 287.92 190.08 278.96" fill="none" stroke="#2A241C" stroke-width="2.9120000000000004" stroke-linecap="round"/>
+  
+      
+</svg>

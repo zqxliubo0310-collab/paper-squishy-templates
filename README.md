@@ -2,7 +2,7 @@
 
 A simple static site with free paper squishy printables. Each template has a front and back, a color version and a coloring version, and PDFs for A4 and US Letter.
 
-The homepage leads with five free evergreen food designs. Five free Christmas designs stay on their own directory. There is also a how-to page, no accounts or ads, and a sales page for a paid Christmas Complete Pack of 20 extra templates. The paid PDFs are not stored in `public/` or `dist/`.
+The catalog has 120 free templates across food, animals, Christmas, Halloween, fruit, cute charms, and school supplies. Existing URLs such as `/templates/food/butter/` and `/templates/christmas/christmas-tree/` stay in place. There is also a coloring-pages hub, a paper squishy simulator, a how-to page, and a sales page for a paid Christmas Complete Pack of 20 extra templates. The paid PDFs are not stored in `public/` or `dist/`.
 
 ## Pages
 

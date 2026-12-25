@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Witch hat paper squishy, back, coloring">
+  <title>Witch hat paper squishy, back, coloring</title>
+  <g transform="translate(360, 0) scale(-1, 1)">
+        <path d="M 180 36 L 292 340 L 68 340 Z" fill="#fff" stroke="#2A241C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        <ellipse cx="180" cy="360" rx="150" ry="36" fill="#fff" stroke="#2A241C" stroke-width="5"/>
+        <rect x="108" y="300" width="144" height="28" rx="6" fill="#fff" stroke="#2A241C" stroke-width="3.6"/>
+        
+      </g>
+</svg>

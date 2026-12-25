@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Skeleton paper squishy, front, coloring">
+  <title>Skeleton paper squishy, front, coloring</title>
+  
+        <circle cx="180" cy="140" r="78" fill="#fff" stroke="#2A241C" stroke-width="5"/>
+        <rect x="148" y="214" width="64" height="36" rx="10" fill="#fff" stroke="#2A241C" stroke-width="4"/>
+        <path d="M 108 250 L 252 250 L 236 430 L 124 430 Z" fill="#fff" stroke="#2A241C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M 140 290 L 220 290" fill="none" stroke="#2A241C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 136 330 L 224 330" fill="none" stroke="#2A241C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 140 370 L 220 370" fill="none" stroke="#2A241C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="154" cy="132" r="12" fill="#2A241C"/><circle cx="206" cy="132" r="12" fill="#2A241C"/><path d="M 168 168 L 180 180 L 192 168" fill="none"/><path d="M 164 176 L 196 176" fill="none" stroke="#2A241C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      
+</svg>

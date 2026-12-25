@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Candy corn paper squishy, front, coloring">
+  <title>Candy corn paper squishy, front, coloring</title>
+  
+        <path d="M 180 36 L 300 448 L 60 448 Z" fill="#fff" stroke="#2A241C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M 118 220 L 242 220 L 268 340 L 92 340 Z" fill="#fff"/>
+        <path d="M 92 340 L 268 340 L 300 448 L 60 448 Z" fill="#fff"/>
+        <path d="M 180 36 L 300 448 L 60 448 Z" fill="none" stroke="#2A241C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        
+    
+    <circle cx="172" cy="275" r="4.2" fill="#2A241C"/>
+    <circle cx="188" cy="275" r="4.2" fill="#2A241C"/>
+    
+    <path d="M 171 288 Q 180 296 189 288" fill="none" stroke="#2A241C" stroke-width="2.6" stroke-linecap="round"/>
+  
+      
+</svg>

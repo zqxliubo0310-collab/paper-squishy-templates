@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Penguin paper squishy, back, color">
+  <title>Penguin paper squishy, back, color</title>
+  <g transform="translate(360, 0) scale(-1, 1)">
+        <ellipse cx="180" cy="270" rx="118" ry="168" fill="#2A3A4A" stroke="#2A241C" stroke-width="5"/>
+        <ellipse cx="180" cy="300" rx="72" ry="112" fill="#FFFBFF" stroke="#2A241C" stroke-width="4"/>
+        <path d="M 62 250 Q 28 280 62 330" fill="#2A3A4A" stroke="#2A241C" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M 298 250 Q 332 280 298 330" fill="#2A3A4A" stroke="#2A241C" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M 156 248 L 180 268 L 204 248 Z" fill="#E8B84A" stroke="#2A241C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+        <ellipse cx="148" cy="448" rx="28" ry="14" fill="#E8B84A" stroke="#2A241C" stroke-width="3.2"/>
+        <ellipse cx="212" cy="448" rx="28" ry="14" fill="#E8B84A" stroke="#2A241C" stroke-width="3.2"/>
+        
+      </g>
+</svg>

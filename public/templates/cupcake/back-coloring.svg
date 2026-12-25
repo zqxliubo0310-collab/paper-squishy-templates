@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Cupcake paper squishy, back, coloring">
+  <title>Cupcake paper squishy, back, coloring</title>
+  <g transform="translate(360, 0) scale(-1, 1)">
+        <path d="M 78 248 L 102 438 Q 180 468 258 438 L 282 248 Z" fill="#fff" stroke="#2A241C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M 118 268 L 128 430" fill="none" stroke="#2A241C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 180 268 L 180 448" fill="none" stroke="#2A241C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 242 268 L 232 430" fill="none" stroke="#2A241C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 70 248 C 70 168 118 128 180 128 C 242 128 290 168 290 248 C 250 228 210 248 180 236 C 150 248 110 228 70 248 Z" fill="#fff" stroke="#2A241C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="180" cy="112" r="18" fill="#fff" stroke="#2A241C" stroke-width="3.4"/>
+        
+      </g>
+</svg>

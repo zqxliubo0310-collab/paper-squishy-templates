@@ -1,58 +1,36 @@
 # Paper Squishy Templates
 
-> Paper Squishy Templates (https://paper-squishy-templates.vercel.app/) is a free printable paper-craft site. A paper squishy is two matching paper shapes taped together and lightly stuffed so it can be squeezed. Five food templates and five Christmas templates are free to print, with no sign-up and no email. The Christmas Complete Pack adds 20 extra Christmas templates for a one-time $9.99 USD download.
+> Paper Squishy Templates (https://paper-squishy-templates.vercel.app/) is a free printable paper-craft site. A paper squishy is two matching paper shapes taped together and lightly stuffed so it can be squeezed. 120 free templates cover food, animals, Christmas, Halloween, fruit, cute charms, and school supplies. Each template has a color page, a coloring page, and A4 and US Letter PDFs. No sign-up. The Christmas Complete Pack adds 20 extra Christmas templates for a one-time $9.99 USD download.
 
-The free food designs are Classic Butter, Strawberry Milk, Kawaii Toast Bread, Potato Chips Bag, and Boba Milk Tea. The free Christmas designs are Christmas Tree, Gingerbread Cookie, Snowman, Candy Cane, and Christmas Butter. Each template includes a matching front and back, a ready-to-cut color page, a coloring page, and PDFs for both A4 and US Letter.
+Print at 100% / Actual size and turn off Fit to page. Use plain printer paper, not cardstock. Stuff lightly with tissue, cotton, or bits of a clean plastic bag. This is a paper craft, not a foam toy.
 
-Print at 100% / Actual size and turn off Fit to page. Use plain printer paper, not cardstock. Stuff lightly with tissue, cotton, or bits of a clean plastic bag. This is a paper craft, not a foam toy. It suits about age 6 and up with a grown-up helping on the scissors. Keep stuffing away from children under 3.
+Free files are for personal, family, and classroom use. Please do not resell the files.
 
-Free files are for personal, family, and classroom use. Please do not resell the files. The paid pack is also for personal, family, and classroom use. Digital downloads are not refundable once the file has been downloaded. If a file is defective or cannot be opened, email zqx0310liubo@gmail.com within 7 days for a refund or replacement.
+## Main pages
 
-## Free templates
-
-- [Home: free paper squishy templates to print](https://paper-squishy-templates.vercel.app/): Five free food templates first, then the Christmas set. Color and coloring PDFs, A4 and US Letter.
-- [Food paper squishy templates](https://paper-squishy-templates.vercel.app/templates/food/): The five free kawaii food designs in one list.
-- [Classic Butter paper squishy template](https://paper-squishy-templates.vercel.app/templates/food/butter/): Free printable butter stick in a bright yellow wrapper.
-- [Strawberry Milk paper squishy template](https://paper-squishy-templates.vercel.app/templates/food/strawberry-milk/): Free printable pink milk carton.
-- [Kawaii Toast Bread paper squishy template](https://paper-squishy-templates.vercel.app/templates/food/toast-bread/): Free printable toast slice with jam and butter.
-- [Potato Chips Bag paper squishy template](https://paper-squishy-templates.vercel.app/templates/food/potato-chips/): Free printable snack bag.
-- [Boba Milk Tea paper squishy template](https://paper-squishy-templates.vercel.app/templates/food/boba-tea/): Free printable milk tea cup with pearls and a straw.
-- [Christmas paper squishy templates](https://paper-squishy-templates.vercel.app/templates/christmas/): The five free Christmas designs in one list.
-- [Christmas Tree paper squishy template](https://paper-squishy-templates.vercel.app/templates/christmas/christmas-tree/): Free printable tree with a gold star and round baubles.
-- [Gingerbread Cookie paper squishy template](https://paper-squishy-templates.vercel.app/templates/christmas/gingerbread-cookie/): Free printable gingerbread cookie.
-- [Snowman paper squishy template](https://paper-squishy-templates.vercel.app/templates/christmas/snowman/): Free printable two-ball snowman.
-- [Candy Cane paper squishy template](https://paper-squishy-templates.vercel.app/templates/christmas/candy-cane/): Free printable candy cane.
-- [Christmas Butter paper squishy template](https://paper-squishy-templates.vercel.app/templates/christmas/christmas-butter/): Free printable holiday butter stick.
-
-## How to make one
-
-- [How to make a paper squishy](https://paper-squishy-templates.vercel.app/how-to-make-a-paper-squishy/): Print, color, cut, tape, stuff, and seal. Includes stuffing, glue, age, and printing questions.
-- [Seedance 2.6 AI paper squishy prompts](https://paper-squishy-templates.vercel.app/ai-paper-squishy/): Example seedance-2.6 prompts for turning a photo of a finished paper squishy or a printable template into a squeeze clip. The drawings on this site are printable templates, not Seedance output.
-
-## Paid pack
-
-- [Christmas Complete Pack](https://paper-squishy-templates.vercel.app/christmas-pack/): 20 extra original Christmas templates, one-time $9.99 USD, instant download. Not a reprint of the five free Christmas designs.
+- [Home: free paper squishy templates](https://paper-squishy-templates.vercel.app/)
+- [Food paper squishy templates](https://paper-squishy-templates.vercel.app/templates/food/)
+- [Animal paper squishy templates](https://paper-squishy-templates.vercel.app/templates/animal/)
+- [Christmas paper squishy templates](https://paper-squishy-templates.vercel.app/templates/christmas/)
+- [Halloween paper squishy templates](https://paper-squishy-templates.vercel.app/templates/halloween/)
+- [Fruit paper squishy templates](https://paper-squishy-templates.vercel.app/templates/fruit/)
+- [Cute paper squishy templates](https://paper-squishy-templates.vercel.app/templates/cute/)
+- [School paper squishy templates](https://paper-squishy-templates.vercel.app/templates/school/)
+- [Paper squishy coloring pages](https://paper-squishy-templates.vercel.app/squishy-coloring-pages/)
+- [Paper squishy simulator](https://paper-squishy-templates.vercel.app/paper-squishy-simulator/)
+- [How to make a paper squishy](https://paper-squishy-templates.vercel.app/how-to-make-a-paper-squishy/)
+- [Seedance 2.6 AI paper squishy prompts](https://paper-squishy-templates.vercel.app/ai-paper-squishy/)
+- [Christmas Complete Pack](https://paper-squishy-templates.vercel.app/christmas-pack/)
 
 ## Korean pages
 
-- [한국어 홈: 종이 스퀴시 만들기 무료 도안](https://paper-squishy-templates.vercel.app/ko/): Five free food templates first, then the Christmas set, A4 PDF print, no sign-up.
-- [음식·편의점 종이 스퀴시 도안 모음](https://paper-squishy-templates.vercel.app/ko/templates/food/): The five free food designs, including butter and strawberry milk.
-- [버터 종이 스퀴시 도안](https://paper-squishy-templates.vercel.app/ko/templates/food/butter/)
-- [딸기우유 종이 스퀴시 도안](https://paper-squishy-templates.vercel.app/ko/templates/food/strawberry-milk/)
-- [식빵 종이 스퀴시 도안](https://paper-squishy-templates.vercel.app/ko/templates/food/toast-bread/)
-- [과자 봉지 종이 스퀴시 도안](https://paper-squishy-templates.vercel.app/ko/templates/food/potato-chips/)
-- [버블티 종이 스퀴시 도안](https://paper-squishy-templates.vercel.app/ko/templates/food/boba-tea/)
-- [크리스마스 트리 스퀴시 도안 모음](https://paper-squishy-templates.vercel.app/ko/templates/christmas/): The five free Christmas designs, including the Christmas tree template.
-- [크리스마스 트리 스퀴시 도안](https://paper-squishy-templates.vercel.app/ko/templates/christmas/christmas-tree/): Free printable Christmas tree paper squishy, color and coloring PDF.
-- [진저브레드 쿠키 종이 스퀴시 도안](https://paper-squishy-templates.vercel.app/ko/templates/christmas/gingerbread-cookie/)
-- [눈사람 종이 스퀴시 도안](https://paper-squishy-templates.vercel.app/ko/templates/christmas/snowman/)
-- [캔디케인 종이 스퀴시 도안](https://paper-squishy-templates.vercel.app/ko/templates/christmas/candy-cane/)
-- [크리스마스 버터 종이 스퀴시 도안](https://paper-squishy-templates.vercel.app/ko/templates/christmas/christmas-butter/)
-- [종이 스퀴시 만드는 방법](https://paper-squishy-templates.vercel.app/ko/how-to-make-a-paper-squishy/): Korean how-to for print, tape, cut, and stuff.
-- [Seedance 2.6 AI 종이 스퀴시 프롬프트](https://paper-squishy-templates.vercel.app/ko/ai-paper-squishy/): Korean Seedance 2.6 prompt guide. The template art is printable paper craft, not AI-generated.
-- [크리스마스 컴플리트 팩](https://paper-squishy-templates.vercel.app/ko/christmas-pack/): 20 extra Christmas templates, one-time $9.99 USD.
+- [한국어 홈](https://paper-squishy-templates.vercel.app/ko/)
+- [음식 도안](https://paper-squishy-templates.vercel.app/ko/templates/food/)
+- [크리스마스 도안](https://paper-squishy-templates.vercel.app/ko/templates/christmas/)
+- [종이 스퀴시 시뮬레이터](https://paper-squishy-templates.vercel.app/ko/paper-squishy-simulator/)
+- The full 120-template catalog, including animals, Halloween, fruit, cute, school, and coloring pages, is on the English pages.
 
 ## Optional
 
-- [Terms of use](https://paper-squishy-templates.vercel.app/terms/): Use limits and refund policy.
-- [Privacy](https://paper-squishy-templates.vercel.app/privacy/): How checkout email is used.
+- [Terms of use](https://paper-squishy-templates.vercel.app/terms/)
+- [Privacy](https://paper-squishy-templates.vercel.app/privacy/)

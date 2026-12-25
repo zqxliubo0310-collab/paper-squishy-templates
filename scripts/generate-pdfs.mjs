@@ -1,8 +1,15 @@
 import { mkdir, writeFile, rm } from "node:fs/promises";
+import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
-import { designs, pieceSvg } from "./artwork.mjs";
+import { designs as originalDesigns, pieceSvg as originalPieceSvg } from "./artwork.mjs";
+import { newDesigns, newPieceSvg } from "./artwork-new.mjs";
+
+const designs = { ...originalDesigns, ...newDesigns };
+function pieceSvg(slug, mode, side) {
+  return originalDesigns[slug] ? originalPieceSvg(slug, mode, side) : newPieceSvg(slug, mode, side);
+}
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
@@ -204,6 +211,7 @@ async function main() {
   await mkdir(tmpDir, { recursive: true });
 
   for (const slug of slugs) {
+    if (!designs[slug]) throw new Error(`Unknown design: ${slug}`);
     await mkdir(path.join(publicDir, "templates", slug), { recursive: true });
     await mkdir(path.join(publicDir, "downloads", slug), { recursive: true });
     await mkdir(path.join(publicDir, "images", "previews"), { recursive: true });
@@ -216,6 +224,11 @@ async function main() {
         );
       }
     }
+  }
+
+  if (process.env.SVG_ONLY === "1") {
+    console.log(`wrote SVGs for ${slugs.length} designs`);
+    return;
   }
 
   const browser = await puppeteer.launch({
@@ -269,6 +282,17 @@ async function main() {
           await page.close();
           console.log("wrote", path.relative(root, pdfPath));
         }
+      }
+
+      for (const paper of papers) {
+        const dir = path.join(publicDir, "downloads", slug);
+        const out = path.join(dir, `${slug}-${paper.id}.pdf`);
+        execFileSync("pdfunite", [
+          path.join(dir, `${slug}-color-${paper.id}.pdf`),
+          path.join(dir, `${slug}-coloring-${paper.id}.pdf`),
+          out,
+        ]);
+        console.log("wrote", path.relative(root, out));
       }
     }
   } finally {

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Polar bear paper squishy, back, coloring">
+  <title>Polar bear paper squishy, back, coloring</title>
+  <g transform="translate(360, 0) scale(-1, 1)">
+        <circle cx="100" cy="132" r="40" fill="#fff" stroke="#2A241C" stroke-width="4.5"/>
+        <circle cx="260" cy="132" r="40" fill="#fff" stroke="#2A241C" stroke-width="4.5"/>
+        <ellipse cx="180" cy="286" rx="132" ry="154" fill="#fff" stroke="#2A241C" stroke-width="5"/>
+        <path d="M 96 300 C 120 340 240 340 264 300 C 250 348 110 348 96 300 Z" fill="#fff" stroke="#2A241C" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+        
+      </g>
+</svg>

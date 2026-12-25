@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Fox paper squishy, back, coloring">
+  <title>Fox paper squishy, back, coloring</title>
+  <g transform="translate(360, 0) scale(-1, 1)">
+    <path d="M 70 176 L 96 48 L 160 150 Z" fill="#fff" stroke="#2A241C" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M 290 176 L 264 48 L 200 150 Z" fill="#fff" stroke="#2A241C" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M 92 150 L 104 84 L 140 142 Z" fill="#fff" stroke="#2A241C" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M 268 150 L 256 84 L 220 142 Z" fill="#fff" stroke="#2A241C" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+    <ellipse cx="180" cy="286" rx="126" ry="150" fill="#fff" stroke="#2A241C" stroke-width="5"/>
+    <path d="M 124 300 Q 180 370 236 300 Q 180 404 124 300 Z" fill="#fff" stroke="#2A241C" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 250 350 Q 340 300 310 420 Q 270 400 250 350 Z" fill="#fff" stroke="#2A241C" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    
+  </g>
+</svg>

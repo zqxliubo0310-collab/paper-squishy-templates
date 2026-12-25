@@ -1,0 +1,9 @@
+---
+import CategoryPage from "../../../components/CategoryPage.astro";
+import { templateCategories } from "../../../data/templates";
+export function getStaticPaths() {
+  return templateCategories.map((item) => ({ params: { category: item.slug } }));
+}
+const category = Astro.params.category!;
+---
+<CategoryPage lang="en" category={category} />

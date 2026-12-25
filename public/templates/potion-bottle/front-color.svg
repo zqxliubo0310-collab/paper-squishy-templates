@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Potion bottle paper squishy, front, color">
+  <title>Potion bottle paper squishy, front, color</title>
+  
+        <rect x="148" y="48" width="64" height="48" rx="8" fill="#C4844A" stroke="#2A241C" stroke-width="4"/>
+        <rect x="156" y="92" width="48" height="48" rx="6" fill="#C9A0DC" stroke="#2A241C" stroke-width="4"/>
+        <path d="M 78 168 Q 78 140 120 140 L 240 140 Q 282 140 282 168 L 300 400 Q 300 456 180 456 Q 60 456 60 400 Z" fill="#C9A0DC" stroke="#2A241C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M 78 260 L 282 260 L 292 400 Q 292 440 180 440 Q 68 440 68 400 Z" fill="#7B4BB0" stroke="#2A241C" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+        
+    <ellipse cx="163.2" cy="326.3" rx="8.4" ry="5.25" fill="#F4A8A0" opacity="0.85"/>
+       <ellipse cx="196.8" cy="326.3" rx="8.4" ry="5.25" fill="#F4A8A0" opacity="0.85"/>
+    <circle cx="171.6" cy="314.75" r="4.41" fill="#2A241C"/>
+    <circle cx="188.4" cy="314.75" r="4.41" fill="#2A241C"/>
+    <circle cx="170.025" cy="311.6" r="2.3100000000000005" fill="#fff"/>
+       <circle cx="186.825" cy="311.6" r="2.3100000000000005" fill="#fff"/>
+    <path d="M 170.55 328.4 Q 180 336.8 189.45 328.4" fill="none" stroke="#2A241C" stroke-width="2.7300000000000004" stroke-linecap="round"/>
+  
+      
+</svg>

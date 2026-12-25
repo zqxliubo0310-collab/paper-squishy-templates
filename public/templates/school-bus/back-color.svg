@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" role="img" aria-label="School bus paper squishy, back, color">
+  <title>School bus paper squishy, back, color</title>
+  <g transform="translate(480, 0) scale(-1, 1)">
+        <rect x="36" y="70" width="408" height="150" rx="28" fill="#F5C518" stroke="#2A241C" stroke-width="5"/>
+        <rect x="70" y="96" width="70" height="52" rx="8" fill="#D6E8F5" stroke="#2A241C" stroke-width="3.2"/>
+        <rect x="156" y="96" width="70" height="52" rx="8" fill="#D6E8F5" stroke="#2A241C" stroke-width="3.2"/>
+        <rect x="242" y="96" width="70" height="52" rx="8" fill="#D6E8F5" stroke="#2A241C" stroke-width="3.2"/>
+        <rect x="328" y="96" width="70" height="52" rx="8" fill="#D6E8F5" stroke="#2A241C" stroke-width="3.2"/>
+        <circle cx="120" cy="230" r="28" fill="#2A241C" stroke="#2A241C" stroke-width="4"/>
+        <circle cx="360" cy="230" r="28" fill="#2A241C" stroke="#2A241C" stroke-width="4"/>
+        
+      </g>
+</svg>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="French fries paper squishy, back, color">
+  <title>French fries paper squishy, back, color</title>
+  <g transform="translate(360, 0) scale(-1, 1)">
+        <rect x="108" y="48" width="28" height="220" rx="8" fill="#F5C518" stroke="#2A241C" stroke-width="3.6"/>
+        <rect x="148" y="36" width="28" height="232" rx="8" fill="#F5C518" stroke="#2A241C" stroke-width="3.6"/>
+        <rect x="188" y="52" width="28" height="216" rx="8" fill="#F5C518" stroke="#2A241C" stroke-width="3.6"/>
+        <rect x="228" y="44" width="28" height="224" rx="8" fill="#F5C518" stroke="#2A241C" stroke-width="3.6"/>
+        <path d="M 72 228 L 288 228 L 268 456 Q 266 474 248 474 L 112 474 Q 94 474 92 456 Z" fill="#E24B5A" stroke="#2A241C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        
+      </g><text x="180" y="400" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="16" font-weight="700" fill="#2A241C" letter-spacing="1.2">FRIES</text>
+</svg>

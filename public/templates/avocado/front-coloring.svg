@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Avocado paper squishy, front, coloring">
+  <title>Avocado paper squishy, front, coloring</title>
+  
+        <path d="M 180 48 C 268 48 318 140 310 250 C 302 380 250 456 180 456 C 110 456 58 380 50 250 C 42 140 92 48 180 48 Z" fill="#fff" stroke="#2A241C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M 180 88 C 246 88 282 160 276 250 C 270 352 232 416 180 416 C 128 416 90 352 84 250 C 78 160 114 88 180 88 Z" fill="#fff" stroke="#2A241C" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="180" cy="280" r="42" fill="#fff" stroke="#2A241C" stroke-width="4"/>
+        
+    
+    <circle cx="172" cy="175" r="4.2" fill="#2A241C"/>
+    <circle cx="188" cy="175" r="4.2" fill="#2A241C"/>
+    
+    <path d="M 171 188 Q 180 196 189 188" fill="none" stroke="#2A241C" stroke-width="2.6" stroke-linecap="round"/>
+  
+      
+</svg>

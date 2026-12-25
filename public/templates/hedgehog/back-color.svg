@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Hedgehog paper squishy, back, color">
+  <title>Hedgehog paper squishy, back, color</title>
+  <g transform="translate(360, 0) scale(-1, 1)">
+        <path d="M 48 300 L 78 168 L 108 250 L 132 120 L 162 230 L 180 78 L 198 230 L 228 120 L 252 250 L 282 168 L 312 300 Q 180 250 48 300 Z" fill="#8B5A3C" stroke="#2A241C" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <ellipse cx="180" cy="330" rx="120" ry="100" fill="#F3E0C8" stroke="#2A241C" stroke-width="5"/>
+        
+      </g>
+</svg>

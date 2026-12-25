@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Teacher apple paper squishy, back, color">
+  <title>Teacher apple paper squishy, back, color</title>
+  <g transform="translate(360, 0) scale(-1, 1)">
+        <path d="M 180 148 C 78 148 48 250 78 350 C 104 430 150 456 180 430 C 210 456 256 430 282 350 C 312 250 282 148 180 148 Z" fill="#D6453D" stroke="#2A241C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        <rect x="172" y="78" width="16" height="72" rx="6" fill="#8B5A2B" stroke="#2A241C" stroke-width="3.2"/>
+        <path d="M 188 108 Q 240 78 252 128 Q 214 118 188 108 Z" fill="#3E9A68" stroke="#2A241C" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+        <rect x="148" y="300" width="64" height="18" rx="4" fill="#F5C518" stroke="#2A241C" stroke-width="2.6"/>
+        
+      </g>
+</svg>

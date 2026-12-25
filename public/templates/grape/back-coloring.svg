@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Grape paper squishy, back, coloring">
+  <title>Grape paper squishy, back, coloring</title>
+  <g transform="translate(360, 0) scale(-1, 1)">
+        <path d="M 180 48 Q 230 78 200 120 Q 180 100 180 48 Z" fill="#fff" stroke="#2A241C" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="180" cy="150" r="36" fill="#fff" stroke="#2A241C" stroke-width="4"/>
+        <circle cx="132" cy="200" r="36" fill="#fff" stroke="#2A241C" stroke-width="4"/>
+        <circle cx="228" cy="200" r="36" fill="#fff" stroke="#2A241C" stroke-width="4"/>
+        <circle cx="108" cy="268" r="36" fill="#fff" stroke="#2A241C" stroke-width="4"/>
+        <circle cx="180" cy="268" r="36" fill="#fff" stroke="#2A241C" stroke-width="4"/>
+        <circle cx="252" cy="268" r="36" fill="#fff" stroke="#2A241C" stroke-width="4"/>
+        <circle cx="140" cy="336" r="36" fill="#fff" stroke="#2A241C" stroke-width="4"/>
+        <circle cx="220" cy="336" r="36" fill="#fff" stroke="#2A241C" stroke-width="4"/>
+        <circle cx="180" cy="400" r="36" fill="#fff" stroke="#2A241C" stroke-width="4"/>
+        
+      </g>
+</svg>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Milk carton paper squishy, front, coloring">
+  <title>Milk carton paper squishy, front, coloring</title>
+  
+    <defs><clipPath id="milk-carton-coloring-front"><path d="M 86 42 L 274 42 Q 292 42 294 60 L 318 448 Q 320 468 300 468 L 60 468 Q 40 468 42 448 L 66 60 Q 68 42 86 42 Z"/></clipPath></defs>
+    <path d="M 86 42 L 274 42 Q 292 42 294 60 L 318 448 Q 320 468 300 468 L 60 468 Q 40 468 42 448 L 66 60 Q 68 42 86 42 Z" fill="#fff" stroke="#2A241C" stroke-width="5" stroke-linejoin="round"/>
+    <g clip-path="url(#milk-carton-coloring-front)">
+      <path d="M 78 42 L 282 42 L 276 92 L 84 92 Z" fill="#fff" stroke="#2A241C" stroke-width="4.2" stroke-linejoin="round"/>
+      <rect x="40" y="92" width="280" height="28" fill="#fff" stroke="#2A241C" stroke-width="3.6"/>
+    </g>
+    <path d="M 86 42 L 274 42 Q 292 42 294 60 L 318 448 Q 320 468 300 468 L 60 468 Q 40 468 42 448 L 66 60 Q 68 42 86 42 Z" fill="none" stroke="#2A241C" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="180" cy="196" r="28" fill="#fff" stroke="#2A241C" stroke-width="3.4"/>
+    <rect x="108" y="338" width="144" height="52" rx="12" fill="#fff" stroke="#2A241C" stroke-width="3.4"/>
+    
+    
+    <circle cx="171.04" cy="286.4" r="4.704000000000001" fill="#2A241C"/>
+    <circle cx="188.96" cy="286.4" r="4.704000000000001" fill="#2A241C"/>
+    
+    <path d="M 169.92 300.96 Q 180 309.92 190.08 300.96" fill="none" stroke="#2A241C" stroke-width="2.9120000000000004" stroke-linecap="round"/>
+  
+  <text x="180" y="372" text-anchor="middle" font-family="Avenir Next, Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="16" font-weight="700" fill="#2A241C" letter-spacing="1.2">MILK</text>
+</svg>

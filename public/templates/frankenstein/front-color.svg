@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Frankenstein paper squishy, front, color">
+  <title>Frankenstein paper squishy, front, color</title>
+  
+        <rect x="78" y="108" width="204" height="300" rx="18" fill="#8FBF6A" stroke="#2A241C" stroke-width="5"/>
+        <rect x="78" y="78" width="204" height="56" rx="8" fill="#2A241C" stroke="#2A241C" stroke-width="4.5"/>
+        <rect x="48" y="200" width="36" height="18" rx="4" fill="#C0C8D0" stroke="#2A241C" stroke-width="3"/>
+        <rect x="276" y="200" width="36" height="18" rx="4" fill="#C0C8D0" stroke="#2A241C" stroke-width="3"/>
+        
+    <ellipse cx="162.72" cy="236.48" rx="8.64" ry="5.4" fill="#F4A8A0" opacity="0.85"/>
+       <ellipse cx="197.28" cy="236.48" rx="8.64" ry="5.4" fill="#F4A8A0" opacity="0.85"/>
+    <circle cx="171.36" cy="224.6" r="4.5360000000000005" fill="#2A241C"/>
+    <circle cx="188.64" cy="224.6" r="4.5360000000000005" fill="#2A241C"/>
+    <circle cx="169.74" cy="221.36" r="2.3760000000000003" fill="#fff"/>
+       <circle cx="187.02" cy="221.36" r="2.3760000000000003" fill="#fff"/>
+    <path d="M 170.28 238.64 Q 180 247.28 189.72 238.64" fill="none" stroke="#2A241C" stroke-width="2.8080000000000003" stroke-linecap="round"/>
+  
+      
+</svg>

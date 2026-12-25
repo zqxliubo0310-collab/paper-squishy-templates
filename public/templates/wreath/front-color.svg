@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Wreath paper squishy, front, color">
+  <title>Wreath paper squishy, front, color</title>
+  
+        <circle cx="180" cy="250" r="148" fill="#2F7A58" stroke="#2A241C" stroke-width="5"/>
+        <circle cx="180" cy="250" r="78" fill="#fff" stroke="#2A241C" stroke-width="5"/>
+        <circle cx="118" cy="168" r="10" fill="#C44536" stroke="#2A241C" stroke-width="2.6"/>
+        <circle cx="242" cy="168" r="10" fill="#C44536" stroke="#2A241C" stroke-width="2.6"/>
+        <circle cx="108" cy="300" r="10" fill="#C44536" stroke="#2A241C" stroke-width="2.6"/>
+        <circle cx="252" cy="300" r="10" fill="#C44536" stroke="#2A241C" stroke-width="2.6"/>
+        <path d="M 180 390 C 140 350 118 390 156 410 C 140 430 180 448 180 410 C 180 448 220 430 204 410 C 242 390 220 350 180 390 Z" fill="#C44536" stroke="#2A241C" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+        
+    <ellipse cx="164.8" cy="255.7" rx="7.6" ry="4.75" fill="#F4A8A0" opacity="0.85"/>
+       <ellipse cx="195.2" cy="255.7" rx="7.6" ry="4.75" fill="#F4A8A0" opacity="0.85"/>
+    <circle cx="172.4" cy="245.25" r="3.9899999999999998" fill="#2A241C"/>
+    <circle cx="187.6" cy="245.25" r="3.9899999999999998" fill="#2A241C"/>
+    <circle cx="170.975" cy="242.4" r="2.09" fill="#fff"/>
+       <circle cx="186.175" cy="242.4" r="2.09" fill="#fff"/>
+    <path d="M 171.45 257.6 Q 180 265.2 188.55 257.6" fill="none" stroke="#2A241C" stroke-width="2.4699999999999998" stroke-linecap="round"/>
+  
+      
+</svg>

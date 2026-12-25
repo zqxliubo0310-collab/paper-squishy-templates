@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Santa paper squishy, front, color">
+  <title>Santa paper squishy, front, color</title>
+  
+        <path d="M 70 176 C 78 70 140 36 196 48 C 268 62 300 120 286 176 L 248 160 C 236 96 128 96 112 160 Z" fill="#C44536" stroke="#2A241C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="286" cy="86" r="24" fill="#FFFBFF" stroke="#2A241C" stroke-width="4"/>
+        <rect x="78" y="164" width="204" height="40" rx="14" fill="#FFFBFF" stroke="#2A241C" stroke-width="4"/>
+        <ellipse cx="180" cy="248" rx="96" ry="88" fill="#F6D2B0" stroke="#2A241C" stroke-width="5"/>
+        <path d="M 92 292 Q 180 250 268 292 Q 250 390 180 404 Q 110 390 92 292 Z" fill="#FFFBFF" stroke="#2A241C" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/>
+        <ellipse cx="180" cy="430" rx="108" ry="48" fill="#C44536" stroke="#2A241C" stroke-width="5"/>
+        
+    <ellipse cx="163.68" cy="242.12" rx="8.16" ry="5.1" fill="#F4A8A0" opacity="0.85"/>
+       <ellipse cx="196.32" cy="242.12" rx="8.16" ry="5.1" fill="#F4A8A0" opacity="0.85"/>
+    <circle cx="171.84" cy="230.9" r="4.284000000000001" fill="#2A241C"/>
+    <circle cx="188.16" cy="230.9" r="4.284000000000001" fill="#2A241C"/>
+    <circle cx="170.31" cy="227.84" r="2.244" fill="#fff"/>
+       <circle cx="186.63" cy="227.84" r="2.244" fill="#fff"/>
+    <path d="M 170.82 244.16 Q 180 252.32 189.18 244.16" fill="none" stroke="#2A241C" stroke-width="2.652" stroke-linecap="round"/>
+  
+      
+</svg>

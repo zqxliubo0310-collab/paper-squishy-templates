@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Banana paper squishy, front, coloring">
+  <title>Banana paper squishy, front, coloring</title>
+  
+        <path d="M 92 78 C 48 160 58 320 140 430 C 168 456 210 448 214 414 C 150 330 148 180 176 96 C 186 68 140 48 92 78 Z" fill="#fff" stroke="#2A241C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M 176 96 C 230 70 300 120 292 210 C 286 280 240 360 214 414" fill="none" stroke="#2A241C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M 176 96 C 248 78 318 140 304 230 C 292 310 240 380 214 414 C 210 448 168 456 140 430" fill="#fff" stroke="#2A241C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        
+    
+    <circle cx="191.6" cy="234.75" r="4.41" fill="#2A241C"/>
+    <circle cx="208.4" cy="234.75" r="4.41" fill="#2A241C"/>
+    
+    <path d="M 190.55 248.4 Q 200 256.8 209.45 248.4" fill="none" stroke="#2A241C" stroke-width="2.7300000000000004" stroke-linecap="round"/>
+  
+      
+</svg>

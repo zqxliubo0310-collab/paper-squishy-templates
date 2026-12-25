@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Pancake stack paper squishy, back, coloring">
+  <title>Pancake stack paper squishy, back, coloring</title>
+  <g transform="translate(360, 0) scale(-1, 1)">
+        <ellipse cx="180" cy="360" rx="132" ry="48" fill="#fff" stroke="#2A241C" stroke-width="5"/>
+        <ellipse cx="180" cy="292" rx="128" ry="46" fill="#fff" stroke="#2A241C" stroke-width="5"/>
+        <ellipse cx="180" cy="224" rx="124" ry="44" fill="#fff" stroke="#2A241C" stroke-width="5"/>
+        <rect x="148" y="168" width="64" height="36" rx="8" fill="#fff" stroke="#2A241C" stroke-width="3.4"/>
+        <path d="M 120 200 Q 180 248 240 200" fill="#fff" stroke="#2A241C" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+        
+      </g>
+</svg>

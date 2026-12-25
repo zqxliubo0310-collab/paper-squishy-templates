@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Crescent moon paper squishy, front, color">
+  <title>Crescent moon paper squishy, front, color</title>
+  
+        <path d="M 230 78 C 120 90 70 200 110 320 C 140 410 230 448 290 400 C 210 400 150 330 150 250 C 150 160 200 100 230 78 Z" fill="#F6E27A" stroke="#2A241C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        
+    <ellipse cx="152" cy="256" rx="8" ry="5" fill="#F4A8A0" opacity="0.85"/>
+       <ellipse cx="184" cy="256" rx="8" ry="5" fill="#F4A8A0" opacity="0.85"/>
+    <circle cx="160" cy="245" r="4.2" fill="#2A241C"/>
+    <circle cx="176" cy="245" r="4.2" fill="#2A241C"/>
+    <circle cx="158.5" cy="242" r="2.2" fill="#fff"/>
+       <circle cx="174.5" cy="242" r="2.2" fill="#fff"/>
+    <path d="M 159 258 Q 168 266 177 258" fill="none" stroke="#2A241C" stroke-width="2.6" stroke-linecap="round"/>
+  
+      
+</svg>

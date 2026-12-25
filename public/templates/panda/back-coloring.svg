@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Panda paper squishy, back, coloring">
+  <title>Panda paper squishy, back, coloring</title>
+  <g transform="translate(360, 0) scale(-1, 1)">
+    <circle cx="92" cy="128" r="42" fill="#fff" stroke="#2A241C" stroke-width="4.5"/><circle cx="268" cy="128" r="42" fill="#fff" stroke="#2A241C" stroke-width="4.5"/>
+    <ellipse cx="180" cy="286" rx="132" ry="154" fill="#fff" stroke="#2A241C" stroke-width="5"/>
+    
+    <ellipse cx="180" cy="250" rx="36" ry="28" fill="#fff" stroke="#2A241C" stroke-width="3"/>
+    
+  </g>
+</svg>

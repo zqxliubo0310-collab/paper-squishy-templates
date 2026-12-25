@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Bunny paper squishy, back, color">
+  <title>Bunny paper squishy, back, color</title>
+  <g transform="translate(360, 0) scale(-1, 1)">
+    <ellipse cx="128" cy="100" rx="26" ry="96" fill="#F7E7E0" stroke="#2A241C" stroke-width="4.5"/><ellipse cx="232" cy="100" rx="26" ry="96" fill="#F7E7E0" stroke="#2A241C" stroke-width="4.5"/><ellipse cx="128" cy="112" rx="12" ry="68" fill="#F4A8A0" stroke="#2A241C" stroke-width="2.6"/><ellipse cx="232" cy="112" rx="12" ry="68" fill="#F4A8A0" stroke="#2A241C" stroke-width="2.6"/>
+    <ellipse cx="180" cy="300" rx="124" ry="148" fill="#F7E7E0" stroke="#2A241C" stroke-width="5"/>
+    <path d="M 122 318 Q 180 378 238 318 Q 180 412 122 318 Z" fill="#FFF8F4" stroke="#2A241C" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+    
+    
+  </g>
+</svg>

@@ -1,0 +1,96 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import {
+  templates, templatesInCategory, getTemplate, templateCategories, templatePath,
+  templateArt, coloringPdf, type Template,
+} from "../data/templates";
+import type { SiteLang } from "../lib/i18n";
+
+interface Props {
+  lang: SiteLang;
+  category?: string;
+  slug?: string;
+}
+const { lang, category, slug } = Astro.props;
+const ko = lang === "ko";
+const prefix = ko ? "/ko" : "";
+const paper = ko ? "a4" : "letter";
+const other = ko ? "letter" : "a4";
+
+let items: Template[] = templates;
+let path = `${prefix}/squishy-coloring-pages/`;
+let title = ko
+  ? "종이 스퀴시 색칠 도안 · 무료 프린트"
+  : "Paper Squishy Coloring Pages · Free Printable PDFs";
+let description = ko
+  ? "종이 스퀴시 색칠 도안을 A4와 US Letter PDF로 무료 다운로드하세요. 귀여운 흑백 윤곽선입니다."
+  : "Free paper squishy coloring pages, squishy coloring pages printable, and kawaii squishy coloring pages in A4 and US Letter.";
+let h1 = ko ? "종이 스퀴시 색칠 도안" : "Paper squishy coloring pages";
+
+if (slug === "butter") {
+  const butter = getTemplate("butter")!;
+  items = [butter];
+  path = `${prefix}/squishy-coloring-pages/butter/`;
+  title = ko ? "버터 스퀴시 색칠 도안 · 무료 PDF" : "Butter Squishy Coloring Page · Free Printable PDF";
+  description = ko
+    ? "버터 스퀴시 색칠 도안을 A4와 US Letter로 인쇄하세요. 흑백 윤곽선 PDF입니다."
+    : "Print a free butter squishy coloring page in A4 or US Letter. Black and white outlines, ready to color.";
+  h1 = ko ? "버터 스퀴시 색칠 도안" : "Butter squishy coloring page";
+} else if (category) {
+  const cat = templateCategories.find((item) => item.slug === category);
+  items = templatesInCategory(category);
+  path = `${prefix}/squishy-coloring-pages/${category}/`;
+  title = ko
+    ? `${cat?.nameKo ?? category} 스퀴시 색칠 도안`
+    : `${cat?.name ?? category} Squishy Coloring Pages`;
+  description = ko
+    ? `${cat?.nameKo ?? category} 스퀴시 색칠 도안을 무료 PDF로 받으세요.`
+    : `Free ${category} squishy coloring pages to print in A4 and US Letter.`;
+  h1 = ko ? `${cat?.nameKo ?? category} 스퀴시 색칠 도안` : `${cat?.name ?? category} squishy coloring pages`;
+}
+---
+<BaseLayout title={title} description={description} path={path} lang={lang}
+  ogImage="/images/previews/butter.png">
+  <p class="crumb">
+    <a href={ko ? "/ko/" : "/"}>{ko ? "홈" : "Home"}</a> ›
+    <a href={`${prefix}/squishy-coloring-pages/`}>{ko ? "색칠 도안" : "Coloring pages"}</a>
+    {(category || slug) && <> › <span aria-current="page">{h1}</span></>}
+  </p>
+  <h1>{h1}</h1>
+  <p class="lede">{description}</p>
+  {!category && !slug && (
+    <p class="category-jump">
+      {["food", "animal", "christmas", "cute"].map((item) => (
+        <a href={`${prefix}/squishy-coloring-pages/${item}/`}>
+          {ko
+            ? `${templateCategories.find((c) => c.slug === item)?.nameKo} 색칠`
+            : `${templateCategories.find((c) => c.slug === item)?.name} coloring pages`}
+        </a>
+      ))}
+      <a href={`${prefix}/squishy-coloring-pages/butter/`}>{ko ? "버터 색칠 도안" : "Butter coloring page"}</a>
+    </p>
+  )}
+  <div class="grid grid-templates">
+    {items.map((item) => (
+      <article class="card template-card" style={`--accent:${item.accent}`}>
+        <a class="card-link" href={ko ? `/ko${templatePath(item.slug)}` : templatePath(item.slug)}>
+          <div class="card-art">
+            <img src={templateArt(item.slug, "coloring")} alt={ko ? `${item.nameKo} 색칠 도안` : `${item.name} squishy coloring page`} loading="lazy" />
+          </div>
+          <div class="card-body">
+            <h3>{ko ? item.nameKo : item.name}</h3>
+            <p>{ko ? "흑백 색칠용 · A4 / Letter" : "Black & white · A4 / Letter"}</p>
+          </div>
+        </a>
+        <div class="card-download">
+          <a class="btn btn-download-main" href={coloringPdf(item.slug, paper)} download>
+            {ko ? `색칠 PDF · ${paper === "a4" ? "A4" : "US Letter"}` : `Download coloring PDF · ${paper === "a4" ? "A4" : "US Letter"}`}
+          </a>
+          <p class="card-download-note">
+            <a href={coloringPdf(item.slug, other)} download>{other === "a4" ? "A4" : "US Letter"}</a>
+          </p>
+        </div>
+      </article>
+    ))}
+  </div>
+</BaseLayout>

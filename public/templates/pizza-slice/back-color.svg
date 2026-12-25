@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Pizza slice paper squishy, back, color">
+  <title>Pizza slice paper squishy, back, color</title>
+  <g transform="translate(360, 0) scale(-1, 1)">
+        <path d="M 180 48 L 328 430 Q 180 468 32 430 Z" fill="#E0A050" stroke="#2A241C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M 180 92 L 292 404 Q 180 432 68 404 Z" fill="#F5C518" stroke="#2A241C" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="150" cy="220" r="16" fill="#C44536" stroke="#2A241C" stroke-width="3"/>
+        <circle cx="214" cy="268" r="14" fill="#C44536" stroke="#2A241C" stroke-width="3"/>
+        <circle cx="168" cy="330" r="15" fill="#C44536" stroke="#2A241C" stroke-width="3"/>
+        <circle cx="210" cy="180" r="10" fill="#D6453D" stroke="#2A241C" stroke-width="2.6"/>
+        
+      </g>
+</svg>

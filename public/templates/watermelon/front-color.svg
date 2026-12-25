@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Watermelon paper squishy, front, color">
+  <title>Watermelon paper squishy, front, color</title>
+  
+        <path d="M 36 168 Q 180 48 324 168 L 324 250 Q 180 430 36 250 Z" fill="#2F7A58" stroke="#2A241C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M 60 188 Q 180 88 300 188 L 300 246 Q 180 400 60 246 Z" fill="#E24B5A" stroke="#2A241C" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="140" cy="230" r="5" fill="#2A241C"/>
+        <circle cx="180" cy="210" r="5" fill="#2A241C"/>
+        <circle cx="220" cy="230" r="5" fill="#2A241C"/>
+        
+    <ellipse cx="163.2" cy="276.3" rx="8.4" ry="5.25" fill="#F4A8A0" opacity="0.85"/>
+       <ellipse cx="196.8" cy="276.3" rx="8.4" ry="5.25" fill="#F4A8A0" opacity="0.85"/>
+    <circle cx="171.6" cy="264.75" r="4.41" fill="#2A241C"/>
+    <circle cx="188.4" cy="264.75" r="4.41" fill="#2A241C"/>
+    <circle cx="170.025" cy="261.6" r="2.3100000000000005" fill="#fff"/>
+       <circle cx="186.825" cy="261.6" r="2.3100000000000005" fill="#fff"/>
+    <path d="M 170.55 278.4 Q 180 286.8 189.45 278.4" fill="none" stroke="#2A241C" stroke-width="2.7300000000000004" stroke-linecap="round"/>
+  
+      
+</svg>

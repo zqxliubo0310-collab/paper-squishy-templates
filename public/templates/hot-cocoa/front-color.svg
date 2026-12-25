@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Hot cocoa paper squishy, front, color">
+  <title>Hot cocoa paper squishy, front, color</title>
+  
+        <path d="M 268 220 Q 330 220 330 290 Q 330 350 268 350" fill="#C44536" stroke="#2A241C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M 70 188 L 278 188 L 258 430 Q 256 456 232 456 L 116 456 Q 92 456 90 430 Z" fill="#C44536" stroke="#2A241C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        <ellipse cx="174" cy="188" rx="112" ry="28" fill="#FFF8EE" stroke="#2A241C" stroke-width="4.5"/>
+        <path d="M 96 230 L 252 230 L 240 300 L 108 300 Z" fill="#6B3E28" stroke="#2A241C" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="140" cy="168" r="16" fill="#FFF8EE" stroke="#2A241C" stroke-width="3"/>
+        <circle cx="174" cy="156" r="18" fill="#FFF8EE" stroke="#2A241C" stroke-width="3"/>
+        <circle cx="210" cy="168" r="16" fill="#FFF8EE" stroke="#2A241C" stroke-width="3"/>
+        
+    <ellipse cx="156.72" cy="346.48" rx="8.64" ry="5.4" fill="#F4A8A0" opacity="0.85"/>
+       <ellipse cx="191.28" cy="346.48" rx="8.64" ry="5.4" fill="#F4A8A0" opacity="0.85"/>
+    <circle cx="165.36" cy="334.6" r="4.5360000000000005" fill="#2A241C"/>
+    <circle cx="182.64" cy="334.6" r="4.5360000000000005" fill="#2A241C"/>
+    <circle cx="163.74" cy="331.36" r="2.3760000000000003" fill="#fff"/>
+       <circle cx="181.02" cy="331.36" r="2.3760000000000003" fill="#fff"/>
+    <path d="M 164.28 348.64 Q 174 357.28 183.72 348.64" fill="none" stroke="#2A241C" stroke-width="2.8080000000000003" stroke-linecap="round"/>
+  
+      
+</svg>

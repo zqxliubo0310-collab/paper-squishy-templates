@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 400" width="420" height="400" role="img" aria-label="Dreamy cloud paper squishy, back, coloring">
+  <title>Dreamy cloud paper squishy, back, coloring</title>
+  <g transform="translate(420, 0) scale(-1, 1)">
+        <circle cx="140" cy="190" r="72" fill="#fff" stroke="#2A241C" stroke-width="5"/>
+        <circle cx="230" cy="150" r="90" fill="#fff" stroke="#2A241C" stroke-width="5"/>
+        <circle cx="316" cy="196" r="66" fill="#fff" stroke="#2A241C" stroke-width="5"/>
+        <rect x="120" y="196" width="220" height="86" rx="0" fill="#fff"/>
+        <path d="M 86 250 Q 210 300 348 250 L 330 270 Q 210 310 100 270 Z" fill="#fff" stroke="#2A241C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        
+      </g>
+</svg>

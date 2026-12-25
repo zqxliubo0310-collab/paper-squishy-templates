@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Teddy heart paper squishy, front, color">
+  <title>Teddy heart paper squishy, front, color</title>
+  
+        <circle cx="108" cy="128" r="32" fill="#C4844A" stroke="#2A241C" stroke-width="4"/>
+        <circle cx="252" cy="128" r="32" fill="#C4844A" stroke="#2A241C" stroke-width="4"/>
+        <ellipse cx="180" cy="250" rx="120" ry="140" fill="#C4844A" stroke="#2A241C" stroke-width="5"/>
+        <path d="M 180 360 C 130 320 124 280 150 262 C 166 250 180 268 180 280 C 180 268 194 250 210 262 C 236 280 230 320 180 360 Z" fill="#E24B7A" stroke="#2A241C" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+        
+    <ellipse cx="162.72" cy="216.48" rx="8.64" ry="5.4" fill="#F4A8A0" opacity="0.85"/>
+       <ellipse cx="197.28" cy="216.48" rx="8.64" ry="5.4" fill="#F4A8A0" opacity="0.85"/>
+    <circle cx="171.36" cy="204.6" r="4.5360000000000005" fill="#2A241C"/>
+    <circle cx="188.64" cy="204.6" r="4.5360000000000005" fill="#2A241C"/>
+    <circle cx="169.74" cy="201.36" r="2.3760000000000003" fill="#fff"/>
+       <circle cx="187.02" cy="201.36" r="2.3760000000000003" fill="#fff"/>
+    <path d="M 170.28 218.64 Q 180 227.28 189.72 218.64" fill="none" stroke="#2A241C" stroke-width="2.8080000000000003" stroke-linecap="round"/>
+  
+      
+</svg>

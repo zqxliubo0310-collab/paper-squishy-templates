@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Shiba Inu paper squishy, back, coloring">
+  <title>Shiba Inu paper squishy, back, coloring</title>
+  <g transform="translate(360, 0) scale(-1, 1)">
+    <path d="M 78 176 L 102 62 L 158 156 Z" fill="#fff" stroke="#2A241C" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M 282 176 L 258 62 L 202 156 Z" fill="#fff" stroke="#2A241C" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <ellipse cx="180" cy="286" rx="128" ry="150" fill="#fff" stroke="#2A241C" stroke-width="5"/>
+    <path d="M 120 300 Q 180 368 240 300 Q 180 400 120 300 Z" fill="#fff" stroke="#2A241C" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+    <ellipse cx="180" cy="278" rx="42" ry="28" fill="#fff" stroke="#2A241C" stroke-width="3"/><path d="M 250 360 Q 330 300 300 400" fill="#fff" stroke="#2A241C" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    
+  </g>
+</svg>

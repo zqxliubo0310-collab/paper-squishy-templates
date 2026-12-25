@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500" width="360" height="500" role="img" aria-label="Penguin paper squishy, front, coloring">
+  <title>Penguin paper squishy, front, coloring</title>
+  
+        <ellipse cx="180" cy="270" rx="118" ry="168" fill="#fff" stroke="#2A241C" stroke-width="5"/>
+        <ellipse cx="180" cy="300" rx="72" ry="112" fill="#fff" stroke="#2A241C" stroke-width="4"/>
+        <path d="M 62 250 Q 28 280 62 330" fill="#fff" stroke="#2A241C" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M 298 250 Q 332 280 298 330" fill="#fff" stroke="#2A241C" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M 156 248 L 180 268 L 204 248 Z" fill="#fff" stroke="#2A241C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+        <ellipse cx="148" cy="448" rx="28" ry="14" fill="#fff" stroke="#2A241C" stroke-width="3.2"/>
+        <ellipse cx="212" cy="448" rx="28" ry="14" fill="#fff" stroke="#2A241C" stroke-width="3.2"/>
+        
+    
+    <circle cx="171.36" cy="208.6" r="4.5360000000000005" fill="#2A241C"/>
+    <circle cx="188.64" cy="208.6" r="4.5360000000000005" fill="#2A241C"/>
+    
+    <path d="M 170.28 222.64 Q 180 231.28 189.72 222.64" fill="none" stroke="#2A241C" stroke-width="2.8080000000000003" stroke-linecap="round"/>
+  
+      
+</svg>

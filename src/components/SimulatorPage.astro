@@ -1,0 +1,216 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { SIMULATOR_SLUGS, getTemplate, templatePath, hasKoreanTemplatePage } from "../data/templates";
+import type { SiteLang } from "../lib/i18n";
+
+interface Props { lang: SiteLang; }
+const { lang } = Astro.props;
+const ko = lang === "ko";
+const prefix = ko ? "/ko" : "";
+const skins = SIMULATOR_SLUGS.map((slug) => getTemplate(slug)!).filter(Boolean);
+const printHref = (slug: string) =>
+  ko && hasKoreanTemplatePage(slug) ? `/ko${templatePath(slug)}` : templatePath(slug);
+const title = ko
+  ? "종이 스퀴시 시뮬레이터 · 온라인 스퀴시 게임"
+  : "Paper Squishy Simulator · Free Squishy Game Online";
+const description = ko
+  ? "종이 스퀴시 게임과 스퀴시 시뮬레이터를 무료로 즐기세요. 누르고, 천천히 돌아오고, 종이 바스락 소리가 납니다. 가입 없음."
+  : "Play a free paper squishy game online. Press to squish, watch the slow rise, and hear paper-crinkle ASMR. No signup.";
+const path = `${prefix}/paper-squishy-simulator/`;
+---
+<BaseLayout title={title} description={description} path={path} lang={lang}>
+  <h1>{ko ? "종이 스퀴시 시뮬레이터" : "Paper Squishy Simulator"}</h1>
+  <p class="lede">
+    {ko
+      ? "화면의 스퀴시를 누르고 있으면 찌그러지고, 손을 떼면 천천히 돌아옵니다. 종이 스퀴시 온라인 피젯 게임이며 가입은 필요 없습니다."
+      : "Press and hold to dent the squishy, then release to watch it slowly rise. A free paper squishy online fidget game, with no signup."}
+  </p>
+
+  <div class="simulator" data-simulator data-lang={lang}>
+    <div class="simulator-stage">
+      <canvas data-sim-canvas width="640" height="640" aria-label={ko ? "누를 수 있는 종이 스퀴시" : "Pressable paper squishy"}></canvas>
+    </div>
+    <div class="simulator-panel">
+      <p class="sim-count">{ko ? "누른 횟수" : "Squishes"}: <strong data-sim-count>0</strong></p>
+      <div class="btn-row">
+        <button type="button" class="btn btn-ghost" data-sim-sound aria-pressed="true">
+          {ko ? "소리 켜짐" : "Sound on"}
+        </button>
+        <a class="btn btn-primary" data-sim-print href={printHref(skins[0].slug)}>
+          {ko ? "이 종이 스퀴시 PDF 인쇄" : "Print This Paper Squishy PDF"}
+        </a>
+      </div>
+      <div class="sim-skins" role="list">
+        {skins.map((item, index) => (
+          <button
+            type="button"
+            class:list={["sim-skin", index === 0 && "is-active"]}
+            data-sim-skin={item.slug}
+            data-href={printHref(item.slug)}
+            aria-label={ko ? item.nameKo : item.name}
+          >
+            <img src={`/templates/${item.slug}/front-color.svg`} alt="" width="72" height="72" />
+            <span>{ko ? item.nameKo : item.name}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  const root = document.querySelector("[data-simulator]");
+  if (root instanceof HTMLElement) {
+    const canvas = root.querySelector("[data-sim-canvas]");
+    const countEl = root.querySelector("[data-sim-count]");
+    const soundBtn = root.querySelector("[data-sim-sound]");
+    const printLink = root.querySelector("[data-sim-print]");
+    const ko = root.dataset.lang === "ko";
+    if (canvas instanceof HTMLCanvasElement && countEl && soundBtn instanceof HTMLButtonElement && printLink instanceof HTMLAnchorElement) {
+      const ctx = canvas.getContext("2d");
+      const image = new Image();
+      let slug = "butter";
+      let count = 0;
+      let soundOn = true;
+      let pressing = false;
+      let dent = 0;
+      let dentTarget = 0;
+      let px = 0.5;
+      let py = 0.5;
+      let audio: AudioContext | null = null;
+
+      const resize = () => {
+        const size = Math.min(canvas.clientWidth || 320, 640);
+        canvas.width = size * devicePixelRatio;
+        canvas.height = size * devicePixelRatio;
+      };
+
+      const load = (next: string) => {
+        slug = next;
+        image.src = `/templates/${slug}/front-color.svg`;
+      };
+
+      const ensureAudio = () => {
+        if (!audio) audio = new AudioContext();
+        if (audio.state === "suspended") audio.resume();
+        return audio;
+      };
+
+      const playSquish = () => {
+        if (!soundOn) return;
+        const ac = ensureAudio();
+        const now = ac.currentTime;
+        const buffer = ac.createBuffer(1, ac.sampleRate * 0.18, ac.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / data.length);
+        const noise = ac.createBufferSource();
+        noise.buffer = buffer;
+        const filter = ac.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.value = 1800;
+        const gain = ac.createGain();
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.18, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
+        noise.connect(filter).connect(gain).connect(ac.destination);
+        noise.start(now);
+
+        const osc = ac.createOscillator();
+        const foam = ac.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(140, now);
+        osc.frequency.exponentialRampToValueAtTime(70, now + 0.22);
+        foam.gain.setValueAtTime(0.0001, now);
+        foam.gain.exponentialRampToValueAtTime(0.08, now + 0.03);
+        foam.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
+        osc.connect(foam).connect(ac.destination);
+        osc.start(now);
+        osc.stop(now + 0.25);
+      };
+
+      const draw = () => {
+        if (!ctx) return;
+        dent += (dentTarget - dent) * (pressing ? 0.28 : 0.028);
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = "#f7efe3";
+        ctx.fillRect(0, 0, w, h);
+        if (image.complete && image.naturalWidth) {
+          const pad = w * 0.12;
+          const box = w - pad * 2;
+          const scale = Math.min(box / image.naturalWidth, box / image.naturalHeight);
+          const dw = image.naturalWidth * scale;
+          const dh = image.naturalHeight * scale;
+          const dx = (w - dw) / 2;
+          const dy = (h - dh) / 2;
+          const pressX = dx + px * dw;
+          const pressY = dy + py * dh;
+          ctx.save();
+          ctx.translate(pressX, pressY);
+          ctx.scale(1 + dent * 0.10, 1 - dent * 0.22);
+          ctx.translate(-pressX, -pressY);
+          ctx.drawImage(image, dx, dy, dw, dh);
+          ctx.restore();
+          if (dent > 0.02) {
+            const radius = Math.max(dw, dh) * (0.16 + dent * 0.08);
+            const dentGrad = ctx.createRadialGradient(pressX, pressY, radius * 0.1, pressX, pressY, radius);
+            dentGrad.addColorStop(0, `rgba(42,36,28,${0.16 * dent})`);
+            dentGrad.addColorStop(1, "rgba(42,36,28,0)");
+            ctx.fillStyle = dentGrad;
+            ctx.beginPath();
+            ctx.ellipse(pressX, pressY + dent * 8, radius, radius * 0.72, 0, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        requestAnimationFrame(draw);
+      };
+
+      const point = (event: PointerEvent) => {
+        const rect = canvas.getBoundingClientRect();
+        px = (event.clientX - rect.left) / rect.width;
+        py = (event.clientY - rect.top) / rect.height;
+      };
+
+      canvas.addEventListener("pointerdown", (event) => {
+        canvas.setPointerCapture(event.pointerId);
+        pressing = true;
+        dentTarget = 1;
+        point(event);
+        count += 1;
+        countEl.textContent = String(count);
+        playSquish();
+      });
+      canvas.addEventListener("pointermove", (event) => {
+        if (pressing) point(event);
+      });
+      const release = () => {
+        pressing = false;
+        dentTarget = 0;
+      };
+      canvas.addEventListener("pointerup", release);
+      canvas.addEventListener("pointercancel", release);
+
+      soundBtn.addEventListener("click", () => {
+        soundOn = !soundOn;
+        soundBtn.setAttribute("aria-pressed", String(soundOn));
+        soundBtn.textContent = soundOn ? (ko ? "소리 켜짐" : "Sound on") : (ko ? "소리 꺼짐" : "Sound off");
+      });
+
+      root.querySelectorAll("[data-sim-skin]").forEach((button) => {
+        button.addEventListener("click", () => {
+          if (!(button instanceof HTMLButtonElement)) return;
+          root.querySelectorAll("[data-sim-skin]").forEach((item) => item.classList.remove("is-active"));
+          button.classList.add("is-active");
+          load(button.dataset.simSkin || "butter");
+          if (button.dataset.href) printLink.href = button.dataset.href;
+        });
+      });
+
+      window.addEventListener("resize", resize);
+      resize();
+      load("butter");
+      draw();
+    }
+  }
+</script>
