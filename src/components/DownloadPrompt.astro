@@ -1,11 +1,8 @@
 ---
-import { PACK_PRICE_USD } from "../data/christmas-pack";
+import { BUNDLE_PATH, BUNDLE_PRICE_USD } from "../data/all-in-one-bundle";
 interface Props { lang?: "en" | "ko"; }
 const { lang = "en" } = Astro.props;
 const ko = lang === "ko";
-const packHref = ko ? "/ko/christmas-pack/" : "/christmas-pack/";
-// Delivery really is one ZIP holding every PDF (see generate-paid-pack.mjs and
-// the thank-you page), so the pitch says ZIP. It is not a single combined PDF.
 ---
 
 <div id="download-modal" class="download-modal" hidden data-lang={lang}>
@@ -20,21 +17,15 @@ const packHref = ko ? "/ko/christmas-pack/" : "/christmas-pack/";
     <p class="download-modal-check" id="download-modal-title"></p>
     <p class="download-modal-hook">
       {ko
-        ? "하나씩 고르는 게 번거로우시다면, 크리스마스 도안 20종을 ZIP 파일 하나에 담아 두었어요. 루돌프·핫초코·진저브레드 하우스·펭귄까지 전부 컬러와 색칠용, A4와 US Letter까지 PDF 80개가 들어 있어서 교실이나 주말 오후 준비가 한 번에 끝납니다."
-        : "If you'd rather not pick templates one at a time, the other 20 Christmas designs come together in a single ZIP. Reindeer, hot cocoa, gingerbread house, penguin and the rest, 80 PDFs in all once you count color, coloring, A4 and US Letter, which is usually enough to cover a classroom or a long December afternoon."}
+        ? `하나씩 받는 게 번거로우시다면, 무료 도안 120종을 ZIP 파일 하나에 담아 두었어요. 컬러와 색칠용, A4와 US Letter PDF가 분류별로 정리되어 있습니다. 개별 다운로드는 계속 무료입니다.`
+        : "If you'd rather not pick templates one at a time, all 120 free designs come together in a single ZIP, organized by category, with color + coloring pages in A4 and US Letter. Individual downloads stay free."}
     </p>
-    <img
-      class="download-modal-art"
-      src="/images/pack-previews/pack-overview.png"
-      alt={ko ? "크리스마스 컴플리트 팩 20종 미리보기" : "Preview of all 20 Christmas Complete Pack designs"}
-      width="1600" height="1280" loading="lazy"
-    />
     <div class="download-modal-actions">
-      <a class="btn btn-primary" href={packHref} data-analytics="pack_click_modal">
-        {ko ? `20종 전부 받기 · $${PACK_PRICE_USD}` : `Get all 20 for $${PACK_PRICE_USD}`}
+      <a class="btn btn-primary" href={BUNDLE_PATH} data-analytics="bundle_click_modal">
+        {ko ? `120종 ZIP 받기 · $${BUNDLE_PRICE_USD}` : `Get all 120 for $${BUNDLE_PRICE_USD}`}
       </a>
-      <a class="btn btn-ghost" href={`${packHref}#inside`} data-analytics="pack_click_modal_inside">
-        {ko ? "어떤 도안이 들었는지 보기" : "See what's inside"}
+      <a class="btn btn-ghost" href={BUNDLE_PATH} data-analytics="bundle_click_modal_inside">
+        {ko ? "번들에 뭐가 들었는지 보기" : "See what's inside"}
       </a>
     </div>
     <p class="download-modal-fine">
@@ -47,12 +38,7 @@ const packHref = ko ? "/ko/christmas-pack/" : "/christmas-pack/";
 
 <script>
   const names: Record<string, Record<string, string>> = {
-    en: {
-      "christmas-tree": "Christmas Tree", "gingerbread-cookie": "Gingerbread Cookie",
-      snowman: "Snowman", "candy-cane": "Candy Cane", "christmas-butter": "Christmas Butter",
-      butter: "Classic Butter", "strawberry-milk": "Strawberry Milk", "toast-bread": "Kawaii Toast Bread",
-      "potato-chips": "Potato Chips Bag", "boba-tea": "Boba Milk Tea",
-    },
+    en: {},
     ko: {
       "christmas-tree": "크리스마스 트리", "gingerbread-cookie": "진저브레드 쿠키",
       snowman: "눈사람", "candy-cane": "캔디케인", "christmas-butter": "크리스마스 버터",
@@ -73,7 +59,7 @@ const packHref = ko ? "/ko/christmas-pack/" : "/christmas-pack/";
   function open(slug: string) {
     if (!root) return;
     const lang = root.dataset.lang === "ko" ? "ko" : "en";
-    const name = names[lang][slug] || slug;
+    const name = names[lang][slug] || slug.replaceAll("-", " ");
     const title = document.getElementById("download-modal-title");
     if (title) {
       title.textContent = lang === "ko"
@@ -92,8 +78,6 @@ const packHref = ko ? "/ko/christmas-pack/" : "/christmas-pack/";
     if (target.closest("[data-close]")) { close(); return; }
     const link = target.closest("a");
     if (!(link instanceof HTMLAnchorElement)) return;
-    // Any free template PDF counts, not just the color A4 file the old tip bar
-    // happened to check for. We never preventDefault, so the download runs.
     const m = new URL(link.href, window.location.origin).pathname.match(
       /^\/downloads\/([^/]+)\/[^/]+\.pdf$/i,
     );

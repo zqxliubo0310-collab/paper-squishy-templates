@@ -87,6 +87,7 @@ export const indexedPathsEn = [
   "/",
   ...templateCategories.map((item) => `/templates/${item.slug}/`),
   "/christmas-pack/",
+  "/all-in-one-bundle/",
   "/how-to-make-a-paper-squishy/",
   "/ai-paper-squishy/",
   "/squishy-coloring-pages/",

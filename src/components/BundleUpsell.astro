@@ -1,0 +1,21 @@
+---
+import { BUNDLE_PATH, BUNDLE_PRICE_USD } from "../data/all-in-one-bundle";
+import type { SiteLang } from "../lib/i18n";
+
+interface Props { lang?: SiteLang; }
+const { lang = "en" } = Astro.props;
+const ko = lang === "ko";
+---
+
+<aside class="pack-promo bundle-upsell">
+  <span class="kicker">{ko ? "한 번에 받기" : "Skip 120 clicks"}</span>
+  <h2>{ko ? "도안 120종 ZIP 하나" : "Want all 120 templates in one ZIP?"}</h2>
+  <p>
+    {ko
+      ? `개별 도안은 계속 무료입니다. 한 번에 받고 싶다면 All-in-One 120 Templates Bundle을 $${BUNDLE_PRICE_USD}에 받을 수 있어요.`
+      : `Skip 120 clicks — Get the All-in-One Bundle ($${BUNDLE_PRICE_USD}). Individual template downloads stay free.`}
+  </p>
+  <a class="btn btn-primary" href={BUNDLE_PATH} data-analytics="bundle_click_upsell">
+    {ko ? `All-in-One Bundle 보기 · $${BUNDLE_PRICE_USD}` : `Get the All-in-One Bundle ($${BUNDLE_PRICE_USD})`}
+  </a>
+</aside>

@@ -15,6 +15,8 @@ import { createMemoryStore } from "./store.ts";
 import { collectOrderAliases, createMemoryWaffoClient, isOfficialOrderAlias } from "./waffo-api.ts";
 import { emailsMatch, normalizeEmail } from "./emails.ts";
 import type { PaymentConfig } from "./config.ts";
+import { expectedBundleAmountCents, expectedPackAmountCents, loadPaymentConfig } from "./config.ts";
+import { checkoutPackId, downloadPackId } from "./products.ts";
 
 const { publicKey, privateKey } = generateKeyPairSync("rsa", { modulusLength: 2048 });
 const publicPem = publicKey.export({ type: "spki", format: "pem" }).toString();
@@ -663,5 +665,146 @@ describe("money helpers", () => {
       amountMatches({ currency: "USD", listPrice: { subtotal: "19.99", total: "19.99" }, amount: "9.99" }, 999, "USD"),
       false,
     );
+  });
+
+  it("parses 3.99 as 399 cents and does not treat 9.99 as the bundle price", () => {
+    assert.equal(moneyToCents("3.99"), 399);
+    assert.equal(expectedBundleAmountCents(), 399);
+    assert.equal(expectedPackAmountCents(), 999);
+    assert.equal(
+      amountMatches({ currency: "USD", listPrice: { subtotal: "3.99", total: "4.31" }, amount: "4.31" }, 399, "USD"),
+      true,
+    );
+    assert.equal(
+      amountMatches({ currency: "USD", listPrice: { subtotal: "9.99", total: "9.99" }, amount: "9.99" }, 399, "USD"),
+      false,
+    );
+  });
+});
+
+const bundleConfig: PaymentConfig = {
+  ...config,
+  productId: "PROD_ALL_IN_ONE_BUNDLE",
+  expectedProductName: "Paper Squishy 120 Templates All-in-One Bundle",
+  expectedAmountCents: 399,
+  packFilename: "paper-squishy-120-all-in-one-bundle.zip",
+  blobPackPathname: "paid-packs/paper-squishy-120-all-in-one-bundle.zip",
+  packId: "all-in-one-bundle",
+  thanksPath: "/all-in-one-bundle/thanks/",
+  productIdEnv: "WAFFO_PRODUCT_ID_ALL_IN_ONE_BUNDLE",
+};
+
+function bundleEventBody(dataOverrides: Record<string, unknown> = {}) {
+  return eventBody({}, {
+    amount: "3.99",
+    chargedAmount: "3.99",
+    listPrice: { total: "3.99", subtotal: "3.99" },
+    productName: "Paper Squishy 120 Templates All-in-One Bundle",
+    productMetadata: { productId: "PROD_ALL_IN_ONE_BUNDLE" },
+    ...dataOverrides,
+  });
+}
+
+describe("multi-product checkout and fulfillment", () => {
+  it("loads $3.99 bundle config from WAFFO_PRODUCT_ID_ALL_IN_ONE_BUNDLE by default", () => {
+    const loaded = loadPaymentConfig({
+      WAFFO_PRODUCT_ID_ALL_IN_ONE_BUNDLE: "PROD_BUNDLE_ENV",
+      WAFFO_PRODUCT_ID_CHRISTMAS_PACK: "PROD_CHRISTMAS_PACK",
+      DOWNLOAD_TOKEN_SECRET: "secret",
+    });
+    assert.equal(loaded.packId, "all-in-one-bundle");
+    assert.equal(loaded.productId, "PROD_BUNDLE_ENV");
+    assert.equal(loaded.expectedAmountCents, 399);
+    assert.equal(loaded.thanksPath, "/all-in-one-bundle/thanks/");
+    const christmas = loadPaymentConfig({
+      WAFFO_PRODUCT_ID_CHRISTMAS_PACK: "PROD_CHRISTMAS_PACK",
+    }, "christmas-pack");
+    assert.equal(christmas.expectedAmountCents, 999);
+    assert.equal(christmas.productId, "PROD_CHRISTMAS_PACK");
+  });
+
+  it("defaults checkout to the all-in-one bundle and treats missing download packs as Christmas", () => {
+    assert.equal(checkoutPackId(undefined), "all-in-one-bundle");
+    assert.equal(checkoutPackId("all-in-one-bundle"), "all-in-one-bundle");
+    assert.equal(downloadPackId(undefined), "christmas-pack");
+  });
+
+  it("creates a bundle checkout session and refuses a new Christmas pack checkout", async () => {
+    const store = createMemoryStore();
+    const waffo = createMemoryWaffoClient();
+    const retired = await startCheckout({ pack: "christmas-pack", store, waffo });
+    assert.equal(retired.ok, false);
+    if (!retired.ok) {
+      assert.equal(retired.status, 410);
+      assert.equal(retired.reason, "pack_retired");
+    }
+
+    const result = await startCheckout({ pack: "all-in-one-bundle", config: bundleConfig, store, waffo });
+    assert.equal(result.ok, true);
+    if (!result.ok) return;
+    assert.equal(
+      waffo.sessions[0]?.successUrl,
+      `https://paper-squishy-templates.vercel.app/all-in-one-bundle/thanks/?ref=${result.ref}`,
+    );
+    assert.equal((await store.getRef(result.ref))?.pack, "all-in-one-bundle");
+  });
+
+  it("records a $3.99 bundle webhook and rejects a $9.99 payload for that checkout", async () => {
+    const store = createMemoryStore();
+    await store.putCheckoutRef(PAID_REF, {
+      status: "pending",
+      ref: PAID_REF,
+      source: "checkout",
+      createdAt: new Date().toISOString(),
+      pack: "all-in-one-bundle",
+    });
+    const wrongAmount = await handleWaffoWebhook({
+      ...signed(bundleEventBody({
+        amount: "9.99",
+        chargedAmount: "9.99",
+        listPrice: { total: "9.99", subtotal: "9.99" },
+      })),
+      config: bundleConfig,
+      store,
+    });
+    assert.equal(wrongAmount.outcome, "rejected");
+    assert.equal(wrongAmount.reason, "wrong_amount");
+
+    const recorded = await handleWaffoWebhook({
+      ...signed(bundleEventBody()),
+      config: bundleConfig,
+      store,
+    });
+    assert.equal(recorded.outcome, "recorded");
+    assert.equal((await store.getRef(PAID_REF))?.pack, "all-in-one-bundle");
+  });
+
+  it("downloads the matching ZIP for bundle tokens and legacy Christmas tokens", async () => {
+    const store = createMemoryStore({
+      pack: Buffer.from("christmas-zip"),
+      filename: "christmas-complete-pack.zip",
+      packs: {
+        "all-in-one-bundle": {
+          pack: Buffer.from("bundle-zip"),
+          filename: "paper-squishy-120-all-in-one-bundle.zip",
+        },
+      },
+    });
+    const now = Math.floor(Date.now() / 1000);
+    const bundleToken = createDownloadToken(
+      { orderId: "ORD_BUNDLE", email: "buyer@example.com", exp: now + 3600, pack: "all-in-one-bundle" },
+      bundleConfig.downloadSecret,
+    );
+    const bundle = await fulfillDownload({ token: bundleToken, now: now * 1000, config: bundleConfig, store });
+    assert.equal(bundle.ok, true);
+    if (bundle.ok) assert.equal(bundle.filename, "paper-squishy-120-all-in-one-bundle.zip");
+
+    const legacyToken = createDownloadToken(
+      { orderId: "ORD_1", email: "buyer@example.com", exp: now + 3600 },
+      config.downloadSecret,
+    );
+    const legacy = await fulfillDownload({ token: legacyToken, now: now * 1000, config, store });
+    assert.equal(legacy.ok, true);
+    if (legacy.ok) assert.equal(legacy.filename, "christmas-complete-pack.zip");
   });
 });

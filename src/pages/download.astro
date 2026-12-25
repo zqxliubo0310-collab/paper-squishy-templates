@@ -3,23 +3,34 @@ export const prerender = false;
 
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { authorizeDownload } from "../lib/payment/fulfillment";
+import { ALL_IN_ONE_PACK_ID } from "../lib/payment/products";
 
 const token = Astro.url.searchParams.get("token") ?? "";
 let errorMessage = "";
 let canDownload = false;
+let packName = "your pack";
+let backHref = "/all-in-one-bundle/";
+let backLabel = "Back to the All-in-One Bundle";
 if (!token) {
   errorMessage = "This page needs a signed download link issued after the server verifies payment. Paying or visiting a thank-you page is not enough on its own.";
 } else {
   const access = await authorizeDownload({ token });
   if (access.ok) {
     canDownload = true;
+    if (access.pack === ALL_IN_ONE_PACK_ID) {
+      packName = "All-in-One 120 Templates Bundle";
+    } else {
+      packName = "Christmas Complete Pack";
+      backHref = "/christmas-pack/thanks/";
+      backLabel = "Back to the Christmas pack thank-you page";
+    }
   } else {
     errorMessage = access.message;
   }
 }
 
-const title = canDownload ? "Download your Christmas Complete Pack" : "Download link";
-const description = "Download the Christmas Complete Pack after a verified purchase. This page only works with a short-lived signed link.";
+const title = canDownload ? `Download your ${packName}` : "Download link";
+const description = "Download your paid pack after a verified purchase. This page only works with a short-lived signed link.";
 ---
 
 <BaseLayout title={title} description={description} path="/download/" noindex={true}>
@@ -39,7 +50,7 @@ const description = "Download the Christmas Complete Pack after a verified purch
   ) : (
     <>
       <p class="lede">{errorMessage}</p>
-      <p><a href="/christmas-pack/">Back to the Christmas Complete Pack</a></p>
+      <p><a href={backHref}>{backLabel}</a></p>
     </>
   )}
 </BaseLayout>

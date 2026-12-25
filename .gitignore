@@ -25,3 +25,4 @@ scripts/.tmp-paid/
 # by default (../paid-pack). Keep these ignores as a safety net.
 /paid-pack/
 public/downloads-paid/
+.generated/

@@ -5,7 +5,7 @@ import CraftSteps from "./CraftSteps.astro";
 import FaqList from "./FaqList.astro";
 import SeedanceCallout from "./SeedanceCallout.astro";
 import { templatesInCategory, koreanTemplatesInCategory, getCategory, templateCategories, KOREAN_CATEGORY_SLUGS } from "../data/templates";
-import { PACK_PRICE_USD } from "../data/christmas-pack";
+import BundleUpsell from "./BundleUpsell.astro";
 import type { SiteLang } from "../lib/i18n";
 interface Props { lang: SiteLang; category?: string; }
 const { lang, category = "christmas" } = Astro.props;
@@ -88,20 +88,9 @@ const faqs = [
 
   {isFood && <SeedanceCallout lang={lang} />}
 
-  {isChristmas ? (
-    <aside class="pack-promo">
-      <span class="kicker">{ko ? "유료 팩" : "Want more Christmas designs?"}</span>
-      <h2>{ko ? "크리스마스 컴플리트 팩" : "Christmas Complete Pack"}</h2>
-      <p>
-        {ko
-          ? `무료 크리스마스 도안 외에 추가 20종을 $${PACK_PRICE_USD} USD에 받을 수 있어요. 컬러·색칠용과 A4·US Letter까지 PDF 80개가 ZIP 하나에 들어 있습니다.`
-          : `Twenty extra Christmas designs for $${PACK_PRICE_USD}, paid once. Color and coloring in both paper sizes comes to 80 PDFs in one ZIP.`}
-      </p>
-      <a class="btn btn-primary" href={`${prefix}/christmas-pack/`} data-analytics="pack_click_category">
-        {ko ? "팩 보기" : "See the Christmas pack"}
-      </a>
-    </aside>
-  ) : (
+  <BundleUpsell lang={lang} />
+
+  {!isChristmas && (
     <aside class="pack-promo">
       <span class="kicker">{ko ? "다른 분류" : "More categories"}</span>
       <h2>{ko ? "다른 종이 스퀴시 도안" : "Browse the other categories"}</h2>
