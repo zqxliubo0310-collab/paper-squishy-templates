@@ -8,7 +8,7 @@ import {
   formatSizeCm, formatSizeIn, koreanTemplates, templates, type Template,
 } from "../data/templates";
 import { craftSteps, materials } from "../data/craft";
-import { PACK_PRICE_USD } from "../data/christmas-pack";
+import BundleUpsell from "./BundleUpsell.astro";
 import { absoluteUrl } from "../config";
 import type { SiteLang } from "../lib/i18n";
 
@@ -153,6 +153,7 @@ const related = relatedTemplates(item.slug, 4, ko ? koreanTemplates() : template
           <div><dt>{ko ? "준비물" : "You need"}</dt><dd>{ko ? "복사용지 · 투명 테이프 · 솜이나 비닐" : "Printer paper, clear tape, soft stuffing"}</dd></div>
         </dl>
       </div>
+      <BundleUpsell lang={lang} />
     </div>
 
     <div class="detail-art">
@@ -214,8 +215,8 @@ const related = relatedTemplates(item.slug, 4, ko ? koreanTemplates() : template
     <p class="pack-link">
       {isChristmas
         ? (ko
-          ? <><a href="/ko/templates/christmas/">크리스마스 도안 전체</a>를 보시거나, <a href="/ko/christmas-pack/" data-analytics="pack_click_detail">크리스마스 컴플리트 팩</a>의 추가 20종을 확인해 보세요. ${PACK_PRICE_USD} 1회 결제입니다.</>
-          : <>See <a href="/templates/christmas/">all free Christmas templates</a>, or the <a href="/christmas-pack/" data-analytics="pack_click_detail">Christmas Complete Pack</a>: 20 extra designs, ${PACK_PRICE_USD} one-time.</>)
+          ? <><a href="/ko/templates/christmas/">크리스마스 도안 전체</a>를 보시거나, <a href="/squishy-coloring-pages/">영어 색칠 도안</a>을 확인해 보세요.</>
+          : <>See <a href="/templates/christmas/">all free Christmas templates</a>, or browse the <a href="/squishy-coloring-pages/">squishy coloring pages</a>.</>)
         : (ko
           ? <><a href={categoryHref}>{categoryName} 도안 전체</a>를 보시거나, <a href="/templates/food/">영어 도안 120종</a>을 확인해 보세요.</>
           : <>See <a href={categoryHref}>all {categoryName.toLowerCase()} templates</a>, or browse the <a href="/squishy-coloring-pages/">squishy coloring pages</a>.</>)}

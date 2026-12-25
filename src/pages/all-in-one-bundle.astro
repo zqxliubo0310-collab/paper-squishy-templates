@@ -1,0 +1,172 @@
+---
+import { siteConfig, absoluteUrl } from "../config";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import {
+  BUNDLE_CATEGORY_COUNTS,
+  BUNDLE_NAME,
+  BUNDLE_PATH,
+  BUNDLE_PDF_COUNT,
+  BUNDLE_PRICE_USD,
+  BUNDLE_PRODUCT_NAME,
+  BUNDLE_TEMPLATE_COUNT,
+} from "../data/all-in-one-bundle";
+import { paymentsEnabled } from "../lib/payment/config";
+import { templates, templateArt } from "../data/templates";
+
+const title = "All-in-One 120 Paper Squishy Templates Bundle";
+const description =
+  "A one-time $3.99 ZIP of all 120 printable paper squishy templates. Color and coloring pages, A4 and US Letter, organized by category. Instant download, no subscription.";
+const buyEnabled = paymentsEnabled();
+const previewSlugs = ["butter", "panda", "christmas-tree", "pumpkin", "watermelon", "rainbow-cloud", "backpack"];
+
+const faqs = [
+  {
+    q: "What is in the All-in-One Bundle?",
+    a: `All ${BUNDLE_TEMPLATE_COUNT} printable templates in one ZIP, organized by category. Each template includes the combined two-page Color + Coloring PDFs for A4 and US Letter, ${BUNDLE_PDF_COUNT} PDFs in total.`,
+  },
+  {
+    q: "Are the individual templates still free?",
+    a: "Yes. Every template page still has a free PDF download. This bundle is only a convenience ZIP so you do not have to download 120 files one by one.",
+  },
+  {
+    q: "How much does it cost?",
+    a: `$${BUNDLE_PRICE_USD} USD, paid once. There is no subscription.`,
+  },
+  {
+    q: "Can I get a refund?",
+    a: `Digital downloads are not refundable once the file has been downloaded. If a file is defective or cannot be opened, contact ${siteConfig.contactEmail} within 7 days for a refund or replacement.`,
+  },
+];
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: BUNDLE_PRODUCT_NAME,
+    description,
+    url: absoluteUrl(BUNDLE_PATH),
+    image: absoluteUrl("/images/previews/butter.png"),
+    brand: { "@type": "Brand", name: siteConfig.name },
+    offers: {
+      "@type": "Offer",
+      url: absoluteUrl(BUNDLE_PATH),
+      price: BUNDLE_PRICE_USD,
+      priceCurrency: "USD",
+      availability: "https://schema.org/InStock",
+      name: "One-time purchase",
+    },
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path={BUNDLE_PATH} jsonLd={jsonLd} lang="en" ogImage="/images/previews/butter.png">
+  <p class="crumb"><a href="/">Home</a> / All-in-One Bundle</p>
+  <span class="kicker">Paid pack · one-time purchase</span>
+  <h1>{BUNDLE_NAME}</h1>
+  <p class="lede">
+    All {BUNDLE_TEMPLATE_COUNT} printable templates in one organized ZIP. Each file is the
+    combined two-page Color + Coloring PDF, in A4 and US Letter. Pay once, then download.
+    No subscription.
+  </p>
+
+  <div class="price-box">
+    <div>
+      <div class="price">${BUNDLE_PRICE_USD} <span>USD</span></div>
+      <p>One-time purchase · Instant download · Printable at home</p>
+    </div>
+    {buyEnabled ? (
+      <div>
+        <form class="checkout-form" action="/api/checkout/" method="post">
+          <input type="hidden" name="pack" value="all-in-one-bundle" />
+          <button class="btn btn-primary" type="submit">Buy the bundle — ${BUNDLE_PRICE_USD}</button>
+        </form>
+        <p class="coming-soon-note" id="checkout-error" hidden>Checkout could not be started just now. Please try again in a moment.</p>
+      </div>
+    ) : (
+      <div>
+        <button class="btn btn-primary" type="button" disabled>Coming soon</button>
+        <p class="coming-soon-note">Checkout will be added once payments are enabled. The price is ${BUNDLE_PRICE_USD}, paid once.</p>
+      </div>
+    )}
+  </div>
+  <p class="trust-line">
+    Instant ZIP download on the thank-you page after checkout. Keep your Waffo order id and checkout email to recover the link if you close the tab. No account on this site.
+  </p>
+  <p class="meta-line">
+    The {BUNDLE_TEMPLATE_COUNT} individual template downloads stay free. This bundle is the same files, packed by category.
+  </p>
+
+  <h2>What's in the ZIP</h2>
+  <ul>
+    <li>All {BUNDLE_TEMPLATE_COUNT} printable templates in one organized ZIP</li>
+    <li>Color + B&W, A4 and US Letter PDFs ({BUNDLE_PDF_COUNT} files)</li>
+    <li>
+      All 7 categories: {BUNDLE_CATEGORY_COUNTS.map((item) => `${item.name} ${item.count}`).join(", ")}
+    </li>
+    <li>Folders named Food, Animal, Christmas, Halloween, Fruit, Cute, and School</li>
+  </ul>
+
+  <div class="grid grid-featured">
+    {previewSlugs.map((slug) => {
+      const item = templates.find((entry) => entry.slug === slug);
+      if (!item) return null;
+      return (
+        <div class="card">
+          <div class="card-art">
+            <img src={templateArt(item.slug, "color")} alt={`${item.name} paper squishy template`} width="360" height="500" />
+          </div>
+          <div class="card-body">
+            <h3>{item.name}</h3>
+            <p>{item.short}</p>
+          </div>
+        </div>
+      );
+    })}
+  </div>
+
+  <section class="faq section" aria-labelledby="bundle-answers">
+    <h2 id="bundle-answers">Quick answers</h2>
+    {faqs.map((faq) => (
+      <details>
+        <summary>{faq.q}</summary>
+        <p>{faq.a}</p>
+      </details>
+    ))}
+  </section>
+
+  <div class="split split-2 section">
+    <div class="steps">
+      <h2>After you buy</h2>
+      <ul>
+        <li>This is a one-time payment of ${BUNDLE_PRICE_USD} USD.</li>
+        <li>There is no subscription and no account on this site.</li>
+        <li>After a verified payment, a short-lived download link appears on the thank-you page.</li>
+        <li>Returning from checkout, or a value in the URL, does not unlock the files by itself.</li>
+        <li>If you close the tab, recover the link with the Waffo order id and your checkout email.</li>
+      </ul>
+    </div>
+    <div class="materials">
+      <h2>Print and use</h2>
+      <ul>
+        <li>Print at 100% / Actual size, then cut, tape and stuff like the free templates.</li>
+        <li>For personal, family, and classroom use. Please do not resell the files.</li>
+      </ul>
+    </div>
+  </div>
+
+  <p>
+    <a href="/templates/food/">Browse the free templates</a>
+    ·
+    <a href="/how-to-make-a-paper-squishy/">How to make a paper squishy</a>
+    ·
+    <a href="/terms/">Terms</a>
+    ·
+    <a href="/privacy/">Privacy</a>
+  </p>
+</BaseLayout>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const error = document.getElementById("checkout-error");
+  if (error && params.get("checkout") === "error") error.hidden = false;
+</script>

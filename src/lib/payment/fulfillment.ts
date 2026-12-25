@@ -4,6 +4,7 @@ import { verifyWebhookSignature } from "./signature";
 import { createDownloadToken, expiryFromTtl, verifyDownloadToken } from "./token";
 import { emailsMatch, normalizeEmail } from "./emails";
 import {
+  configPackId,
   downloadUrlForToken,
   loadPaymentConfig,
   missingCheckoutConfig,
@@ -11,6 +12,15 @@ import {
   thanksUrlForRef,
   type PaymentConfig,
 } from "./config";
+import {
+  ALL_IN_ONE_PACK_ID,
+  CHRISTMAS_PACK_ID,
+  DEFAULT_CHECKOUT_PACK_ID,
+  downloadPackId,
+  parsePackId,
+  productDefinition,
+  type PackId,
+} from "./products";
 import { defaultStore, type FulfillmentStore, type InboxRecord, type PaidOrderRecord } from "./store";
 import {
   collectOrderAliases,
@@ -83,14 +93,25 @@ async function persistPaidOrder(
   await store.putPaidOrder({ ...record, status: "paid", paidAt: record.paidAt ?? new Date().toISOString() });
 }
 
+function resolvePackId(value: unknown, fallback: PackId = CHRISTMAS_PACK_ID): PackId {
+  return parsePackId(value) ?? fallback;
+}
+
+function configForPack(packId: PackId, override?: PaymentConfig): PaymentConfig {
+  if (override) {
+    return { ...override, packId: override.packId ?? packId };
+  }
+  return loadPaymentConfig(process.env, packId);
+}
+
 function issueToken(
   config: PaymentConfig,
-  order: { orderId: string; email: string },
+  order: { orderId: string; email: string; pack?: string },
   now: number,
 ): { token: string; downloadUrl: string; expiresAt: string } {
   const exp = expiryFromTtl(config.downloadTtlSeconds, now);
   const token = createDownloadToken(
-    { orderId: order.orderId, email: order.email, exp },
+    { orderId: order.orderId, email: order.email, exp, pack: downloadPackId(order.pack ?? config.packId) },
     config.downloadSecret,
   );
   return {
@@ -108,17 +129,17 @@ export async function handleWaffoWebhook(input: {
   store?: FulfillmentStore;
 }): Promise<WebhookResult> {
   const now = input.now ?? Date.now();
-  const config = input.config ?? loadPaymentConfig();
-  const store = input.store ?? defaultStore(config);
+  const bootstrap = input.config ?? loadPaymentConfig(process.env, DEFAULT_CHECKOUT_PACK_ID);
+  const store = input.store ?? defaultStore(bootstrap);
 
-  if (!config.webhookPublicKey) {
+  if (!bootstrap.webhookPublicKey) {
     return { httpStatus: 503, outcome: "not_configured", reason: "WAFFO_WEBHOOK_PUBLIC_KEY" };
   }
 
   const signature = verifyWebhookSignature(
     input.rawBody,
     input.signature,
-    config.webhookPublicKey,
+    bootstrap.webhookPublicKey,
     now,
   );
   if (!signature.ok) {
@@ -131,7 +152,7 @@ export async function handleWaffoWebhook(input: {
   }
 
   const eventMode = event.mode === "test" ? "test" : "prod";
-  if (eventMode !== config.mode) {
+  if (eventMode !== bootstrap.mode) {
     return {
       httpStatus: 200,
       outcome: "ignored",
@@ -139,7 +160,7 @@ export async function handleWaffoWebhook(input: {
     };
   }
 
-  if (config.storeId && event.storeId && event.storeId !== config.storeId) {
+  if (bootstrap.storeId && event.storeId && event.storeId !== bootstrap.storeId) {
     return { httpStatus: 200, outcome: "ignored", reason: "wrong_store" };
   }
 
@@ -153,11 +174,6 @@ export async function handleWaffoWebhook(input: {
 
   if (event.eventType !== "order.completed") {
     return { httpStatus: 200, outcome: "ignored", reason: "unhandled_event" };
-  }
-
-  const missing = missingWebhookConfig(config);
-  if (missing.length) {
-    return { httpStatus: 503, outcome: "not_configured", reason: missing.join(",") };
   }
 
   const data = event.data ?? {};
@@ -175,6 +191,13 @@ export async function handleWaffoWebhook(input: {
   const checkout = await store.getRef(ref);
   if (!checkout) {
     return { httpStatus: 200, outcome: "rejected", reason: "unknown_checkout_ref" };
+  }
+
+  const packId = resolvePackId(checkout.pack, input.config ? configPackId(input.config) : CHRISTMAS_PACK_ID);
+  const config = configForPack(packId, input.config);
+  const missing = missingWebhookConfig(config);
+  if (missing.length) {
+    return { httpStatus: 503, outcome: "not_configured", reason: missing.join(",") };
   }
 
   const product = productMatches(data, config.productId, config.expectedProductName);
@@ -231,6 +254,7 @@ export async function handleWaffoWebhook(input: {
     source: "webhook",
     createdAt: pending.updatedAt,
     paidAt: pending.updatedAt,
+    pack: packId,
     aliases: officialOrderIds(
       { orderId, ref, eventId: event.eventId },
       collectOrderAliases(safeJson(input.rawBody), event, data),
@@ -242,11 +266,23 @@ export async function handleWaffoWebhook(input: {
 
 export async function startCheckout(input: {
   now?: number;
+  pack?: string;
   config?: PaymentConfig;
   store?: FulfillmentStore;
   waffo?: WaffoClient;
 }): Promise<{ ok: true; checkoutUrl: string; ref: string } | { ok: false; status: number; reason: string }> {
-  const config = input.config ?? loadPaymentConfig();
+  const requested = parsePackId(input.pack);
+  if (requested === CHRISTMAS_PACK_ID || (!requested && input.pack && input.pack.trim())) {
+    if (requested === CHRISTMAS_PACK_ID) {
+      return { ok: false, status: 410, reason: "pack_retired" };
+    }
+    return { ok: false, status: 400, reason: "unknown_pack" };
+  }
+  const packId = requested ?? (input.config ? configPackId(input.config) : DEFAULT_CHECKOUT_PACK_ID);
+  if (!productDefinition(packId).checkoutEnabled && !input.config) {
+    return { ok: false, status: 410, reason: "pack_retired" };
+  }
+  const config = configForPack(packId, input.config);
   const missing = missingCheckoutConfig(config);
   if (missing.length) {
     return { ok: false, status: 503, reason: `not_configured:${missing.join(",")}` };
@@ -258,7 +294,7 @@ export async function startCheckout(input: {
   const waffo = input.waffo ?? createWaffoApiClient(config);
   const ref = createCheckoutRef();
   const createdAt = new Date(input.now ?? Date.now()).toISOString();
-  await store.putCheckoutRef(ref, { status: "pending", ref, source: "checkout", createdAt });
+  await store.putCheckoutRef(ref, { status: "pending", ref, source: "checkout", createdAt, pack: packId });
   try {
     const session = await waffo.createCheckoutSession({
       productId: config.productId,
@@ -286,7 +322,11 @@ async function tokenForPaidRecord(
 ): Promise<PurchaseStatus> {
   if (record.status !== "paid" || !record.orderId || !record.email) return { status: "pending" };
   if (await store.isRevoked(record.orderId)) return { status: "revoked" };
-  const issued = issueToken(config, { orderId: record.orderId, email: record.email }, now);
+  const issued = issueToken(
+    config,
+    { orderId: record.orderId, email: record.email, pack: record.pack ?? config.packId },
+    now,
+  );
   return {
     status: "paid",
     downloadUrl: issued.downloadUrl,
@@ -312,6 +352,7 @@ async function recordRemoteOrder(
     source: "graphql",
     createdAt: new Date(now).toISOString(),
     paidAt: new Date(now).toISOString(),
+    pack: configPackId(config),
     aliases: officialOrderIds(
       { orderId: order.orderId, ref: order.ref || fallbackRef, aliases: order.aliases },
     ),
@@ -330,10 +371,15 @@ export async function claimByRef(input: {
   const ref = input.ref.trim();
   if (!ref) return { status: "unknown" };
   const now = input.now ?? Date.now();
-  const config = input.config ?? loadPaymentConfig();
-  if (!config.downloadSecret) return { status: "unknown" };
-  const store = input.store ?? defaultStore(config);
+  const bootstrap = input.config ?? loadPaymentConfig(process.env, DEFAULT_CHECKOUT_PACK_ID);
+  if (!bootstrap.downloadSecret) return { status: "unknown" };
+  const store = input.store ?? defaultStore(bootstrap);
   const existing = await store.getRef(ref);
+  const packId = resolvePackId(
+    existing?.pack,
+    input.config ? configPackId(input.config) : existing ? CHRISTMAS_PACK_ID : DEFAULT_CHECKOUT_PACK_ID,
+  );
+  const config = configForPack(packId, input.config);
   if (existing?.status === "paid") {
     return tokenForPaidRecord(store, config, existing, now);
   }
@@ -362,21 +408,25 @@ export async function claimByOrderAndEmail(input: {
   const email = normalizeEmail(input.email);
   if (!orderId || !email.includes("@")) return { status: "unknown" };
   const now = input.now ?? Date.now();
-  const config = input.config ?? loadPaymentConfig();
-  if (!config.downloadSecret) return { status: "unknown" };
-  const store = input.store ?? defaultStore(config);
+  const bootstrap = input.config ?? loadPaymentConfig(process.env, DEFAULT_CHECKOUT_PACK_ID);
+  if (!bootstrap.downloadSecret) return { status: "unknown" };
+  const store = input.store ?? defaultStore(bootstrap);
 
   const existing = (await store.getOrder(orderId)) ?? (await store.getRef(orderId));
   if (existing?.status === "paid" && existing.email && emailsMatch(existing.email, email)) {
-    return tokenForPaidRecord(store, config, existing, now);
+    const packId = resolvePackId(existing.pack, input.config ? configPackId(input.config) : CHRISTMAS_PACK_ID);
+    return tokenForPaidRecord(store, configForPack(packId, input.config), existing, now);
   }
 
-  const waffo = input.waffo ?? createWaffoApiClient(config);
+  const waffo = input.waffo ?? createWaffoApiClient(bootstrap);
   try {
     const remote =
       (await waffo.findCompletedOrderById(orderId)) ??
       (await waffo.findCompletedOrderByRef(orderId));
     if (remote && emailsMatch(remote.email, email)) {
+      const packId = matchRemotePack(remote, input.config);
+      if (!packId) return { status: "unknown" };
+      const config = configForPack(packId, input.config);
       const recorded = await recordRemoteOrder(
         store,
         config,
@@ -390,6 +440,17 @@ export async function claimByOrderAndEmail(input: {
     // Same generic response whether the order is missing or the lookup failed.
   }
   return { status: "unknown" };
+}
+
+function matchRemotePack(order: RemoteOrder, override?: PaymentConfig): PackId | null {
+  const candidates: PackId[] = override
+    ? [configPackId(override)]
+    : [ALL_IN_ONE_PACK_ID, CHRISTMAS_PACK_ID];
+  for (const packId of candidates) {
+    const config = configForPack(packId, override);
+    if (remoteOrderQualifies(order, config)) return packId;
+  }
+  return null;
 }
 
 export type DownloadResult =
@@ -409,11 +470,11 @@ export async function fulfillDownload(input: {
   config?: PaymentConfig;
   store?: FulfillmentStore;
 }): Promise<DownloadResult> {
-  const config = input.config ?? loadPaymentConfig();
-  const store = input.store ?? defaultStore(config);
+  const bootstrap = input.config ?? loadPaymentConfig(process.env, DEFAULT_CHECKOUT_PACK_ID);
+  const store = input.store ?? defaultStore(bootstrap);
   const nowSeconds = Math.floor((input.now ?? Date.now()) / 1000);
 
-  if (!config.downloadSecret) {
+  if (!bootstrap.downloadSecret) {
     return {
       ok: false,
       status: 503,
@@ -422,7 +483,7 @@ export async function fulfillDownload(input: {
     };
   }
 
-  const check = verifyDownloadToken(input.token, config.downloadSecret, nowSeconds);
+  const check = verifyDownloadToken(input.token, bootstrap.downloadSecret, nowSeconds);
   if (!check.ok) {
     const message =
       check.reason === "expired"
@@ -440,7 +501,13 @@ export async function fulfillDownload(input: {
     };
   }
 
-  const pack = await store.getPack();
+  const stored = (await store.getOrder(check.payload.orderId)) ?? (await store.getRef(check.payload.orderId));
+  const packId = resolvePackId(
+    check.payload.pack ?? stored?.pack,
+    input.config ? configPackId(input.config) : CHRISTMAS_PACK_ID,
+  );
+  const config = configForPack(packId, input.config);
+  const pack = await store.getPack(packId);
   if (!pack) {
     return {
       ok: false,
@@ -454,7 +521,7 @@ export async function fulfillDownload(input: {
     ok: true,
     stream: pack.stream,
     contentType: pack.contentType,
-    filename: pack.filename,
+    filename: pack.filename || config.packFilename,
     email: check.payload.email,
     orderId: check.payload.orderId,
   };
@@ -465,8 +532,8 @@ export async function authorizeDownload(input: {
   now?: number;
   config?: PaymentConfig;
   store?: FulfillmentStore;
-}): Promise<{ ok: true; email: string; orderId: string; exp: number } | { ok: false; reason: string; message: string }> {
-  const config = input.config ?? loadPaymentConfig();
+}): Promise<{ ok: true; email: string; orderId: string; exp: number; pack: PackId } | { ok: false; reason: string; message: string }> {
+  const config = input.config ?? loadPaymentConfig(process.env, DEFAULT_CHECKOUT_PACK_ID);
   const store = input.store ?? defaultStore(config);
   if (!config.downloadSecret) {
     return { ok: false, reason: "not_configured", message: "Downloads are not configured yet." };
@@ -488,5 +555,12 @@ export async function authorizeDownload(input: {
   if (await store.isRevoked(check.payload.orderId)) {
     return { ok: false, reason: "revoked", message: "This download is no longer available." };
   }
-  return { ok: true, email: check.payload.email, orderId: check.payload.orderId, exp: check.payload.exp };
+  const stored = (await store.getOrder(check.payload.orderId)) ?? (await store.getRef(check.payload.orderId));
+  return {
+    ok: true,
+    email: check.payload.email,
+    orderId: check.payload.orderId,
+    exp: check.payload.exp,
+    pack: resolvePackId(check.payload.pack ?? stored?.pack, CHRISTMAS_PACK_ID),
+  };
 }

@@ -18,8 +18,8 @@ export function normalizeCurrency(value: unknown): string {
 }
 
 /**
- * The list price should be $9.99 USD. Tax can make `amount` / `chargedAmount`
- * higher than 9.99, so we prefer listPrice.subtotal or listPrice.total when present.
+ * Match the product list price in USD. Tax can make `amount` / `chargedAmount`
+ * higher than the list price, so we prefer listPrice.subtotal or listPrice.total when present.
  */
 export function amountMatches(
   data: Record<string, unknown>,

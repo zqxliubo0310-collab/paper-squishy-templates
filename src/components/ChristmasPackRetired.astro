@@ -1,0 +1,43 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { BUNDLE_PATH, BUNDLE_PRICE_USD } from "../data/all-in-one-bundle";
+import type { SiteLang } from "../lib/i18n";
+
+interface Props { lang: SiteLang; }
+const { lang } = Astro.props;
+const ko = lang === "ko";
+const path = ko ? "/ko/christmas-pack/" : "/christmas-pack/";
+const title = ko
+  ? "크리스마스 컴플리트 팩 판매 종료"
+  : "Christmas Complete Pack retired";
+const description = ko
+  ? `시즌 $9.99 크리스마스 팩은 판매를 종료했습니다. 크리스마스 도안 15종을 포함한 무료 도안 120종은 $${BUNDLE_PRICE_USD} All-in-One Bundle로 받을 수 있습니다.`
+  : `The seasonal $9.99 Christmas Pack has been retired. The $3.99 All-in-One 120 Templates Bundle includes all 15 Christmas templates plus 105 more across 7 categories.`;
+---
+
+<BaseLayout title={title} description={description} path={path} lang={lang}>
+  <p class="crumb">
+    <a href={ko ? "/ko/" : "/"}>{ko ? "홈" : "Home"}</a> /
+    {ko ? "크리스마스 컴플리트 팩" : "Christmas Complete Pack"}
+  </p>
+  <span class="kicker">{ko ? "판매 종료" : "Offer retired"}</span>
+  <h1>{ko ? "크리스마스 컴플리트 팩은 더 이상 판매하지 않습니다" : "The Christmas Complete Pack is no longer for sale"}</h1>
+  <p class="lede">
+    {ko
+      ? "시즌용 $9.99 크리스마스 컴플리트 팩은 판매를 종료했습니다. 지금은 $3.99 All-in-One 120 Templates Bundle만 판매합니다. 이 번들에는 무료 크리스마스 도안 15종과 나머지 6개 분류의 도안 105종이 들어 있습니다."
+      : "The seasonal $9.99 Christmas Complete Pack has been retired and replaced by the $3.99 All-in-One 120 Templates Bundle. That bundle includes all 15 Christmas templates plus 105 more templates across 7 categories."}
+  </p>
+  <p>
+    {ko
+      ? "개별 도안 PDF는 계속 무료입니다. 이미 크리스마스 팩을 구매하셨다면 감사 페이지에서 주문 번호와 결제 이메일로 다운로드 링크를 다시 받을 수 있습니다."
+      : "Individual template PDFs stay free. If you already bought the Christmas pack, you can recover that download from the original thank-you page with your order id and checkout email."}
+  </p>
+  <p class="btn-row">
+    <a class="btn btn-primary" href={BUNDLE_PATH}>
+      {ko ? `All-in-One Bundle 보기 · $${BUNDLE_PRICE_USD}` : `See the All-in-One Bundle · $${BUNDLE_PRICE_USD}`}
+    </a>
+    {!ko && (
+      <a class="btn btn-ghost" href="/christmas-pack/thanks/">Recover a previous Christmas pack download</a>
+    )}
+  </p>
+</BaseLayout>

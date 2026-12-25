@@ -10,7 +10,7 @@ import {
   koreanTemplates, koreanTemplatesInCategory, KOREAN_CATEGORY_SLUGS,
 } from "../data/templates";
 import { homeFaqs } from "../data/craft";
-import { PACK_PRICE_USD } from "../data/christmas-pack";
+import { BUNDLE_PATH, BUNDLE_PRICE_USD, BUNDLE_TEMPLATE_COUNT } from "../data/all-in-one-bundle";
 import { absoluteUrl } from "../config";
 import type { SiteLang } from "../lib/i18n";
 
@@ -132,10 +132,12 @@ const jsonLd = [
   <section class="section pack-home" aria-labelledby="pack-heading">
     <h2 class="section-title" id="pack-heading">{ko ? "완성 도안 팩" : "Complete Template Packs"}</h2>
     <p class="section-intro">
-      {ko ? `크리스마스 도안 20종 · $${PACK_PRICE_USD}` : `20 Christmas designs · $${PACK_PRICE_USD}`}
+      {ko
+        ? `무료 도안 ${BUNDLE_TEMPLATE_COUNT}종을 ZIP 하나로 · $${BUNDLE_PRICE_USD}`
+        : `All ${BUNDLE_TEMPLATE_COUNT} templates in one ZIP · $${BUNDLE_PRICE_USD}`}
     </p>
-    <a class="btn btn-primary" href={`${prefix}/christmas-pack/`} data-analytics="pack_click_home">
-      {ko ? "크리스마스 팩 보기" : "See the Christmas pack"}
+    <a class="btn btn-primary" href={BUNDLE_PATH} data-analytics="bundle_click_home">
+      {ko ? `All-in-One Bundle 보기 · $${BUNDLE_PRICE_USD}` : `See the All-in-One Bundle · $${BUNDLE_PRICE_USD}`}
     </a>
   </section>
 

@@ -5,6 +5,7 @@ import {
   templateArt, coloringPdf, type Template,
 } from "../data/templates";
 import type { SiteLang } from "../lib/i18n";
+import BundleUpsell from "./BundleUpsell.astro";
 
 interface Props {
   lang: SiteLang;
@@ -93,4 +94,5 @@ if (slug === "butter") {
       </article>
     ))}
   </div>
+  <BundleUpsell lang={lang} />
 </BaseLayout>

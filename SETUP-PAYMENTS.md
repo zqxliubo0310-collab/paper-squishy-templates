@@ -1,6 +1,8 @@
-# Christmas Complete Pack — payment setup
+# All-in-One 120 Templates Bundle — payment setup
 
-This is the checklist for taking a $9.99 USD one-time payment through a Waffo checkout session created by this site, then releasing the ZIP only after the server verifies the payment. The thank-you page, `successUrl` query parameters, and cookies do not unlock the files.
+This is the checklist for taking a $3.99 USD one-time payment through a Waffo checkout session created by this site, then releasing the ZIP only after the server verifies the payment. The thank-you page, `successUrl` query parameters, and cookies do not unlock the files.
+
+The live paid product is the All-in-One 120 Templates Bundle. `/api/checkout/` defaults to `pack=all-in-one-bundle`. The seasonal $9.99 Christmas Complete Pack is retired: `/christmas-pack/` no longer sells it. Keep `WAFFO_PRODUCT_ID_CHRISTMAS_PACK` and the Christmas ZIP if earlier buyers still need download recovery.
 
 Do not put secrets in the repository. This document does not create a Waffo product, a Blob store, or change dashboard settings; someone has to do those steps in the dashboards.
 
@@ -8,11 +10,11 @@ Do not put secrets in the repository. This document does not create a Waffo prod
 
 ## How delivery works
 
-1. The buyer clicks Buy on `/christmas-pack/`. The browser posts to `/api/checkout/`, which creates a unique, unguessable reference (`psp_` + 64 hex characters).
-2. The server starts a Waffo checkout session with that reference as `orderMerchantExternalId` and `metadata.downloadRef`, and with `successUrl` set to `/christmas-pack/thanks/?ref=REF`. Official docs say `successUrl` is used as-is and placeholders such as `{SESSION_ID}` are **not** replaced, so a static product Purchase Link cannot carry a unique id. See [Create a Checkout Session](https://docs.waffo.ai/guides/checkout-session).
+1. The buyer clicks Buy on `/all-in-one-bundle/`. The browser posts to `/api/checkout/` with `pack=all-in-one-bundle`, which creates a unique, unguessable reference (`psp_` + 64 hex characters).
+2. The server starts a Waffo checkout session with that reference as `orderMerchantExternalId` and `metadata.downloadRef`, and with `successUrl` set to `/all-in-one-bundle/thanks/?ref=REF`. Official docs say `successUrl` is used as-is and placeholders such as `{SESSION_ID}` are **not** replaced, so a static product Purchase Link cannot carry a unique id. See [Create a Checkout Session](https://docs.waffo.ai/guides/checkout-session).
 3. After payment, the buyer returns to the thank-you page. That page **does not** unlock from the `ref` query parameter. It polls `/api/purchase-status/?ref=...` for a short time.
 4. The webhook at `/api/waffo/webhook/` is the source of truth. After the signature, product, amount, and mode checks pass, the server writes a paid record in private Blob keyed by the checkout reference and every official identifier present in the payload: the Waffo order id (`ORD_…`), the payment id, the merchant external id (`psp_…` ref), and any cashier confirmation number (for example `A202612011213394533347`).
-5. If the buyer lands on the thank-you page before the webhook arrives, the status endpoint looks the order up in the Waffo GraphQL API by `orderMerchantExternalId` ([Orders and payments](https://docs.waffo.ai/api-reference/endpoints/graphql/orders-and-payments)). It only issues a link if the remote order is `completed` or `paid` and the list price is $9.99 USD. That paid record is then stored so later polls do not depend on another lookup.
+5. If the buyer lands on the thank-you page before the webhook arrives, the status endpoint looks the order up in the Waffo GraphQL API by `orderMerchantExternalId` ([Orders and payments](https://docs.waffo.ai/api-reference/endpoints/graphql/orders-and-payments)). It only issues a link if the remote order is `completed` or `paid` and the list price is $3.99 USD for the bundle. That paid record is then stored so later polls do not depend on another lookup.
 6. Only then does the page show a short-lived signed link to `/download/?token=...`.
 7. After payment is verified, the thank-you page shows the recoverable order id the buyer should keep (the official Waffo `ORD_…` id, and the checkout `psp_…` reference). If the buyer closes the tab, they can recover the link on the same page with that order id and the checkout email. The cashier confirmation number (starting with `A20…`) may not work for recover. The form uses a generic error when the id and email do not match.
 
@@ -30,16 +32,21 @@ Set these on the Vercel project (Preview first). Public variables that change th
 | `WAFFO_PRIVATE_KEY` | Merchant private key used to sign API requests. Not the webhook key. Accepted forms: PEM, PEM with literal `\n`, or raw single-line base64 PKCS#8 DER with no BEGIN/END headers (Waffo may generate a `MIIEvQ...` value in that form). |
 | `WAFFO_API_BASE` | Optional. Defaults to `https://api.waffo.ai`. |
 | `WAFFO_WEBHOOK_PUBLIC_KEY` | Webhook verification **public** key (PEM), not a shared secret. Copy the Test or Production "Webhook Public Key" from the dashboard. Use the key that matches `WAFFO_MODE`. |
-| `WAFFO_PRODUCT_ID_CHRISTMAS_PACK` | One-time product id (for example `PROD_...`). Used when creating checkout sessions, and to reject another product if a product id is present on the webhook or GraphQL order. The Waffo dashboard may have no product metadata field; a missing product id is not a reason to reject the order. |
+| `WAFFO_PRODUCT_ID_ALL_IN_ONE_BUNDLE` | One-time product id for the $3.99 bundle (for example `PROD_...`). Used when creating checkout sessions, and to reject another product if a product id is present on the webhook or GraphQL order. The Waffo dashboard may have no product metadata field; a missing product id is not a reason to reject the order. |
+| `WAFFO_PRODUCT_NAME_ALL_IN_ONE_BUNDLE` | Optional. Exact product name used when the payload has no product id. Default: `Paper Squishy 120 Templates All-in-One Bundle`. |
+| `WAFFO_PRODUCT_ID_CHRISTMAS_PACK` | Retired $9.99 product id. New checkouts do not use it. Keep it if earlier Christmas pack orders still need webhook or recover matching. |
 | `WAFFO_MODE` | `test` or `prod`. Test events are ignored unless this is `test`. Keys are bound to test or prod; do not send `X-Environment` with an API key. |
 | `WAFFO_STORE_ID` | Store id. Required for GraphQL order lookup. If also present on a webhook event, events from any other store are ignored. |
-| `WAFFO_PRODUCT_NAME_CHRISTMAS_PACK` | Optional. Exact product name used when the payload has no product id. Default: `Christmas Paper Squishy Complete Pack`. |
+| `WAFFO_PRODUCT_NAME_CHRISTMAS_PACK` | Optional. Exact retired Christmas pack name used when an older payload has no product id. Default: `Christmas Paper Squishy Complete Pack`. |
 | `DOWNLOAD_TOKEN_SECRET` | Secret used to sign download links. Generate with: `openssl rand -hex 32`. This is not the Waffo webhook key. |
 | `DOWNLOAD_LINK_TTL_SECONDS` | How long a download link stays valid, in seconds. Default is 72 hours. |
 | `BLOB_READ_WRITE_TOKEN` | Vercel Blob store token (usually set automatically when you link a Blob store). |
-| `BLOB_PACK_PATHNAME` | Pathname of the private ZIP inside the Blob store. Default: `paid-packs/christmas-complete-pack.zip`. |
-| `PAID_PACK_PATH` | Optional local path to the ZIP, only as a fallback when Blob does not have the file yet. Never put this file in `public/` or `dist/`. |
-| `PACK_DOWNLOAD_FILENAME` | Optional filename for the downloaded ZIP. |
+| `BLOB_PACK_PATHNAME` | Pathname of the private Christmas ZIP, kept for earlier purchases. Default: `paid-packs/christmas-complete-pack.zip`. |
+| `BLOB_ALL_IN_ONE_PATHNAME` | Pathname of the private bundle ZIP. Default: `paid-packs/paper-squishy-120-all-in-one-bundle.zip`. |
+| `PAID_PACK_PATH` | Optional local path to the Christmas ZIP, only as a fallback when Blob does not have the file yet. Never put this file in `public/` or `dist/`. |
+| `ALL_IN_ONE_PACK_PATH` | Optional local path to the bundle ZIP. If Blob is empty, download also tries `.generated/paper-squishy-120-all-in-one-bundle.zip` from `npm run generate:bundle`, then builds the ZIP from the free `public/downloads/` PDFs. |
+| `PACK_DOWNLOAD_FILENAME` | Optional filename for the downloaded Christmas ZIP. |
+| `ALL_IN_ONE_DOWNLOAD_FILENAME` | Optional filename for the downloaded bundle ZIP. |
 
 Do not set `RESEND_*` or `PUBLIC_CHECKOUT_URL_CHRISTMAS_PACK`. Those were removed because delivery is in-page, and a static purchase link cannot inject a unique `successUrl` reference.
 

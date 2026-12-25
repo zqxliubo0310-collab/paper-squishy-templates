@@ -25,6 +25,8 @@ export type PaidOrderRecord = {
   paidAt?: string;
   /** Official identifiers a buyer may present: Waffo order id, payment id, merchant external id, cashier confirmation number. */
   aliases?: string[];
+  /** Paid product this checkout or order belongs to. Missing values are treated as the retired Christmas pack. */
+  pack?: string;
 };
 
 function orderLookupKeys(record: PaidOrderRecord): string[] {
@@ -53,7 +55,7 @@ export interface FulfillmentStore {
   markInboxRecorded(record: InboxRecord): Promise<void>;
   isRevoked(orderId: string): Promise<boolean>;
   markRevoked(orderId: string): Promise<void>;
-  getPack(): Promise<PackSource | null>;
+  getPack(packId?: string): Promise<PackSource | null>;
   putCheckoutRef(ref: string, record: PaidOrderRecord): Promise<void>;
   getRef(ref: string): Promise<PaidOrderRecord | null>;
   putPaidOrder(record: PaidOrderRecord): Promise<void>;
@@ -79,6 +81,7 @@ function orderPath(orderId: string): string {
 export function createMemoryStore(opts?: {
   pack?: Buffer;
   filename?: string;
+  packs?: Record<string, { pack: Buffer; filename: string }>;
 }): FulfillmentStore & {
   inbox: Map<string, InboxRecord>;
   revoked: Set<string>;
@@ -92,6 +95,7 @@ export function createMemoryStore(opts?: {
   const keyOf = (eventType: string, eventId: string) => `${eventType}:${eventId}`;
   const filename = opts?.filename ?? "christmas-complete-pack.zip";
   const pack = opts?.pack ?? Buffer.from("PK\u0003\u0004-test-zip");
+  const packs = opts?.packs ?? {};
   return {
     inbox,
     revoked,
@@ -119,12 +123,13 @@ export function createMemoryStore(opts?: {
     async markRevoked(orderId) {
       revoked.add(orderId);
     },
-    async getPack() {
+    async getPack(packId) {
+      const selected = packId && packs[packId] ? packs[packId] : { pack, filename };
       return {
-        stream: pack,
+        stream: selected.pack,
         contentType: "application/zip",
-        filename,
-        size: pack.byteLength,
+        filename: selected.filename,
+        size: selected.pack.byteLength,
       };
     },
     async putCheckoutRef(ref, record) {
@@ -169,10 +174,19 @@ async function writeJson(pathname: string, data: unknown, overwrite: boolean): P
   }
 }
 
+export type BlobPackDelivery = {
+  packPathname: string;
+  packFilename: string;
+  localPackPath?: string;
+  fallback?: () => Promise<Buffer | null>;
+};
+
 export function createBlobStore(opts: {
   packPathname: string;
   packFilename: string;
   localPackPath?: string;
+  packs?: Record<string, BlobPackDelivery>;
+  defaultPackId?: string;
 }): FulfillmentStore {
   return {
     async getInbox(eventType, eventId) {
@@ -214,24 +228,49 @@ export function createBlobStore(opts: {
     async markRevoked(orderId) {
       await writeJson(revokedPath(orderId), { orderId, revokedAt: new Date().toISOString() }, true);
     },
-    async getPack() {
-      const result = await blobGet(opts.packPathname, { access: "private", useCache: false });
-      if (result && result.statusCode === 200 && result.stream) {
-        return {
-          stream: result.stream,
-          contentType: result.blob.contentType || "application/zip",
-          filename: opts.packFilename,
-          size: result.blob.size,
-        };
+    async getPack(packId) {
+      const selectedId = packId || opts.defaultPackId;
+      const delivery = (selectedId && opts.packs?.[selectedId]) || {
+        packPathname: opts.packPathname,
+        packFilename: opts.packFilename,
+        localPackPath: opts.localPackPath,
+      };
+      try {
+        const result = await blobGet(delivery.packPathname, { access: "private", useCache: false });
+        if (result && result.statusCode === 200 && result.stream) {
+          return {
+            stream: result.stream,
+            contentType: result.blob.contentType || "application/zip",
+            filename: delivery.packFilename,
+            size: result.blob.size,
+          };
+        }
+      } catch {
+        // Fall through to a local or generated ZIP when Blob is empty or unreachable.
       }
-      if (opts.localPackPath) {
-        const buf = await readFile(path.resolve(opts.localPackPath));
-        return {
-          stream: buf,
-          contentType: "application/zip",
-          filename: opts.packFilename,
-          size: buf.byteLength,
-        };
+      if (delivery.localPackPath) {
+        try {
+          const buf = await readFile(path.resolve(delivery.localPackPath));
+          return {
+            stream: buf,
+            contentType: "application/zip",
+            filename: delivery.packFilename,
+            size: buf.byteLength,
+          };
+        } catch {
+          // Try the generated fallback next.
+        }
+      }
+      if (delivery.fallback) {
+        const buf = await delivery.fallback();
+        if (buf) {
+          return {
+            stream: buf,
+            contentType: "application/zip",
+            filename: delivery.packFilename,
+            size: buf.byteLength,
+          };
+        }
       }
       return null;
     },
@@ -261,13 +300,38 @@ export function createBlobStore(opts: {
   };
 }
 
-export function defaultStore(config: { blobPackPathname: string; packFilename: string }): FulfillmentStore {
+export function defaultStore(config: { blobPackPathname: string; packFilename: string; packId?: string }): FulfillmentStore {
   if (process.env.PAYMENT_STORE === "memory") {
     return createMemoryStore({ filename: config.packFilename });
   }
+  const christmasPath = (process.env.BLOB_PACK_PATHNAME ?? "paid-packs/christmas-complete-pack.zip").trim()
+    || "paid-packs/christmas-complete-pack.zip";
+  const christmasFilename = (process.env.PACK_DOWNLOAD_FILENAME ?? "christmas-complete-pack.zip").trim()
+    || "christmas-complete-pack.zip";
+  const bundlePath = (process.env.BLOB_ALL_IN_ONE_PATHNAME ?? "paid-packs/paper-squishy-120-all-in-one-bundle.zip").trim()
+    || "paid-packs/paper-squishy-120-all-in-one-bundle.zip";
+  const bundleFilename = (process.env.ALL_IN_ONE_DOWNLOAD_FILENAME ?? "paper-squishy-120-all-in-one-bundle.zip").trim()
+    || "paper-squishy-120-all-in-one-bundle.zip";
   return createBlobStore({
     packPathname: config.blobPackPathname,
     packFilename: config.packFilename,
     localPackPath: process.env.PAID_PACK_PATH,
+    defaultPackId: config.packId ?? "christmas-pack",
+    packs: {
+      "christmas-pack": {
+        packPathname: christmasPath,
+        packFilename: christmasFilename,
+        localPackPath: process.env.PAID_PACK_PATH,
+      },
+      "all-in-one-bundle": {
+        packPathname: bundlePath,
+        packFilename: bundleFilename,
+        localPackPath: process.env.ALL_IN_ONE_PACK_PATH,
+        fallback: async () => {
+          const { loadAllInOneBundleZip } = await import("./bundle-pack");
+          return loadAllInOneBundleZip();
+        },
+      },
+    },
   });
 }

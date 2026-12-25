@@ -5,10 +5,11 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
     "preview": "astro preview",
     "generate": "node scripts/generate-pdfs.mjs",
     "generate:paid": "node scripts/generate-paid-pack.mjs",
+    "generate:bundle": "node scripts/generate-all-in-one-bundle.mjs",
+    "build": "node scripts/generate-all-in-one-bundle.mjs && astro build",
     "test": "tsx --test src/lib/payment/*.test.ts src/lib/geo-homepage-redirect.test.ts"
   },
   "dependencies": {

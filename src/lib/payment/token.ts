@@ -4,6 +4,7 @@ export type DownloadTokenPayload = {
   orderId: string;
   email: string;
   exp: number;
+  pack?: string;
 };
 
 function base64UrlEncode(value: string | Buffer): string {
@@ -28,6 +29,7 @@ export function createDownloadToken(
     o: payload.orderId,
     e: payload.email,
     exp: payload.exp,
+    ...(payload.pack ? { p: payload.pack } : {}),
   }));
   const sig = base64UrlEncode(hmac(secret, body));
   return `${body}.${sig}`;
@@ -62,6 +64,7 @@ export function verifyDownloadToken(
       o?: string;
       e?: string;
       exp?: number;
+      p?: string;
     };
     if (parsed.v !== 1 || !parsed.o || !parsed.e || typeof parsed.exp !== "number") {
       return { ok: false, reason: "malformed" };
@@ -69,7 +72,12 @@ export function verifyDownloadToken(
     if (parsed.exp <= nowSeconds) return { ok: false, reason: "expired" };
     return {
       ok: true,
-      payload: { orderId: parsed.o, email: parsed.e, exp: parsed.exp },
+      payload: {
+        orderId: parsed.o,
+        email: parsed.e,
+        exp: parsed.exp,
+        pack: typeof parsed.p === "string" ? parsed.p : undefined,
+      },
     };
   } catch {
     return { ok: false, reason: "malformed" };
