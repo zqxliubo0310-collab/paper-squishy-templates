@@ -4,6 +4,7 @@ import { siteConfig, absoluteUrl } from "../config";
 import { counterpartPath, hasKoreanCounterpart, hreflangLinks, isKoreanPath, languageSwitchHref, type SiteLang } from "../lib/i18n";
 import DownloadPrompt from "../components/DownloadPrompt.astro";
 import AnalyticsEvents from "../components/AnalyticsEvents.astro";
+import GoogleAnalytics from "../components/GoogleAnalytics.astro";
 import { BUNDLE_PRICE_USD } from "../data/all-in-one-bundle";
 import "../styles/global.css";
 
@@ -85,6 +86,7 @@ const aiHref = lang === "ko" ? "/ko/ai-paper-squishy/" : "/ai-paper-squishy/";
     <meta name="twitter:description" content={shareDescription} />
     <meta name="twitter:image" content={shareImage} />
     <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
+    <GoogleAnalytics />
     {jsonLd.map((item) => (
       <script type="application/ld+json" set:html={JSON.stringify(item)} />
     ))}
