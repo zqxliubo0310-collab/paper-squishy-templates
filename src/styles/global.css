@@ -77,6 +77,21 @@ a:hover { color: var(--pine-hover); }
 
 .nav a:hover, .nav a[aria-current="page"] { color: var(--pine); }
 
+.nav-pack {
+  padding: 0.18rem 0.7rem;
+  border-radius: 999px;
+  background: #fff4d8;
+  border: 1.5px solid #e2c57a;
+  color: var(--ink);
+  font-weight: 700;
+}
+.nav-pack:hover,
+.nav-pack[aria-current="page"] {
+  color: var(--pine);
+  background: #ffe9b5;
+  border-color: var(--gold);
+}
+
 .site-footer {
   padding: 2.5rem 0 2.75rem;
   color: var(--muted);
