@@ -1,0 +1,215 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import {
+  EYES,
+  FILLS,
+  MOUTHS,
+  PATTERNS,
+  SHAPES,
+  STICKERS,
+  makerPath,
+} from "../lib/squishy-maker-model";
+import { BUNDLE_PATH, BUNDLE_PRICE_USD } from "../data/all-in-one-bundle";
+import { absoluteUrl } from "../config";
+import type { SiteLang } from "../lib/i18n";
+
+interface Props { lang: SiteLang; }
+const { lang } = Astro.props;
+const ko = lang === "ko";
+const prefix = ko ? "/ko" : "";
+const path = makerPath(lang);
+const title = ko
+  ? "스퀴시 메이커 · 무료 종이 스퀴시 만들기"
+  : "Squishy Maker · Free Paper Squishy Game";
+const description = ko
+  ? "스퀴시 메이커에서 모양·색·얼굴을 꾸미고, 말랑하게 눌러 보고, 나만의 종이 스퀴시 도안을 인쇄하세요. 가입 없이 무료입니다."
+  : "Design a kawaii paper squishy, squish it, then print your custom fold-and-tape template. Free Squishy Maker, no signup.";
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: ko ? "스퀴시 메이커" : "Squishy Maker",
+    applicationCategory: "GameApplication",
+    operatingSystem: "Any",
+    inLanguage: lang,
+    url: absoluteUrl(path),
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    description,
+  },
+];
+---
+<BaseLayout title={title} description={description} path={path} lang={lang} jsonLd={jsonLd}>
+  <p class="kicker">{ko ? "DIY · 말랑 · 인쇄" : "DIY · Squish · Print"}</p>
+  <h1>{ko ? "스퀴시 메이커" : "Squishy Maker"}</h1>
+  <p class="lede">
+    {ko
+      ? "모양과 색, 얼굴을 고른 다음 화면의 스퀴시를 눌러 보세요. 찌그러졌다가 다시 부풀어 오르고, 마음에 들면 바로 인쇄할 수 있어요."
+      : "Pick a shape, dress it up, then poke and squish it. When it feels right, print a fold-and-tape template of your custom design."}
+  </p>
+
+  <div class="maker" data-maker data-lang={lang}>
+    <div class="maker-stage">
+      <canvas
+        data-maker-canvas
+        width="640"
+        height="640"
+        aria-label={ko ? "눌러 볼 수 있는 종이 스퀴시" : "Pressable paper squishy"}
+      ></canvas>
+      <div class="maker-hud">
+        <p class="sim-count">{ko ? "누른 횟수" : "Squishes"}: <strong data-maker-count>0</strong></p>
+        <p class="maker-combo" data-maker-combo hidden></p>
+        <p class="maker-rarity" data-maker-rarity hidden></p>
+      </div>
+      <p class="maker-hint">{ko ? "누르고, 찌르고, 드래그해 보세요" : "Press, poke, or drag to squish"}</p>
+    </div>
+
+    <div class="maker-panel">
+      <div class="maker-tabs" role="tablist" aria-label={ko ? "꾸미기" : "Customize"}>
+        <button type="button" class="maker-tab is-active" data-tab="shape" role="tab" aria-selected="true">{ko ? "모양" : "Shape"}</button>
+        <button type="button" class="maker-tab" data-tab="color" role="tab" aria-selected="false">{ko ? "색" : "Color"}</button>
+        <button type="button" class="maker-tab" data-tab="face" role="tab" aria-selected="false">{ko ? "얼굴" : "Face"}</button>
+        <button type="button" class="maker-tab" data-tab="stickers" role="tab" aria-selected="false">{ko ? "스티커" : "Stickers"}</button>
+      </div>
+
+      <div data-pane="shape">
+        <div class="maker-choices" role="list">
+          {SHAPES.map((item, index) => (
+            <button
+              type="button"
+              class:list={["maker-choice", index === 0 && "is-active"]}
+              data-choice="shape"
+              data-value={item.id}
+              aria-pressed={index === 0 ? "true" : "false"}
+            >
+              <span class={`maker-shape-icon maker-shape-${item.id}`} aria-hidden="true"></span>
+              <span>{ko ? item.nameKo : item.name}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div data-pane="color" hidden>
+        <p class="maker-sub">{ko ? "파스텔 · 그라데이션" : "Pastels & gradients"}</p>
+        <div class="maker-swatches" role="list">
+          {FILLS.map((item, index) => (
+            <button
+              type="button"
+              class:list={["maker-swatch", index === 0 && "is-active"]}
+              data-choice="fill"
+              data-value={item.id}
+              title={ko ? item.nameKo : item.name}
+              aria-label={ko ? item.nameKo : item.name}
+              style={`--swatch-a:${item.colors[0]};--swatch-b:${item.colors[1]};`}
+            ></button>
+          ))}
+        </div>
+        <p class="maker-sub">{ko ? "무늬" : "Patterns"}</p>
+        <div class="maker-choices maker-choices-compact" role="list">
+          {PATTERNS.map((item, index) => (
+            <button
+              type="button"
+              class:list={["maker-choice", index === 0 && "is-active"]}
+              data-choice="pattern"
+              data-value={item.id}
+            >
+              {ko ? item.nameKo : item.name}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div data-pane="face" hidden>
+        <p class="maker-sub">{ko ? "눈" : "Eyes"}</p>
+        <div class="maker-choices maker-choices-compact" role="list">
+          {EYES.map((item, index) => (
+            <button
+              type="button"
+              class:list={["maker-choice", index === 0 && "is-active"]}
+              data-choice="eyes"
+              data-value={item.id}
+            >
+              {ko ? item.nameKo : item.name}
+            </button>
+          ))}
+        </div>
+        <p class="maker-sub">{ko ? "입" : "Mouth"}</p>
+        <div class="maker-choices maker-choices-compact" role="list">
+          {MOUTHS.map((item, index) => (
+            <button
+              type="button"
+              class:list={["maker-choice", index === 0 && "is-active"]}
+              data-choice="mouth"
+              data-value={item.id}
+            >
+              {ko ? item.nameKo : item.name}
+            </button>
+          ))}
+        </div>
+        <button type="button" class="btn btn-ghost maker-blush is-active" data-maker-blush aria-pressed="true">
+          {ko ? "볼터치" : "Blush cheeks"}
+        </button>
+      </div>
+
+      <div data-pane="stickers" hidden>
+        <div class="maker-choices maker-choices-compact" role="list">
+          {STICKERS.map((item) => (
+            <button type="button" class="maker-choice" data-choice="sticker" data-value={item.id}>
+              {ko ? item.nameKo : item.name}
+            </button>
+          ))}
+        </div>
+        <label class="maker-label">
+          <span>{ko ? "이름표 (12자)" : "Name label (12 chars)"}</span>
+          <input
+            type="text"
+            data-maker-label
+            maxlength="12"
+            autocomplete="off"
+            placeholder={ko ? "예: 모모" : "e.g. Mochi"}
+          />
+        </label>
+      </div>
+
+      <div class="maker-actions">
+        <button type="button" class="btn btn-primary" data-maker-surprise>
+          {ko ? "서프라이즈 뽑기" : "Surprise Me"}
+        </button>
+        <button type="button" class="btn btn-ghost" data-maker-sound aria-pressed="true">
+          {ko ? "소리 켜짐" : "Sound on"}
+        </button>
+      </div>
+
+      <div class="maker-print-row">
+        <label class="maker-paper">
+          <span>{ko ? "용지" : "Paper"}</span>
+          <select data-maker-paper>
+            <option value="a4">A4</option>
+            <option value="letter">US Letter</option>
+          </select>
+        </label>
+        <button type="button" class="btn btn-primary" data-maker-print>
+          {ko ? "내 스퀴시 PDF 인쇄" : "Print My Squishy PDF"}
+        </button>
+        <button type="button" class="btn btn-ghost" data-maker-png>
+          {ko ? "PNG 저장" : "Save PNG"}
+        </button>
+      </div>
+
+      <p class="maker-bridge">
+        {ko
+          ? "이미 그려 둔 도안이 더 편하다면 "
+          : "Want a ready-made printable instead? "}
+        <a href={`${prefix}/templates/food/`}>{ko ? "무료 도안을 둘러보세요" : "Browse free templates"}</a>
+        {ko ? ", 아니면 " : " — or grab the "}
+        <a href={BUNDLE_PATH}>{ko ? `All-in-One Bundle ($${BUNDLE_PRICE_USD})` : `All-in-One Bundle ($${BUNDLE_PRICE_USD})`}</a>
+        {ko ? "을 한 번에 받아 가세요." : "."}
+      </p>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { mountSquishyMaker } from "../lib/squishy-maker";
+  const root = document.querySelector("[data-maker]");
+  if (root instanceof HTMLElement) mountSquishyMaker(root);
+</script>

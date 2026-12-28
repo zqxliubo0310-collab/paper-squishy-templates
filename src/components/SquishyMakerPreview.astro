@@ -1,0 +1,37 @@
+---
+import type { SiteLang } from "../lib/i18n";
+import { makerPath } from "../lib/squishy-maker-model";
+
+interface Props { lang: SiteLang; }
+const { lang } = Astro.props;
+const ko = lang === "ko";
+const href = makerPath(lang);
+---
+<section class="sim-preview section maker-preview" aria-labelledby="sim-preview-heading">
+  <h2 class="section-title" id="sim-preview-heading">
+    {ko ? "스퀴시 메이커" : "Squishy Maker"}
+  </h2>
+  <p class="section-intro">
+    {ko
+      ? "모양을 고르고, 말랑하게 눌러 보고, 나만의 도안을 인쇄하세요. 가입 없이 무료입니다."
+      : "DIY a kawaii paper squishy, poke it, then print your custom template. Free, no signup."}
+  </p>
+  <div class="maker-preview-card">
+    <div class="maker-preview-toy" data-maker data-preview="true" data-lang={lang}>
+      <canvas data-maker-canvas width="320" height="320" aria-label={ko ? "미리 눌러 보기" : "Preview squish"}></canvas>
+    </div>
+    <div class="maker-preview-copy">
+      <ol class="maker-preview-steps">
+        <li>{ko ? "모양 · 색 · 얼굴 꾸미기" : "Customize shape, color, face"}</li>
+        <li>{ko ? "눌러서 말랑 말랑" : "Squish, poke, and combo"}</li>
+        <li>{ko ? "내 도안 PDF 인쇄" : "Print your custom template"}</li>
+      </ol>
+      <a class="btn btn-primary" href={href}>{ko ? "스퀴시 메이커 열기" : "Open Squishy Maker"}</a>
+    </div>
+  </div>
+</section>
+<script>
+  import { mountSquishyMaker } from "../lib/squishy-maker";
+  const root = document.querySelector("[data-maker]");
+  if (root instanceof HTMLElement) mountSquishyMaker(root);
+</script>

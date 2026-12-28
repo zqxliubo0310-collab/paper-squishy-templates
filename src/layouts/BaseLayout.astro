@@ -6,6 +6,7 @@ import DownloadPrompt from "../components/DownloadPrompt.astro";
 import AnalyticsEvents from "../components/AnalyticsEvents.astro";
 import GoogleAnalytics from "../components/GoogleAnalytics.astro";
 import { BUNDLE_PRICE_USD } from "../data/all-in-one-bundle";
+import { isMakerPath, makerPath } from "../lib/squishy-maker-model";
 import "../styles/global.css";
 
 interface Props {
@@ -58,7 +59,7 @@ const alts = hreflangLinks(path);
 const homeHref = lang === "ko" ? "/ko/" : "/";
 const foodHref = lang === "ko" ? "/ko/templates/food/" : "/#categories";
 const coloringHref = lang === "ko" ? "/squishy-coloring-pages/" : "/squishy-coloring-pages/";
-const simulatorHref = lang === "ko" ? "/ko/paper-squishy-simulator/" : "/paper-squishy-simulator/";
+const makerHref = makerPath(lang);
 const packHref = "/all-in-one-bundle/";
 const howToHref = lang === "ko" ? "/ko/how-to-make-a-paper-squishy/" : "/how-to-make-a-paper-squishy/";
 const aiHref = lang === "ko" ? "/ko/ai-paper-squishy/" : "/ai-paper-squishy/";
@@ -101,7 +102,7 @@ const aiHref = lang === "ko" ? "/ko/ai-paper-squishy/" : "/ai-paper-squishy/";
           <>
             <a href={foodHref} aria-current={current.includes("/templates/") ? "page" : undefined}>도안</a>
             <a href={coloringHref}>영어 색칠 도안</a>
-            <a href={simulatorHref} aria-current={current.includes("/paper-squishy-simulator") ? "page" : undefined}>시뮬레이터</a>
+            <a href={makerHref} aria-current={isMakerPath(current) ? "page" : undefined}>스퀴시 메이커</a>
             <a href={howToHref} aria-current={current.includes("/how-to-make-a-paper-squishy") ? "page" : undefined}>만드는 방법</a>
             <a href={aiHref} aria-current={current.includes("/ai-paper-squishy") ? "page" : undefined}>Seedance 2.6</a>
             <a href={packHref} aria-current={current.startsWith("/all-in-one-bundle") ? "page" : undefined}>120종 번들 (${BUNDLE_PRICE_USD})</a>
@@ -110,7 +111,7 @@ const aiHref = lang === "ko" ? "/ko/ai-paper-squishy/" : "/ai-paper-squishy/";
           <>
             <a href={foodHref} aria-current={current.startsWith("/templates/") ? "page" : undefined}>Templates</a>
             <a href={coloringHref} aria-current={current.startsWith("/squishy-coloring-pages") ? "page" : undefined}>Coloring</a>
-            <a href={simulatorHref} aria-current={current.startsWith("/paper-squishy-simulator") ? "page" : undefined}>Simulator</a>
+            <a href={makerHref} aria-current={isMakerPath(current) ? "page" : undefined}>Squishy Maker</a>
             <a href={howToHref} aria-current={current.startsWith("/how-to-make-a-paper-squishy") ? "page" : undefined}>How to make</a>
             <a href={aiHref} aria-current={current.startsWith("/ai-paper-squishy") ? "page" : undefined}>Seedance 2.6</a>
             <a href={packHref} aria-current={current.startsWith("/all-in-one-bundle") ? "page" : undefined}>All-in-One Bundle (${BUNDLE_PRICE_USD})</a>
@@ -145,7 +146,7 @@ const aiHref = lang === "ko" ? "/ko/ai-paper-squishy/" : "/ai-paper-squishy/";
             ·
             <a href="/squishy-coloring-pages/">영어 색칠 도안</a>
             ·
-            <a href="/ko/paper-squishy-simulator/">시뮬레이터</a>
+            <a href="/ko/squishy-maker/">스퀴시 메이커</a>
             ·
             <a href="/ko/ai-paper-squishy/">Seedance 2.6 AI 종이 스퀴시</a>
             ·
@@ -174,7 +175,7 @@ const aiHref = lang === "ko" ? "/ko/ai-paper-squishy/" : "/ai-paper-squishy/";
             ·
             <a href="/squishy-coloring-pages/">Coloring pages</a>
             ·
-            <a href="/paper-squishy-simulator/">Simulator</a>
+            <a href="/squishy-maker/">Squishy Maker</a>
             ·
             <a href="/ai-paper-squishy/">Seedance 2.6 AI paper squishy</a>
             ·
