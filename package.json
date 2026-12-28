@@ -10,7 +10,7 @@
     "generate:paid": "node scripts/generate-paid-pack.mjs",
     "generate:bundle": "node scripts/generate-all-in-one-bundle.mjs",
     "build": "node scripts/generate-all-in-one-bundle.mjs && astro build",
-    "test": "tsx --test src/lib/payment/*.test.ts src/lib/geo-homepage-redirect.test.ts"
+    "test": "tsx --test src/lib/payment/*.test.ts src/lib/geo-homepage-redirect.test.ts src/lib/squishy-maker-model.test.ts src/lib/i18n.test.ts"
   },
   "dependencies": {
     "@astrojs/vercel": "^9.0.5",

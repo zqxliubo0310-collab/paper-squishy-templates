@@ -3,7 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import CraftSteps from "./CraftSteps.astro";
 import FaqList from "./FaqList.astro";
 import SeedanceCallout from "./SeedanceCallout.astro";
-import SimulatorPreview from "./SimulatorPreview.astro";
+import SquishyMakerPreview from "./SquishyMakerPreview.astro";
 import {
   templates, templateCategories, templatesInCategory, templatePath,
   koreanTemplatesInCategory, KOREAN_CATEGORY_SLUGS, butterCollectionTemplates,
@@ -171,7 +171,7 @@ const jsonLd = [
     </div>
   </section>
 
-  <SimulatorPreview lang={lang} />
+  <SquishyMakerPreview lang={lang} />
 
   <section class="section" aria-labelledby="how-heading">
     <h2 class="section-title" id="how-heading">{ko ? "종이 스퀴시 만드는 방법" : "How to Make a Paper Squishy"}</h2>

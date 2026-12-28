@@ -2,7 +2,7 @@
 
 A simple static site with free paper squishy printables. Each template has a front and back, a color version and a coloring version, and PDFs for A4 and US Letter.
 
-The catalog has 120 free templates across food, animals, Christmas, Halloween, fruit, cute charms, and school supplies. Existing URLs such as `/templates/food/butter/` and `/templates/christmas/christmas-tree/` stay in place. There is also a coloring-pages hub, a paper squishy simulator, a how-to page, and a sales page for the $3.99 All-in-One 120 Templates Bundle. Individual template downloads stay free. The seasonal $9.99 Christmas Complete Pack is retired; `/christmas-pack/` explains the change and does not sell that pack.
+The catalog has 120 free templates across food, animals, Christmas, Halloween, fruit, cute charms, and school supplies. Existing URLs such as `/templates/food/butter/` and `/templates/christmas/christmas-tree/` stay in place. There is also a coloring-pages hub, Squishy Maker (a DIY customize / squish / print game; `/paper-squishy-simulator/` still works), a how-to page, and a sales page for the $3.99 All-in-One 120 Templates Bundle. Individual template downloads stay free. The seasonal $9.99 Christmas Complete Pack is retired; `/christmas-pack/` explains the change and does not sell that pack.
 
 ## Pages
 
@@ -23,6 +23,10 @@ The catalog has 120 free templates across food, animals, Christmas, Halloween, f
 - `/how-to-make-a-paper-squishy/`
 - `/ai-paper-squishy/` — Seedance 2.6 prompt guide for paper-squishy clips
 - `/ko/ai-paper-squishy/` — Korean Seedance 2.6 prompt guide
+- `/squishy-maker/` — Squishy Maker (DIY customize, squish, print)
+- `/paper-squishy-simulator/` — same Squishy Maker experience; kept for existing links
+- `/ko/squishy-maker/` — Korean Squishy Maker
+- `/ko/paper-squishy-simulator/` — Korean alias of Squishy Maker
 - `/all-in-one-bundle/` — paid bundle sales page ($3.99, one-time)
 - `/all-in-one-bundle/thanks/` — post-checkout thank-you page (issues a download link only after the server verifies payment)
 - `/christmas-pack/` — retired Christmas pack notice; existing indexed URL stays live

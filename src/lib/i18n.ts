@@ -29,6 +29,8 @@ const bilingualExact = new Set([
   "/ko/ai-paper-squishy/",
   "/paper-squishy-simulator/",
   "/ko/paper-squishy-simulator/",
+  "/squishy-maker/",
+  "/ko/squishy-maker/",
   ...koreanTemplatePaths,
 ]);
 
@@ -97,6 +99,7 @@ export const indexedPathsEn = [
     (slug) => `/squishy-coloring-pages/${slug}/`,
   ),
   "/paper-squishy-simulator/",
+  "/squishy-maker/",
   "/terms/",
   "/privacy/",
   ...templates.map((item) => templatePath(item.slug)),
@@ -109,5 +112,6 @@ export const indexedPathsKo = [
   "/ko/how-to-make-a-paper-squishy/",
   "/ko/ai-paper-squishy/",
   "/ko/paper-squishy-simulator/",
+  "/ko/squishy-maker/",
   ...koreanTemplates().map((item) => `/ko${templatePath(item.slug)}`),
 ];
