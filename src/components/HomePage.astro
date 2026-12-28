@@ -1,13 +1,13 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import TemplateCard from "./TemplateCard.astro";
 import CraftSteps from "./CraftSteps.astro";
 import FaqList from "./FaqList.astro";
 import SeedanceCallout from "./SeedanceCallout.astro";
 import SquishyMakerPreview from "./SquishyMakerPreview.astro";
 import {
-  templates, templateCategories, templatesInCategory, getTemplate, templatePath, templateArt,
-  koreanTemplates, koreanTemplatesInCategory, KOREAN_CATEGORY_SLUGS,
+  templates, templateCategories, templatesInCategory, templatePath,
+  koreanTemplatesInCategory, KOREAN_CATEGORY_SLUGS, butterCollectionTemplates,
+  BUTTER_COLLECTION_PATH,
 } from "../data/templates";
 import { homeFaqs } from "../data/craft";
 import { BUNDLE_PATH, BUNDLE_PRICE_USD, BUNDLE_TEMPLATE_COUNT } from "../data/all-in-one-bundle";
@@ -26,14 +26,26 @@ const description = ko
   ? "한국어로 받을 수 있는 무료 종이 스퀴시 도안입니다. 음식 5종과 크리스마스 5종, 컬러와 색칠용 A4 PDF를 가입 없이 인쇄하세요. 전체 120종은 영어 페이지에 있습니다."
   : "Printable, cute paper squishy templates in color and black & white. Free A4 & US Letter PDFs.";
 
-const popular = (ko
-  ? ["butter", "strawberry-milk", "boba-tea", "christmas-tree", "snowman"]
-  : ["butter", "strawberry-milk", "boba-tea", "panda", "cat", "bunny"])
-  .map((slug) => getTemplate(slug)!)
-  .filter(Boolean);
+const popularCovers = [
+  { slug: "butter", src: "/images/covers/popular-butter.webp", title: "Butter", titleKo: "버터" },
+  { slug: "boba-tea", src: "/images/covers/popular-boba-tea.webp", title: "Boba Tea", titleKo: "버블티" },
+  { slug: "strawberry-milk", src: "/images/covers/popular-strawberry-milk.webp", title: "Strawberry Milk", titleKo: "딸기우유" },
+] as const;
+
+const categoryCover: Record<string, string> = {
+  food: "/images/covers/category-food.webp",
+  animal: "/images/covers/category-animals.webp",
+  christmas: "/images/covers/category-christmas.webp",
+  halloween: "/images/covers/category-halloween.webp",
+  fruit: "/images/covers/category-fruit.webp",
+  cute: "/images/covers/category-cute.webp",
+  school: "/images/covers/category-school.webp",
+};
+
 const homeCategories = ko
   ? KOREAN_CATEGORY_SLUGS.map((slug) => templateCategories.find((item) => item.slug === slug)!)
   : templateCategories;
+const butterCount = butterCollectionTemplates().length;
 
 const faqs = homeFaqs(lang, absoluteUrl(`${prefix}/how-to-make-a-paper-squishy/`));
 const jsonLd = [
@@ -54,73 +66,108 @@ const jsonLd = [
   lang={lang} showKoHint={!ko}
 >
   <section class="hero hero-home">
-    <p class="kicker">{ko ? "종이 스퀴시 · 도안 · DIY · 영상" : "Paper Squishy · Templates · DIY · Videos"}</p>
+    <p class="kicker">{ko ? "종이 스퀴시 도안" : "Paper Squishy Templates"}</p>
     <h1>{ko ? "무료 종이 스퀴시 도안" : "Free Paper Squishy Templates"}</h1>
     <p class="lede">
       {ko
-        ? "한국어 페이지에서는 음식 5종과 크리스마스 5종을 받을 수 있어요. 컬러와 흑백 색칠용, A4 PDF입니다. 전체 120종은 영어 도안 페이지에 있습니다."
-        : "Printable, cute paper squishy templates in color and black & white. Free A4 & US Letter PDFs."}
+        ? "아이들을 위한 인쇄용 PDF 도안, 색칠과 DIY 공예."
+        : "Printable PDF templates for kids, coloring and DIY crafts."}
     </p>
-    <div class="btn-row">
-      <a class="btn btn-primary" href="#popular">{ko ? "무료 도안 보기" : "Browse Free Templates"}</a>
-      <a class="btn btn-ghost" href={`${prefix}/squishy-maker/`}>{ko ? "스퀴시 메이커" : "Squishy Maker"}</a>
+  </section>
+
+  <section id="popular" aria-labelledby="popular-heading">
+    <h2 class="section-title" id="popular-heading">{ko ? "인기 도안" : "Popular Templates"}</h2>
+    <div class="popular-grid">
+      {popularCovers.map((item) => {
+        const href = ko ? `/ko${templatePath(item.slug)}` : templatePath(item.slug);
+        const label = ko ? item.titleKo : item.title;
+        return (
+          <a class="cover-card cover-card-square" href={href}>
+            <img
+              src={item.src}
+              alt={ko ? `${label} 종이 스퀴시 도안` : `${label} paper squishy template`}
+              width="800"
+              height="800"
+              loading="eager"
+              fetchpriority="high"
+            />
+            <strong>{label}</strong>
+          </a>
+        );
+      })}
     </div>
-    <p class="hero-count">{ko ? `${koreanTemplates().length}종 한국어 무료 도안` : `${templates.length} free templates`}</p>
   </section>
 
   <section id="categories" aria-labelledby="category-heading">
     <h2 class="section-title" id="category-heading">{ko ? "분류별로 보기" : "Browse by Category"}</h2>
     <div class="category-grid">
       {homeCategories.map((cat) => {
-        const first = (ko ? koreanTemplatesInCategory(cat.slug) : templatesInCategory(cat.slug))[0];
         const count = ko ? koreanTemplatesInCategory(cat.slug).length : templatesInCategory(cat.slug).length;
+        const label = ko ? cat.nameKo : cat.name;
         return (
-          <a class="category-card" href={`${prefix}/templates/${cat.slug}/`}>
-            <img src={templateArt(first.slug, "color")} alt="" width="120" height="120" />
-            <strong>{ko ? cat.nameKo : cat.name}</strong>
-            <span>{count}{ko ? "종" : " templates"}</span>
+          <a class="cover-card" href={`${prefix}/templates/${cat.slug}/`}>
+            <img
+              src={categoryCover[cat.slug]}
+              alt={ko ? `${label} 종이 스퀴시 도안` : `${label} paper squishy templates`}
+              width="800"
+              height="600"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="cover-meta">
+              <strong>{label}</strong>
+              <span>{count}{ko ? "종" : " templates"}</span>
+            </span>
           </a>
         );
       })}
       {ko ? (
-        <a class="category-card" href="/templates/food/">
-          <img src={templateArt("panda", "color")} alt="" width="120" height="120" />
-          <strong>영어 도안 120종</strong>
-          <span>전체 목록</span>
+        <a class="cover-card" href="/templates/food/">
+          <img
+            src="/images/covers/category-cute.webp"
+            alt="영어 도안 120종"
+            width="800"
+            height="600"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="cover-meta">
+            <strong>영어 도안 120종</strong>
+            <span>{templates.length}종</span>
+          </span>
         </a>
       ) : (
         <>
-          <a class="category-card" href="/templates/butter/">
-            <img src={templateArt("strawberry-butter", "color")} alt="" width="120" height="120" />
-            <strong>Butter Collection</strong>
-            <span>10 templates</span>
+          <a class="cover-card" href={BUTTER_COLLECTION_PATH}>
+            <img
+              src="/images/covers/category-butter-collection.webp"
+              alt="Butter Collection paper squishy templates"
+              width="800"
+              height="600"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="cover-meta">
+              <strong>Butter Collection</strong>
+              <span>{butterCount} templates</span>
+            </span>
           </a>
-          <a class="category-card" href="/squishy-coloring-pages/">
-            <img src={templateArt("butter", "coloring")} alt="" width="120" height="120" />
-            <strong>Coloring Pages</strong>
-            <span>B&W PDFs</span>
+          <a class="cover-card" href="/squishy-coloring-pages/">
+            <img
+              src="/images/covers/category-coloring-pages.webp"
+              alt="Paper squishy coloring pages"
+              width="800"
+              height="600"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="cover-meta">
+              <strong>Coloring Pages</strong>
+              <span>{templates.length} templates</span>
+            </span>
           </a>
         </>
       )}
-    </div>
-  </section>
-
-  <section id="popular" aria-labelledby="popular-heading">
-    <h2 class="section-title" id="popular-heading">{ko ? "인기 무료 도안" : "Popular Free Templates"}</h2>
-    <div class="grid grid-related">
-      {popular.map((item) => (
-        <article class="card template-card" style={`--accent:${item.accent}`}>
-          <a class="card-link" href={ko ? `/ko${templatePath(item.slug)}` : templatePath(item.slug)}>
-            <div class="card-art">
-              <img src={templateArt(item.slug, "color")} alt={ko ? `${item.nameKo} 컬러 도안` : `${item.name} paper squishy template`} loading="lazy" />
-            </div>
-            <div class="card-body">
-              <h3>{ko ? item.nameKo : item.name}</h3>
-              <p>{ko ? "컬러 + 흑백 · A4 / Letter · 무료 PDF" : "Color + B&W · A4 / Letter · Free PDF"}</p>
-            </div>
-          </a>
-        </article>
-      ))}
     </div>
   </section>
 
