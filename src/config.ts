@@ -23,7 +23,7 @@ export function gaMeasurementId(): string {
 export function absoluteUrl(path = "/"): string {
   const base =
     import.meta.env.PUBLIC_SITE_URL ||
-    "https://paper-squishy-templates.vercel.app";
+    "https://papersquishytemplates.com";
   const origin = String(base).replace(/\/+$/, "");
   if (!path || path === "/") return `${origin}/`;
   return `${origin}${path.startsWith("/") ? path : `/${path}`}`;

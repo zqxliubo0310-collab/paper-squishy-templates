@@ -1,6 +1,6 @@
 # Paper Squishy Templates
 
-> Paper Squishy Templates (https://paper-squishy-templates.vercel.app/) is a free printable paper-craft site. A paper squishy is two matching paper shapes taped together and lightly stuffed so it can be squeezed. 120 free templates cover food, animals, Christmas, Halloween, fruit, cute charms, and school supplies. Each template has a color page, a coloring page, and A4 and US Letter PDFs. No sign-up. The Christmas Complete Pack adds 20 extra Christmas templates for a one-time $9.99 USD download.
+> Paper Squishy Templates (https://papersquishytemplates.com/) is a free printable paper-craft site. A paper squishy is two matching paper shapes taped together and lightly stuffed so it can be squeezed. 120 free templates cover food, animals, Christmas, Halloween, fruit, cute charms, and school supplies. Each template has a color page, a coloring page, and A4 and US Letter PDFs. No sign-up. The Christmas Complete Pack adds 20 extra Christmas templates for a one-time $9.99 USD download.
 
 Print at 100% / Actual size and turn off Fit to page. Use plain printer paper, not cardstock. Stuff lightly with tissue, cotton, or bits of a clean plastic bag. This is a paper craft, not a foam toy.
 
@@ -8,29 +8,29 @@ Free files are for personal, family, and classroom use. Please do not resell the
 
 ## Main pages
 
-- [Home: free paper squishy templates](https://paper-squishy-templates.vercel.app/)
-- [Food paper squishy templates](https://paper-squishy-templates.vercel.app/templates/food/)
-- [Animal paper squishy templates](https://paper-squishy-templates.vercel.app/templates/animal/)
-- [Christmas paper squishy templates](https://paper-squishy-templates.vercel.app/templates/christmas/)
-- [Halloween paper squishy templates](https://paper-squishy-templates.vercel.app/templates/halloween/)
-- [Fruit paper squishy templates](https://paper-squishy-templates.vercel.app/templates/fruit/)
-- [Cute paper squishy templates](https://paper-squishy-templates.vercel.app/templates/cute/)
-- [School paper squishy templates](https://paper-squishy-templates.vercel.app/templates/school/)
-- [Paper squishy coloring pages](https://paper-squishy-templates.vercel.app/squishy-coloring-pages/)
-- [Paper squishy simulator](https://paper-squishy-templates.vercel.app/paper-squishy-simulator/)
-- [How to make a paper squishy](https://paper-squishy-templates.vercel.app/how-to-make-a-paper-squishy/)
-- [Seedance 2.6 AI paper squishy prompts](https://paper-squishy-templates.vercel.app/ai-paper-squishy/)
-- [Christmas Complete Pack](https://paper-squishy-templates.vercel.app/christmas-pack/)
+- [Home: free paper squishy templates](https://papersquishytemplates.com/)
+- [Food paper squishy templates](https://papersquishytemplates.com/templates/food/)
+- [Animal paper squishy templates](https://papersquishytemplates.com/templates/animal/)
+- [Christmas paper squishy templates](https://papersquishytemplates.com/templates/christmas/)
+- [Halloween paper squishy templates](https://papersquishytemplates.com/templates/halloween/)
+- [Fruit paper squishy templates](https://papersquishytemplates.com/templates/fruit/)
+- [Cute paper squishy templates](https://papersquishytemplates.com/templates/cute/)
+- [School paper squishy templates](https://papersquishytemplates.com/templates/school/)
+- [Paper squishy coloring pages](https://papersquishytemplates.com/squishy-coloring-pages/)
+- [Paper squishy simulator](https://papersquishytemplates.com/paper-squishy-simulator/)
+- [How to make a paper squishy](https://papersquishytemplates.com/how-to-make-a-paper-squishy/)
+- [Seedance 2.6 AI paper squishy prompts](https://papersquishytemplates.com/ai-paper-squishy/)
+- [Christmas Complete Pack](https://papersquishytemplates.com/christmas-pack/)
 
 ## Korean pages
 
-- [한국어 홈](https://paper-squishy-templates.vercel.app/ko/)
-- [음식 도안](https://paper-squishy-templates.vercel.app/ko/templates/food/)
-- [크리스마스 도안](https://paper-squishy-templates.vercel.app/ko/templates/christmas/)
-- [종이 스퀴시 시뮬레이터](https://paper-squishy-templates.vercel.app/ko/paper-squishy-simulator/)
+- [한국어 홈](https://papersquishytemplates.com/ko/)
+- [음식 도안](https://papersquishytemplates.com/ko/templates/food/)
+- [크리스마스 도안](https://papersquishytemplates.com/ko/templates/christmas/)
+- [종이 스퀴시 시뮬레이터](https://papersquishytemplates.com/ko/paper-squishy-simulator/)
 - The full 120-template catalog, including animals, Halloween, fruit, cute, school, and coloring pages, is on the English pages.
 
 ## Optional
 
-- [Terms of use](https://paper-squishy-templates.vercel.app/terms/)
-- [Privacy](https://paper-squishy-templates.vercel.app/privacy/)
+- [Terms of use](https://papersquishytemplates.com/terms/)
+- [Privacy](https://papersquishytemplates.com/privacy/)

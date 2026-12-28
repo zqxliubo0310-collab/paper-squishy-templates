@@ -32,7 +32,7 @@ const config: PaymentConfig = {
   storeId: "STO_TEST",
   downloadSecret: "test-download-secret-32-chars-long!",
   downloadTtlSeconds: 72 * 60 * 60,
-  siteOrigin: "https://paper-squishy-templates.vercel.app",
+  siteOrigin: "https://papersquishytemplates.com",
   packFilename: "christmas-complete-pack.zip",
   blobPackPathname: "paid-packs/christmas-complete-pack.zip",
   merchantId: "MERCH_TEST",
@@ -564,7 +564,7 @@ describe("checkout session", () => {
     if (!result.ok) return;
     assert.match(result.ref, /^psp_[a-f0-9]{64}$/);
     assert.equal(waffo.sessions.length, 1);
-    assert.equal(waffo.sessions[0]?.successUrl, `https://paper-squishy-templates.vercel.app/christmas-pack/thanks/?ref=${result.ref}`);
+    assert.equal(waffo.sessions[0]?.successUrl, `https://papersquishytemplates.com/christmas-pack/thanks/?ref=${result.ref}`);
     assert.equal((await store.getRef(result.ref))?.status, "pending");
   });
 
@@ -744,7 +744,7 @@ describe("multi-product checkout and fulfillment", () => {
     if (!result.ok) return;
     assert.equal(
       waffo.sessions[0]?.successUrl,
-      `https://paper-squishy-templates.vercel.app/all-in-one-bundle/thanks/?ref=${result.ref}`,
+      `https://papersquishytemplates.com/all-in-one-bundle/thanks/?ref=${result.ref}`,
     );
     assert.equal((await store.getRef(result.ref))?.pack, "all-in-one-bundle");
   });
