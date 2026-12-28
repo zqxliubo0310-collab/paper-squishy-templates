@@ -1,0 +1,15 @@
+---
+import { gaMeasurementId } from "../config";
+
+const gaId = gaMeasurementId();
+const gtagConfig = `
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag("js", new Date());
+gtag("config", ${JSON.stringify(gaId)});
+`;
+---
+
+{/* Standard GA4 gtag.js snippet. is:inline keeps Astro from bundling it. */}
+<script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
+<script is:inline set:html={gtagConfig} />
