@@ -19,6 +19,7 @@ interface Props {
   ogImage?: string;
   lang?: SiteLang;
   showKoHint?: boolean;
+  exactTitle?: boolean;
 }
 
 const {
@@ -32,6 +33,7 @@ const {
   ogImage,
   lang: langProp,
   showKoHint = false,
+  exactTitle = false,
 } = Astro.props;
 
 const lang: SiteLang = langProp ?? (isKoreanPath(path) ? "ko" : "en");
@@ -39,7 +41,7 @@ const canonical = absoluteUrl(path);
 // Korean titles stay front-loaded. The English site-name suffix is long enough
 // that Bing truncates the query terms people actually search for.
 const pageTitle =
-  lang === "ko" || title.includes(siteConfig.name)
+  exactTitle || lang === "ko" || title.includes(siteConfig.name)
     ? title
     : `${title} | ${siteConfig.name}`;
 const shareTitle = ogTitle || pageTitle;
@@ -167,6 +169,8 @@ const aiHref = lang === "ko" ? "/ko/ai-paper-squishy/" : "/ai-paper-squishy/";
           </p>
           <p>
             <a href="/templates/food/">Food templates</a>
+            ·
+            <a href="/templates/butter/">Butter templates</a>
             ·
             <a href="/squishy-coloring-pages/">Coloring pages</a>
             ·

@@ -78,6 +78,54 @@ export const foodDesigns = {
       motif: (m) => `${path("M 168 86 Q 176 70 188 86 Q 176 80 168 86 Z", paint(m, "#2F7A58"), 2.6)}${path("M 292 214 Q 300 198 312 214 Q 300 208 292 214 Z", paint(m, "#2F7A58"), 2.6)}`,
     }),
   },
+  "blueberry-butter": {
+    title: "Blueberry Butter", width: 480, height: 300,
+    draw: (mode, side) => butterStick(mode, side, {
+      title: "Blueberry butter", butter: "#D5DCF8", wrapper: "#5B6FBF", band: "#EEF1FF",
+      word: "BLUE",
+      motif: (m) => `${circ(168, 90, 11, paint(m, "#3D4F9F"), 3)}${circ(186, 96, 8, paint(m, "#4A63C4"), 2.6)}${circ(312, 214, 11, paint(m, "#3D4F9F"), 3)}${circ(294, 208, 8, paint(m, "#4A63C4"), 2.6)}`,
+    }),
+  },
+  "gold-butter": {
+    title: "Gold Butter", width: 480, height: 300,
+    draw: (mode, side) => butterStick(mode, side, {
+      title: "Gold butter", butter: "#F8E7A0", wrapper: "#D4A017", band: "#FFF4C4",
+      word: "GOLD",
+      motif: (m) => `${path(starPath(168, 90, 12, 5), paint(m, "#FFF4C2"), 2.6)}${path(starPath(312, 214, 12, 5), paint(m, "#FFF4C2"), 2.6)}`,
+    }),
+  },
+  "honey-butter": {
+    title: "Honey Butter", width: 480, height: 300,
+    draw: (mode, side) => butterStick(mode, side, {
+      title: "Honey butter", butter: "#F8D48A", wrapper: "#E09A2B", band: "#FFF1D0",
+      word: "HONEY",
+      motif: (m) => `${path("M 168 78 L 180 86 L 180 100 L 168 108 L 156 100 L 156 86 Z", paint(m, "#F5C518"), 2.6)}${path("M 312 202 L 324 210 L 324 224 L 312 232 L 300 224 L 300 210 Z", paint(m, "#F5C518"), 2.6)}`,
+    }),
+  },
+  "lavender-butter": {
+    title: "Lavender Butter", width: 480, height: 300,
+    draw: (mode, side) => butterStick(mode, side, {
+      title: "Lavender butter", butter: "#E8D8F4", wrapper: "#B48AD4", band: "#F6EEFC",
+      word: "LILAC",
+      motif: (m) => `${path("M 168 78 Q 176 92 168 108 Q 160 92 168 78 Z", paint(m, "#7A4EA3"), 2.4)}${circ(168, 86, 4, paint(m, "#D7B6F0"), 2)}${path("M 312 202 Q 320 216 312 232 Q 304 216 312 202 Z", paint(m, "#7A4EA3"), 2.4)}${circ(312, 210, 4, paint(m, "#D7B6F0"), 2)}`,
+    }),
+  },
+  "peach-butter": {
+    title: "Peach Butter", width: 480, height: 300,
+    draw: (mode, side) => butterStick(mode, side, {
+      title: "Peach butter", butter: "#F8D8C4", wrapper: "#F0A07A", band: "#FFF0E8",
+      word: "PEACH",
+      motif: (m) => `${path("M 168 96 C 154 90 154 74 168 72 C 182 74 182 90 168 96 Z", paint(m, "#F08A62"), 2.8)}${path("M 160 74 Q 168 64 176 74 Q 168 70 160 74 Z", paint(m, "#3E9A68"), 2.2)}${path("M 312 220 C 298 214 298 198 312 196 C 326 198 326 214 312 220 Z", paint(m, "#F08A62"), 2.8)}${path("M 304 198 Q 312 188 320 198 Q 312 194 304 198 Z", paint(m, "#3E9A68"), 2.2)}`,
+    }),
+  },
+  "garlic-herb-butter": {
+    title: "Garlic Herb Butter", width: 480, height: 300,
+    draw: (mode, side) => butterStick(mode, side, {
+      title: "Garlic herb butter", butter: "#F4F0D0", wrapper: "#C5D48A", band: "#F4FBE0",
+      word: "HERB",
+      motif: (m) => `${path("M 160 96 Q 168 74 176 96 Q 168 88 160 96 Z", paint(m, "#3E9A68"), 2.4)}${path("M 176 100 Q 188 82 192 104 Q 182 94 176 100 Z", paint(m, "#2F7A58"), 2.4)}${path("M 292 220 Q 300 198 308 220 Q 300 212 292 220 Z", paint(m, "#3E9A68"), 2.4)}${path("M 308 224 Q 320 206 324 228 Q 314 218 308 224 Z", paint(m, "#2F7A58"), 2.4)}`,
+    }),
+  },
   "banana-milk": {
     title: "Banana Milk", width: 360, height: 500,
     draw: (mode, side) => milkCarton(mode, side, {

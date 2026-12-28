@@ -4,7 +4,7 @@ import { newDesigns } from "./artwork-new.mjs";
 
 const missing = extraCatalog.filter(([slug]) => !newDesigns[slug]).map(([slug]) => slug);
 const extra = Object.keys(newDesigns).filter((slug) => !extraCatalog.some(([s]) => s === slug));
-if (missing.length || extra.length || extraCatalog.length !== 110) {
+if (missing.length || extra.length || extraCatalog.length !== 116) {
   console.error({ missing, extra, count: extraCatalog.length });
   process.exit(1);
 }
