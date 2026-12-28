@@ -36,9 +36,9 @@ The catalog has 120 free templates across food, animals, Christmas, Halloween, f
 npm install
 ```
 
-Optional: copy `.env.example` to `.env` and set `PUBLIC_SITE_URL` to the real site origin. Canonical URLs, the sitemap, and `robots.txt` use this value. The fallback is `https://paper-squishy-templates.vercel.app`.
+Optional: copy `.env.example` to `.env` and set `PUBLIC_SITE_URL` to the real site origin. Canonical URLs, the sitemap, and `robots.txt` use this value. The fallback is `https://papersquishytemplates.com`.
 
-Set `PUBLIC_PAYMENTS_ENABLED=true` at build time when checkout is ready. If it is empty, the pack sales page shows a disabled “Coming soon” button. A custom domain and an email provider are not required.
+Set `PUBLIC_PAYMENTS_ENABLED=true` at build time when checkout is ready. If it is empty, the pack sales page shows a disabled “Coming soon” button. An email provider is not required.
 
 Automatic delivery (Waffo checkout session, webhook, private Blob, in-page signed `/download/` link) is documented in `SETUP-PAYMENTS.md`. The thank-you page does not unlock the pack from the return URL alone. Do not put the paid ZIP in `public/` or `dist/`.
 
@@ -64,7 +64,7 @@ Paid artwork lives in `scripts/paid-artwork.mjs`. `npm run generate:paid` writes
 
 1. Push this project to a Git host, or upload the folder in the Vercel dashboard.
 2. Import the project. The default Astro settings are enough: build command `npm run build`, output directory `dist`.
-3. Set `PUBLIC_SITE_URL` to the `*.vercel.app` URL (or a later custom domain).
+3. Set `PUBLIC_SITE_URL` to `https://papersquishytemplates.com`.
 4. Turn on Vercel Web Analytics in the project. The `@vercel/analytics` component is already in the layout; it is harmless if analytics are not enabled yet.
 
 Do not add accounts, forms, or ads without a separate review.

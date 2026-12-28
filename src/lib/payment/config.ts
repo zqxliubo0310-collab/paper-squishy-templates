@@ -50,7 +50,7 @@ export function parseWaffoMode(value: string | undefined): WaffoMode {
 
 function sharedPaymentFields(env: NodeJS.ProcessEnv) {
   const ttl = Number(env.DOWNLOAD_LINK_TTL_SECONDS ?? DEFAULT_TTL);
-  const origin = (env.PUBLIC_SITE_URL || "https://paper-squishy-templates.vercel.app").replace(/\/+$/, "");
+  const origin = (env.PUBLIC_SITE_URL || "https://papersquishytemplates.com").replace(/\/+$/, "");
   return {
     webhookPublicKey: (env.WAFFO_WEBHOOK_PUBLIC_KEY ?? "").trim(),
     expectedCurrency: "USD" as const,
