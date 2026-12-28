@@ -94,8 +94,17 @@ This is a paper craft, not a foam toy. Grown-ups should help with scissors, and 
 `;
 }
 
+const BUNDLE_EXCLUDED_SLUGS = new Set([
+  "blueberry-butter",
+  "gold-butter",
+  "honey-butter",
+  "lavender-butter",
+  "peach-butter",
+  "garlic-herb-butter",
+]);
+
 export async function collectBundleZipEntries(root = repoRoot()): Promise<ZipEntry[]> {
-  const catalog = await readCatalogEntries(root);
+  const catalog = (await readCatalogEntries(root)).filter((item) => !BUNDLE_EXCLUDED_SLUGS.has(item.slug));
   if (catalog.length !== 120) {
     throw new Error(`expected 120 templates, found ${catalog.length}`);
   }

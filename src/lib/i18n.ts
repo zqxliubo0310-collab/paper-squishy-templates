@@ -86,6 +86,7 @@ export function isKoreanPath(path: string): boolean {
 export const indexedPathsEn = [
   "/",
   ...templateCategories.map((item) => `/templates/${item.slug}/`),
+  "/templates/butter/",
   "/christmas-pack/",
   "/all-in-one-bundle/",
   "/how-to-make-a-paper-squishy/",

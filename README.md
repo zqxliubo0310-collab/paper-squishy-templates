@@ -8,6 +8,7 @@ The catalog has 120 free templates across food, animals, Christmas, Halloween, f
 
 - `/` — home
 - `/templates/food/` — food template list
+- `/templates/butter/` — butter collection hub
 - `/templates/food/butter/`
 - `/templates/food/strawberry-milk/`
 - `/templates/food/toast-bread/`

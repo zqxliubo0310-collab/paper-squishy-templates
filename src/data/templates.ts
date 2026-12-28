@@ -244,6 +244,44 @@ export function templatesInCategory(category: string): Template[] {
   return templates.filter((item) => item.category === category);
 }
 
+/** Food butter sticks shown on the /templates/butter/ collection hub. */
+export const BUTTER_COLLECTION_SLUGS = [
+  "butter",
+  "strawberry-butter",
+  "matcha-butter",
+  "chocolate-butter",
+  "blueberry-butter",
+  "gold-butter",
+  "honey-butter",
+  "lavender-butter",
+  "peach-butter",
+  "garlic-herb-butter",
+] as const;
+
+/** New butter variants added after the original 120-template catalog. */
+export const BUTTER_COLLECTION_NEW_SLUGS = [
+  "blueberry-butter",
+  "gold-butter",
+  "honey-butter",
+  "lavender-butter",
+  "peach-butter",
+  "garlic-herb-butter",
+] as const;
+
+export const BUTTER_COLLECTION_PATH = "/templates/butter/";
+
+export function isButterCollectionSlug(slug: string): boolean {
+  return (BUTTER_COLLECTION_SLUGS as readonly string[]).includes(slug);
+}
+
+export function butterCollectionTemplates(): Template[] {
+  return BUTTER_COLLECTION_SLUGS.map((slug) => getTemplate(slug)!).filter(Boolean);
+}
+
+export function relatedButterTemplates(slug: string): Template[] {
+  return butterCollectionTemplates().filter((item) => item.slug !== slug);
+}
+
 /** Korean template pages that were already live before the 120-template expansion. */
 export const KOREAN_TEMPLATE_SLUGS = [
   "butter",
@@ -281,6 +319,7 @@ export const categoryPath = (category: string) => `/templates/${category}/`;
 
 const WIDE_ART = new Set([
   "butter", "christmas-butter", "strawberry-butter", "chocolate-butter", "matcha-butter",
+  "blueberry-butter", "gold-butter", "honey-butter", "lavender-butter", "peach-butter", "garlic-herb-butter",
   "eraser", "ruler", "school-bus",
 ]);
 const MID_ART = new Set([

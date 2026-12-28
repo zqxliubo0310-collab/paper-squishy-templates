@@ -1,0 +1,90 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import TemplateCard from "../../../components/TemplateCard.astro";
+import CraftSteps from "../../../components/CraftSteps.astro";
+import FaqList from "../../../components/FaqList.astro";
+import BundleUpsell from "../../../components/BundleUpsell.astro";
+import { butterCollectionTemplates, BUTTER_COLLECTION_PATH } from "../../../data/templates";
+import { absoluteUrl } from "../../../config";
+
+const items = butterCollectionTemplates();
+const count = items.length;
+const title = `${count} Free Butter Paper Squishy Templates (PDF · No Sign-Up)`;
+const description = `Download ${count} free printable butter paper squishy templates, including Classic Butter, Strawberry Butter, Matcha, Chocolate, Blueberry, and Gold. Color + coloring PDFs in A4 & US Letter sizes!`;
+const faqs = [
+  {
+    q: "Are these butter paper squishy templates free?",
+    a: `Yes. All ${count} butter squishy templates are free to download and print, with no sign-up. Each PDF has a color page and a coloring page.`,
+  },
+  {
+    q: "Do the butter squishy PDFs include A4 and US Letter?",
+    a: "Yes. Each butter template has a two-page PDF for A4 and another for US Letter. Print at 100% / Actual size.",
+  },
+  {
+    q: "Which butter squishy should I make first?",
+    a: "Start with Classic Butter. It is a rounded rectangle with almost nothing to steer around. Strawberry butter paper squishy and the other flavors use the same easy cut.",
+  },
+];
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: title,
+    description,
+    url: absoluteUrl(BUTTER_COLLECTION_PATH),
+    isPartOf: { "@type": "WebSite", name: "Paper Squishy Templates", url: absoluteUrl("/") },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Butter paper squishy templates",
+    numberOfItems: count,
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      url: absoluteUrl(`/templates/food/${item.slug}/`),
+    })),
+  },
+];
+---
+<BaseLayout title={title} description={description} path={BUTTER_COLLECTION_PATH} lang="en"
+  jsonLd={jsonLd} ogImage="/images/previews/butter.png">
+  <p class="crumb">
+    <a href="/">Home</a> ›
+    <a href="/templates/food/">Food</a> ›
+    <span aria-current="page">Butter</span>
+  </p>
+  <h1>Butter Paper Squishy Templates</h1>
+  <p class="lede">
+    Print {count} free butter squishy templates, from classic yellow butter to strawberry butter paper squishy, matcha, chocolate, blueberry, gold, honey, lavender, peach, and garlic herb. Each PDF has color + coloring pages in A4 and US Letter. No sign-up.
+  </p>
+
+  <div class="grid grid-templates">
+    {items.map((item) => <TemplateCard item={item} lang="en" />)}
+  </div>
+
+  <section class="section">
+    <h2 class="section-title">How they all go together</h2>
+    <p class="section-intro">
+      Every butter stick is the same rounded rectangle. Each template page lists the finished size and the one stuffing tip that keeps the long edges from peeling.
+    </p>
+    <CraftSteps lang="en" />
+    <p class="pack-link"><a href="/how-to-make-a-paper-squishy/">Full guide →</a></p>
+  </section>
+
+  <section class="faq section">
+    <h2>Questions</h2>
+    <FaqList faqs={faqs} />
+  </section>
+
+  <p class="pack-link">
+    <a href="/templates/food/">See all food paper squishy templates →</a>
+    ·
+    <a href="/squishy-coloring-pages/butter/">Butter coloring page →</a>
+    ·
+    <a href="/paper-squishy-simulator/">Try the paper squishy simulator →</a>
+  </p>
+
+  <BundleUpsell lang="en" />
+</BaseLayout>

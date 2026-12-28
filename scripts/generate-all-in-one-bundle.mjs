@@ -149,8 +149,17 @@ function buildStoreZip(entries) {
   return Buffer.concat([...locals, centralDir, end]);
 }
 
+const BUNDLE_EXCLUDED_SLUGS = new Set([
+  "blueberry-butter",
+  "gold-butter",
+  "honey-butter",
+  "lavender-butter",
+  "peach-butter",
+  "garlic-herb-butter",
+]);
+
 async function main() {
-  const catalog = await readCatalog();
+  const catalog = (await readCatalog()).filter((item) => !BUNDLE_EXCLUDED_SLUGS.has(item.slug));
   if (catalog.length !== 120) {
     throw new Error(`expected 120 templates, found ${catalog.length}`);
   }

@@ -89,11 +89,18 @@ const jsonLd = [
           <span>전체 목록</span>
         </a>
       ) : (
-        <a class="category-card" href="/squishy-coloring-pages/">
-          <img src={templateArt("butter", "coloring")} alt="" width="120" height="120" />
-          <strong>Coloring Pages</strong>
-          <span>B&W PDFs</span>
-        </a>
+        <>
+          <a class="category-card" href="/templates/butter/">
+            <img src={templateArt("strawberry-butter", "color")} alt="" width="120" height="120" />
+            <strong>Butter Collection</strong>
+            <span>10 templates</span>
+          </a>
+          <a class="category-card" href="/squishy-coloring-pages/">
+            <img src={templateArt("butter", "coloring")} alt="" width="120" height="120" />
+            <strong>Coloring Pages</strong>
+            <span>B&W PDFs</span>
+          </a>
+        </>
       )}
     </div>
   </section>

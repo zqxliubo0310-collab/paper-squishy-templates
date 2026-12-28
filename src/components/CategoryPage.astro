@@ -19,10 +19,14 @@ const isFood = category === "food";
 const isChristmas = category === "christmas";
 const title = ko
   ? `${cat.nameKo} 종이 스퀴시 도안 ${count}종 · 무료 A4 PDF`
-  : `${cat.name} Paper Squishy Templates (${count} Free Printable PDFs)`;
+  : isFood
+    ? "25 Free Printable Food Paper Squishy Templates (PDF · No Sign-Up)"
+    : `${cat.name} Paper Squishy Templates (${count} Free Printable PDFs)`;
 const description = ko
   ? `${cat.blurbKo} ${cat.nameKo} 종이 스퀴시 도안 ${count}종을 A4·US Letter PDF로 바로 받으세요. 컬러와 색칠용이 한 파일에 들어 있고 가입은 필요 없습니다.`
-  : `${cat.blurb} ${count} free ${cat.keyword}, each with a color page and a coloring page in A4 and US Letter. Print at home, no signup.`;
+  : isFood
+    ? "Download 25 free printable kawaii food paper squishy templates (Butter, Boba Tea, Strawberry Milk, Toast & more). Color + coloring PDFs in A4 & US Letter sizes!"
+    : `${cat.blurb} ${count} free ${cat.keyword}, each with a color page and a coloring page in A4 and US Letter. Print at home, no signup.`;
 const faqs = [
   {
     q: ko ? `${cat.nameKo} 도안은 무료인가요?` : `Are these ${cat.name.toLowerCase()} paper squishy templates free?`,
@@ -45,6 +49,7 @@ const faqs = [
 ];
 ---
 <BaseLayout title={title} description={description} path={`${prefix}/templates/${category}/`} lang={lang}
+  exactTitle={!ko && isFood}
   ogImage={`/images/previews/${items[0]?.slug ?? "butter"}.png`}>
   <p class="crumb">
     <a href={ko ? "/ko/" : "/"}>{ko ? "홈" : "Home"}</a> ›
@@ -77,6 +82,12 @@ const faqs = [
     <h2>{ko ? "자주 묻는 질문" : "Questions"}</h2>
     <FaqList faqs={faqs} />
   </section>
+
+  {isFood && !ko && (
+    <p class="pack-link">
+      <a href="/templates/butter/">See all butter squishy templates →</a>
+    </p>
+  )}
 
   <p class="pack-link">
     {ko
