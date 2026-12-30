@@ -1,9 +1,9 @@
 import { parseWaffoMode, paymentsEnabled, type WaffoMode } from "../payment/config";
 
 export const DEFAULT_APIMART_BASE_URL = "https://api.apimart.ai/v1";
-export const DEFAULT_APIMART_IMAGE_MODEL = "seedream-5-0-flash";
+export const DEFAULT_APIMART_IMAGE_MODEL = "z-image-turbo";
 export const DEFAULT_APIMART_VISION_MODEL = "gemini-3.1-flash-lite-image";
-export const DEFAULT_IMAGE_COST_USD = 0.0144;
+export const DEFAULT_IMAGE_COST_USD = 0.01;
 export const DEFAULT_TRIAL_DAILY_BUDGET_USD = 2;
 export const DEFAULT_TOTAL_DAILY_BUDGET_USD = 10;
 

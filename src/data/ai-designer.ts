@@ -26,10 +26,10 @@ export const AI_EXAMPLE_PROMPT =
   "a cute boba milk tea cat wearing a tiny Christmas hat, smiling";
 
 export const AI_PROMPT_TEMPLATE =
-  "Kawaii flat illustration of {input}, for a printable paper squishy. Single subject, centered, front view, simple rounded silhouette that is easy to cut with scissors, thick clean black outline, flat bright colors, pure white background, no text, no shadow, no background objects.";
+  "Kawaii flat illustration of {input}, for a printable paper squishy template. Single subject, centered, front view, simple rounded silhouette that is easy to cut with scissors, thick clean black outline, flat solid bright colors, no gradients, no 3D shading, no drop shadow, no cast shadow, no sticker border, no white sticker outline, pure white background, no text, no background objects.";
 
 export const AI_PHOTO_PROMPT_PREFIX =
-  "Redraw the main subject of the reference photo as a printable paper squishy illustration. Keep the subject's main shape and colors. Do not copy the photo background, names, or any text. ";
+  "Redraw the main subject as a printable paper squishy illustration. Keep the subject's main shape and colors. Do not copy any photo background, names, or text. ";
 
 export const SEEDANCE_FOOTER_HREF = "https://seedance-26-video-gpdc.vercel.app/";
 
