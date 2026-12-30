@@ -1,7 +1,6 @@
 ---
 import CopyPrompt from "./CopyPrompt.astro";
 import {
-  SEEDANCE_HOME,
   SEEDANCE_MODEL,
   featuredSeedancePrompt,
   seedancePreviewSrc,
@@ -24,8 +23,8 @@ const name = ko ? item.nameKo : item.name;
   </h2>
   <p>
     {ko
-      ? "아래 그림은 인쇄용 종이 도안입니다. Seedance 2.6이 그린 그림이 아니에요. 완성한 스퀴시를 찍거나 도안을 참고해, seedance-2.6으로 누르기 영상을 만들 때 쓰는 예시 프롬프트입니다."
-      : "The drawing below is the printable paper template, not a Seedance 2.6 render. Copy the example prompt, then use seedance-2.6 to turn a photo of the finished squishy into a squeeze clip."}
+      ? "아래 그림은 인쇄용 종이 도안입니다. Seedance 2.6이 그린 그림이 아니에요. 같은 사이트의 AI 종이 스퀴시 페이지에서 seedance-2.6 생성기와 예시 프롬프트를 바로 쓸 수 있습니다."
+      : "The drawing below is the printable paper template, not a Seedance 2.6 render. Open the in-page seedance-2.6 generator and example prompts on this site, then paste a prompt and generate without leaving."}
   </p>
   <div class="seedance-callout-grid">
     <figure class="seedance-ref">
@@ -41,15 +40,13 @@ const name = ko ? item.nameKo : item.name;
       <pre id={promptId} class="prompt-text">{featuredSeedancePrompt.prompt}</pre>
       <div class="btn-row">
         <CopyPrompt promptId={promptId} lang={lang} />
-        <a class="btn btn-primary" href={SEEDANCE_HOME} target="_blank" rel="noopener" data-analytics="seedance_try_click">
-          {ko ? "Seedance 2.6로 만들기" : "Try with Seedance 2.6"}
+        <a class="btn btn-primary" href={guideHref} data-analytics="seedance_try_click">
+          {ko ? "이 사이트에서 생성하기" : "Generate on this site"}
         </a>
       </div>
     </div>
   </div>
   <p class="pack-link">
-    <a href={guideHref}>{ko ? "예시 프롬프트 5개 모두 보기 →" : "See all 5 example prompts →"}</a>
-    ·
-    <a href={SEEDANCE_HOME} target="_blank" rel="noopener">{ko ? "Seedance 2.6 영상 생성기" : "Seedance 2.6 Video Generator"}</a>
+    <a href={guideHref}>{ko ? "페이지 안 생성기와 예시 프롬프트 5개 보기 →" : "Open the in-page generator and all 5 example prompts →"}</a>
   </p>
 </aside>

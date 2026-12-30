@@ -3,6 +3,7 @@ import type { SiteLang } from "../lib/i18n";
 
 export const SEEDANCE_MODEL = "seedance-2.6";
 export const SEEDANCE_HOME = "https://seedance-26-video-gpdc.vercel.app/";
+export const SEEDANCE_GENERATOR = "https://seedance-26-video-gpdc.vercel.app/#generator";
 export const SEEDANCE_PROMPTS = "https://seedance-26-video-gpdc.vercel.app/seedance-2-6-prompts/";
 
 export type SeedancePrompt = {
