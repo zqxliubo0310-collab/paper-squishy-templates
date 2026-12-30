@@ -76,9 +76,9 @@ describe("prompt wrapping and local moderation", () => {
     const wrapped = wrapGenerationPrompt("strawberry bunny");
     assert.match(wrapped, /strawberry bunny/);
     assert.match(wrapped, /printable paper squishy/);
-    assert.match(wrapped, /pure white background/);
+    assert.match(wrapped, /Pure white background/);
     assert.match(wrapped, /no 3D shading/);
-    assert.match(wrapped, /no sticker border/);
+    assert.match(wrapped, /no white sticker border/);
     assert.ok(wrapped.length <= 800);
   });
 

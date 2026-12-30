@@ -26,7 +26,7 @@ export const AI_EXAMPLE_PROMPT =
   "a cute boba milk tea cat wearing a tiny Christmas hat, smiling";
 
 export const AI_PROMPT_TEMPLATE =
-  "Kawaii flat illustration of {input}, for a printable paper squishy template. Single subject, centered, front view, simple rounded silhouette that is easy to cut with scissors, thick clean black outline, flat solid bright colors, no gradients, no 3D shading, no drop shadow, no cast shadow, no sticker border, no white sticker outline, pure white background, no text, no background objects.";
+  "Flat 2D printable paper squishy template of {input}. One centered front-view subject only. Simple rounded silhouette that is easy to cut with scissors. Thick clean black outline that is the cut line. Flat solid colors with no gradients and no glossy highlights. Pure white background. No sticker, no white sticker border, no die-cut margin, no drop shadow, no cast shadow, no 3D shading, no text, no background objects.";
 
 export const AI_PHOTO_PROMPT_PREFIX =
   "Redraw the main subject as a printable paper squishy illustration. Keep the subject's main shape and colors. Do not copy any photo background, names, or text. ";
