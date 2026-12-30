@@ -10,13 +10,15 @@
     "generate:paid": "node scripts/generate-paid-pack.mjs",
     "generate:bundle": "node scripts/generate-all-in-one-bundle.mjs",
     "build": "node scripts/generate-all-in-one-bundle.mjs && astro build",
-    "test": "tsx --test src/lib/payment/*.test.ts src/lib/geo-homepage-redirect.test.ts src/lib/squishy-maker-model.test.ts src/lib/i18n.test.ts"
+    "test": "tsx --test src/lib/payment/*.test.ts src/lib/geo-homepage-redirect.test.ts src/lib/squishy-maker-model.test.ts src/lib/i18n.test.ts src/lib/ai/*.test.ts"
   },
   "dependencies": {
     "@astrojs/vercel": "^9.0.5",
     "@vercel/analytics": "^1.5.0",
     "@vercel/blob": "^2.9.0",
-    "astro": "^5.16.0"
+    "astro": "^5.16.0",
+    "pdf-lib": "^1.17.1",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
     "puppeteer-core": "^24.26.0",

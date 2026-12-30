@@ -5,8 +5,8 @@ import { counterpartPath, hasKoreanCounterpart, hreflangLinks, isKoreanPath, lan
 import DownloadPrompt from "../components/DownloadPrompt.astro";
 import AnalyticsEvents from "../components/AnalyticsEvents.astro";
 import GoogleAnalytics from "../components/GoogleAnalytics.astro";
-import { BUNDLE_PRICE_USD } from "../data/all-in-one-bundle";
 import { isMakerPath, makerPath } from "../lib/squishy-maker-model";
+import { pricingPath } from "../data/ai-designer";
 import "../styles/global.css";
 
 interface Props {
@@ -59,9 +59,9 @@ const alts = hreflangLinks(path);
 const homeHref = lang === "ko" ? "/ko/" : "/";
 const coloringHref = lang === "ko" ? "/squishy-coloring-pages/" : "/squishy-coloring-pages/";
 const makerHref = makerPath(lang);
-const packHref = "/all-in-one-bundle/";
 const howToHref = lang === "ko" ? "/ko/how-to-make-a-paper-squishy/" : "/how-to-make-a-paper-squishy/";
 const aiHref = lang === "ko" ? "/ko/ai-paper-squishy/" : "/ai-paper-squishy/";
+const pricingHref = pricingPath(lang);
 ---
 
 <!doctype html>
@@ -100,19 +100,19 @@ const aiHref = lang === "ko" ? "/ko/ai-paper-squishy/" : "/ai-paper-squishy/";
       <nav class="nav" aria-label={lang === "ko" ? "주요 메뉴" : "Primary"}>
         {lang === "ko" ? (
           <>
-            <a class="nav-pack" href={packHref} aria-current={current.startsWith("/all-in-one-bundle") ? "page" : undefined}>120종 번들 (${BUNDLE_PRICE_USD})</a>
             <a href={makerHref} aria-current={isMakerPath(current) ? "page" : undefined}>스퀴시 메이커</a>
             <a href={coloringHref}>영어 색칠 도안</a>
             <a href={howToHref} aria-current={current.includes("/how-to-make-a-paper-squishy") ? "page" : undefined}>만드는 방법</a>
-            <a href={aiHref} aria-current={current.includes("/ai-paper-squishy") ? "page" : undefined}>Seedance 2.6</a>
+            <a href={aiHref} aria-current={current.includes("/ai-paper-squishy") ? "page" : undefined}>AI 도안 만들기</a>
+            <a href={pricingHref} aria-current={current.includes("/pricing") ? "page" : undefined}>가격</a>
           </>
         ) : (
           <>
-            <a class="nav-pack" href={packHref} aria-current={current.startsWith("/all-in-one-bundle") ? "page" : undefined}>All-in-One Bundle (${BUNDLE_PRICE_USD})</a>
             <a href={makerHref} aria-current={isMakerPath(current) ? "page" : undefined}>Squishy Maker</a>
             <a href={coloringHref} aria-current={current.startsWith("/squishy-coloring-pages") ? "page" : undefined}>Coloring</a>
             <a href={howToHref} aria-current={current.startsWith("/how-to-make-a-paper-squishy") ? "page" : undefined}>How to make</a>
-            <a href={aiHref} aria-current={current.startsWith("/ai-paper-squishy") ? "page" : undefined}>Seedance 2.6</a>
+            <a href={aiHref} aria-current={current.startsWith("/ai-paper-squishy") ? "page" : undefined}>AI Designer</a>
+            <a href={pricingHref} aria-current={current.startsWith("/pricing") ? "page" : undefined}>Pricing</a>
           </>
         )}
         <a class="lang-switch" href={switchHref} lang={lang === "ko" ? "en" : "ko"}>
@@ -146,7 +146,9 @@ const aiHref = lang === "ko" ? "/ko/ai-paper-squishy/" : "/ai-paper-squishy/";
             ·
             <a href="/ko/squishy-maker/">스퀴시 메이커</a>
             ·
-            <a href="/ko/ai-paper-squishy/">Seedance 2.6 AI 종이 스퀴시</a>
+            <a href="/ko/ai-paper-squishy/">AI 도안 만들기</a>
+            ·
+            <a href="/ko/pricing/">가격</a>
             ·
             <a href="/ko/templates/christmas/">크리스마스 도안</a>
             ·
@@ -175,7 +177,9 @@ const aiHref = lang === "ko" ? "/ko/ai-paper-squishy/" : "/ai-paper-squishy/";
             ·
             <a href="/squishy-maker/">Squishy Maker</a>
             ·
-            <a href="/ai-paper-squishy/">Seedance 2.6 AI paper squishy</a>
+            <a href="/ai-paper-squishy/">AI Designer</a>
+            ·
+            <a href="/pricing/">Pricing</a>
             ·
             <a href="/templates/christmas/">Christmas templates</a>
             ·

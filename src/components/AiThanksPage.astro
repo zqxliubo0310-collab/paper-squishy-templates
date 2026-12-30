@@ -1,0 +1,52 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { aiDesignerPath, aiThanksPath } from "../data/ai-designer";
+import type { SiteLang } from "../lib/i18n";
+
+interface Props { lang: SiteLang; }
+const { lang } = Astro.props;
+const ko = lang === "ko";
+const ref = (Astro.url.searchParams.get("ref") ?? "").trim();
+const path = aiThanksPath(lang);
+---
+<BaseLayout
+  title={ko ? "결제 확인" : "Thank you"}
+  description={ko ? "결제가 확인되면 AI 횟수가 추가됩니다." : "AI credits are added after the server verifies payment."}
+  path={path}
+  lang={lang}
+  noindex={true}
+>
+  <h1>{ko ? "결제 확인" : "Thank you"}</h1>
+  <p class="lede">
+    {ko
+      ? "결제가 확인되면 이 브라우저에 AI 횟수가 추가됩니다. 주소만으로는 횟수가 들어가지 않습니다."
+      : "If payment went through, credits appear here after the server verifies the order. The return URL alone does not add credits."}
+  </p>
+  <p id="ai-pay-status" data-ref={ref}>{ref ? (ko ? "결제를 확인하는 중…" : "Checking payment…") : (ko ? "주문 정보가 없습니다." : "No checkout reference was found.")}</p>
+  <p><a href={aiDesignerPath(lang)}>{ko ? "AI 도안 만들기로 돌아가기" : "Back to AI Designer"}</a></p>
+</BaseLayout>
+
+<script>
+  const el = document.getElementById("ai-pay-status");
+  const ref = el?.dataset.ref || "";
+  const ko = document.documentElement.lang === "ko";
+  async function poll(left) {
+    if (!el || !ref) return;
+    const response = await fetch(`/api/ai/purchase-status/?ref=${encodeURIComponent(ref)}`);
+    const data = await response.json();
+    if (data.status === "paid") {
+      el.textContent = ko
+        ? `결제가 확인되었습니다. ${data.creditsAdded}회가 추가되었습니다. 주문번호: ${data.orderId || ""}`
+        : `Payment confirmed. ${data.creditsAdded} credits added. Order id: ${data.orderId || ""}`;
+      return;
+    }
+    if (left <= 0) {
+      el.textContent = ko
+        ? "아직 확인되지 않았습니다. 잠시 후 새로고침하거나 가격 페이지에서 주문번호와 이메일로 되찾으세요."
+        : "Payment is not confirmed yet. Refresh in a moment, or restore credits on the Pricing page with your order id and email.";
+      return;
+    }
+    setTimeout(() => poll(left - 1), 2000);
+  }
+  poll(15);
+</script>

@@ -11,7 +11,7 @@ export default defineConfig({
   output: "static",
   adapter: vercel({
     includeFiles: ["./.generated/paper-squishy-120-all-in-one-bundle.zip"],
-    maxDuration: 30,
+    maxDuration: 60,
   }),
   // Trust Vercel forwarded hosts so Preview alias form POSTs pass Astro's
   // same-origin check. Without this, Buy on the branch alias returns 403.

@@ -21,8 +21,9 @@ The catalog has 120 free templates across food, animals, Christmas, Halloween, f
 - `/templates/christmas/candy-cane/`
 - `/templates/christmas/christmas-butter/`
 - `/how-to-make-a-paper-squishy/`
-- `/ai-paper-squishy/` — Seedance 2.6 prompt guide for paper-squishy clips
-- `/ko/ai-paper-squishy/` — Korean Seedance 2.6 prompt guide
+- `/ai-paper-squishy/` — AI Paper Squishy Designer
+- `/ko/ai-paper-squishy/` — Korean AI Paper Squishy Designer
+- `/pricing/` and `/ko/pricing/` — free templates, the $3.99 bundle, and AI credit packs
 - `/squishy-maker/` — Squishy Maker (DIY customize, squish, print)
 - `/paper-squishy-simulator/` — same Squishy Maker experience; kept for existing links
 - `/ko/squishy-maker/` — Korean Squishy Maker
