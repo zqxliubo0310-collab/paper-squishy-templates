@@ -156,6 +156,11 @@ const related = isButterCollection
           <div><dt>{ko ? "오리기 난이도" : "Cutting"}</dt><dd>{ko ? item.difficultyKo : item.difficulty}</dd></div>
           <div><dt>{ko ? "준비물" : "You need"}</dt><dd>{ko ? "복사용지 · 투명 테이프 · 솜이나 비닐" : "Printer paper, clear tape, soft stuffing"}</dd></div>
         </dl>
+        <p class="ai-template-cta">
+          <a href={ko ? "/ko/ai-paper-squishy/" : "/ai-paper-squishy/"}>
+            {ko ? "나만의 도안을 원하시나요? AI로 만들어 보세요." : "Want your own design? Make one with AI"}
+          </a>
+        </p>
       </div>
       <BundleUpsell lang={lang} />
     </div>

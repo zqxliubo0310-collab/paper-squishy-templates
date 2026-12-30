@@ -1,0 +1,289 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import {
+  AI_EXAMPLE_PROMPT,
+  SEEDANCE_FOOTER_HREF,
+  aiDesignerPath,
+  pricingPath,
+} from "../data/ai-designer";
+import { absoluteUrl } from "../config";
+import type { SiteLang } from "../lib/i18n";
+
+interface Props { lang: SiteLang; }
+const { lang } = Astro.props;
+const ko = lang === "ko";
+const path = aiDesignerPath(lang);
+const pricingHref = pricingPath(lang);
+const title = ko
+  ? "AI 종이 스퀴시 도안 만들기 | 인쇄용 PDF"
+  : "AI Paper Squishy Designer | Printable PDF";
+const description = ko
+  ? "아이디어를 적거나 반려동물, 간식, 아이 그림 사진을 올리면 컬러 페이지와 색칠 페이지가 있는 인쇄용 종이 스퀴시 도안을 만들어 드립니다."
+  : "Type an idea or upload a photo of your pet, a snack, or your child's drawing. Get a printable paper squishy template with a color page and a coloring page.";
+
+const chips = ko
+  ? [
+      { label: "딸기 토끼", prompt: "딸기 토끼" },
+      { label: "잠든 판다 도넛", prompt: "잠든 판다 도넛" },
+      { label: "무지개 구름", prompt: "무지개 구름" },
+      { label: "쿠키가 된 우리 강아지", prompt: "쿠키 모양의 강아지" },
+    ]
+  : [
+      { label: "Strawberry bunny", prompt: "Strawberry bunny" },
+      { label: "Sleepy panda donut", prompt: "Sleepy panda donut" },
+      { label: "Rainbow cloud", prompt: "Rainbow cloud" },
+      { label: "My dog as a cookie", prompt: "My dog as a cookie" },
+    ];
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: title,
+    description,
+    url: absoluteUrl(path),
+    applicationCategory: "DesignApplication",
+    operatingSystem: "Any",
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+    },
+  },
+];
+---
+<BaseLayout
+  title={title}
+  description={description}
+  path={path}
+  lang={lang}
+  jsonLd={jsonLd}
+  ogTitle={title}
+  ogDescription={description}
+  exactTitle={true}
+>
+  <p class="crumb">
+    <a href={ko ? "/ko/" : "/"}>{ko ? "홈" : "Home"}</a> ›
+    <span aria-current="page">{ko ? "AI 도안 만들기" : "AI Designer"}</span>
+  </p>
+
+  <p class="ai-new-badge">{ko ? "새로움 · 나만의 도안 만들기" : "New · Make your own design"}</p>
+  <h1>{ko ? "AI 종이 스퀴시 도안 만들기" : "AI Paper Squishy Designer"}</h1>
+  <p class="lede">
+    {ko
+      ? "아이디어를 적거나 반려동물, 간식, 아이 그림 사진을 올려 주세요. 컬러 페이지와 색칠 페이지가 있는 인쇄용 종이 스퀴시 도안을 만들어 드립니다."
+      : "Type an idea or upload a photo of your pet, a snack, or your child's drawing. Get a printable paper squishy template with a color page and a coloring page."}
+  </p>
+
+  <section class="ai-designer-card" aria-labelledby="ai-designer-form-heading">
+    <h2 id="ai-designer-form-heading" class="visually-hidden">{ko ? "도안 만들기" : "Make a template"}</h2>
+    <div class="ai-tabs" role="tablist">
+      <button type="button" class="ai-tab is-active" role="tab" aria-selected="true" data-mode="text">
+        {ko ? "✏️ 글로 설명하기" : "✏️ Describe it"}
+      </button>
+      <button type="button" class="ai-tab" role="tab" aria-selected="false" data-mode="photo">
+        {ko ? "📷 사진 올리기" : "📷 Upload a photo"}
+      </button>
+    </div>
+
+    <form id="ai-designer-form" data-lang={lang} data-pricing={pricingHref}>
+      <div data-panel="text">
+        <label class="visually-hidden" for="ai-prompt">{ko ? "원하는 도안" : "Describe your design"}</label>
+        <textarea
+          id="ai-prompt"
+          name="prompt"
+          rows="3"
+          maxlength="300"
+          placeholder={ko
+            ? "예: 작은 크리스마스 모자를 쓰고 웃고 있는 귀여운 버블티 고양이"
+            : `Example: ${AI_EXAMPLE_PROMPT}`}
+        ></textarea>
+        <p class="ai-example-line">
+          {ko
+            ? <>예시: <strong>작은 크리스마스 모자를 쓰고 웃고 있는 귀여운 버블티 고양이</strong> · 원하는 것만 말해 주세요. 종이 스퀴시 스타일은 저희가 맞춰 드립니다.</>
+            : <>Example prompt: <strong>{AI_EXAMPLE_PROMPT}</strong> · Just say what you want. We handle the paper squishy style for you.</>}
+        </p>
+        <div class="ai-chips">
+          {chips.map((chip) => (
+            <button type="button" class="ai-chip" data-prompt={chip.prompt}>{chip.label}</button>
+          ))}
+        </div>
+      </div>
+
+      <div data-panel="photo" hidden>
+        <label class="ai-upload">
+          <input id="ai-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" />
+          <span>{ko ? "반려동물, 간식, 물건, 아이 그림을 올려 주세요. 실제 사람 사진은 받지 않습니다." : "Upload a pet, snack, object, or child's drawing. Photos of real people are not accepted."}</span>
+        </label>
+        <img id="ai-photo-preview" alt="" hidden />
+      </div>
+
+      <div class="ai-generate-row">
+        <button class="btn btn-primary" type="submit" id="ai-generate-btn">
+          {ko ? "내 도안 만들기" : "Generate my template"}
+        </button>
+        <p class="ai-generate-meta">
+          {ko ? "첫 1회 무료 · 이후 도안 1개당 1회 · 약 30초" : "1 free try · then 1 credit per design · about 30 seconds"}
+        </p>
+      </div>
+      <p id="ai-status" class="ai-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section id="ai-result" class="ai-result" hidden>
+    <h2>{ko ? "완성된 도안" : "Your printable template"}</h2>
+    <div class="ai-result-art">
+      <figure>
+        <img id="ai-front" alt={ko ? "컬러 앞면" : "Color front"} />
+        <figcaption>{ko ? "앞면" : "Front"}</figcaption>
+      </figure>
+      <figure>
+        <img id="ai-back" alt={ko ? "컬러 뒷면" : "Color back"} />
+        <figcaption>{ko ? "뒷면" : "Back"}</figcaption>
+      </figure>
+      <figure>
+        <img id="ai-outline" alt={ko ? "색칠용 윤곽선" : "Coloring outline"} />
+        <figcaption>{ko ? "색칠용" : "Coloring"}</figcaption>
+      </figure>
+    </div>
+    <p class="btn-row">
+      <a class="btn btn-primary" id="ai-download-main" href="#">{ko ? "PDF 받기" : "Download PDF"}</a>
+      <a class="btn btn-ghost" id="ai-download-other" href="#">{ko ? "다른 용지 PDF" : "Other paper size"}</a>
+    </p>
+    <p class="print-note">
+      {ko
+        ? "실제 크기(100%)로 인쇄하고 「페이지에 맞춤」은 끄세요. 다시 받아도 횟수는 줄지 않습니다."
+        : "Print at 100% / Actual size and turn off Fit to page. Downloading the same PDF again does not use a credit."}
+    </p>
+  </section>
+
+  <p class="ai-seedance-foot">
+    <a href={SEEDANCE_FOOTER_HREF} rel="noopener">{ko ? "Seedance 영상 사이트" : "Seedance video site"}</a>
+  </p>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById("ai-designer-form");
+  const promptEl = document.getElementById("ai-prompt");
+  const photoEl = document.getElementById("ai-photo");
+  const previewEl = document.getElementById("ai-photo-preview");
+  const statusEl = document.getElementById("ai-status");
+  const resultEl = document.getElementById("ai-result");
+  const generateBtn = document.getElementById("ai-generate-btn");
+  const tabs = Array.from(document.querySelectorAll(".ai-tab"));
+  const panels = {
+    text: document.querySelector('[data-panel="text"]'),
+    photo: document.querySelector('[data-panel="photo"]'),
+  };
+  let mode = "text";
+  const lang = form?.dataset.lang === "ko" ? "ko" : "en";
+  const pricing = form?.dataset.pricing || "/pricing/";
+  const copy = lang === "ko"
+    ? {
+        working: "도안을 만드는 중입니다. 잠시만 기다려 주세요…",
+        needPrompt: "원하는 도안을 적어 주세요.",
+        needPhoto: "사진을 올려 주세요.",
+        blocked: "이 내용으로는 도안을 만들 수 없습니다. 다른 설명이나 사진을 사용해 주세요.",
+        person: "실제 사람 사진은 사용할 수 없습니다. 그림이나 반려동물 사진을 올려 주세요.",
+        failed: "도안을 만들지 못했습니다. 사용한 횟수는 돌아갔습니다. 잠시 후 다시 시도해 주세요.",
+        disabled: "지금은 AI 도안 만들기를 잠시 멈췄습니다.",
+      }
+    : {
+        working: "Making your template. This usually takes about 30 seconds…",
+        needPrompt: "Please describe the design you want.",
+        needPhoto: "Please upload a photo.",
+        blocked: "That request cannot be used. Try a different description or photo.",
+        person: "Photos of real people are not accepted. Try a drawing or a pet photo.",
+        failed: "The template could not be made. Your try or credit was restored. Please try again.",
+        disabled: "AI Designer is paused right now.",
+      };
+
+  function setMode(next) {
+    mode = next;
+    tabs.forEach((tab) => {
+      const active = tab.dataset.mode === next;
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    if (panels.text) panels.text.hidden = next !== "text";
+    if (panels.photo) panels.photo.hidden = next !== "photo";
+  }
+
+  tabs.forEach((tab) => tab.addEventListener("click", () => setMode(tab.dataset.mode || "text")));
+  document.querySelectorAll(".ai-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      if (promptEl instanceof HTMLTextAreaElement) promptEl.value = chip.dataset.prompt || "";
+    });
+  });
+  photoEl?.addEventListener("change", () => {
+    const file = photoEl instanceof HTMLInputElement ? photoEl.files?.[0] : null;
+    if (!file || !(previewEl instanceof HTMLImageElement)) return;
+    previewEl.src = URL.createObjectURL(file);
+    previewEl.hidden = false;
+  });
+
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!(generateBtn instanceof HTMLButtonElement) || !(statusEl instanceof HTMLElement)) return;
+    const body = new FormData();
+    if (mode === "photo") {
+      const file = photoEl instanceof HTMLInputElement ? photoEl.files?.[0] : null;
+      if (!file) {
+        statusEl.textContent = copy.needPhoto;
+        return;
+      }
+      body.set("photo", file);
+    } else {
+      const prompt = promptEl instanceof HTMLTextAreaElement ? promptEl.value.trim() : "";
+      if (prompt.length < 3) {
+        statusEl.textContent = copy.needPrompt;
+        return;
+      }
+      body.set("prompt", prompt);
+    }
+    generateBtn.disabled = true;
+    statusEl.textContent = copy.working;
+    try {
+      const response = await fetch(`/api/ai/generate/?lang=${lang}`, { method: "POST", body });
+      const data = await response.json();
+      if (response.status === 402 && data.redirect) {
+        window.location.href = data.redirect;
+        return;
+      }
+      if (!response.ok || !data.ok) {
+        if (data.reason === "real_person_photo") statusEl.textContent = copy.person;
+        else if (String(data.reason || "").includes("moderation")) statusEl.textContent = copy.blocked;
+        else if (data.reason === "generation_disabled" || data.reason === "not_configured") statusEl.textContent = copy.disabled;
+        else statusEl.textContent = copy.failed;
+        return;
+      }
+      statusEl.textContent = "";
+      const front = document.getElementById("ai-front");
+      const back = document.getElementById("ai-back");
+      const outline = document.getElementById("ai-outline");
+      if (front instanceof HTMLImageElement) front.src = data.preview.front;
+      if (back instanceof HTMLImageElement) back.src = data.preview.back;
+      if (outline instanceof HTMLImageElement) outline.src = data.preview.outline;
+      const main = document.getElementById("ai-download-main");
+      const other = document.getElementById("ai-download-other");
+      const mainHref = lang === "ko" ? data.downloads.a4 : data.downloads.letter;
+      const otherHref = lang === "ko" ? data.downloads.letter : data.downloads.a4;
+      if (main instanceof HTMLAnchorElement) {
+        main.href = mainHref;
+        main.setAttribute("download", "");
+        main.textContent = lang === "ko" ? "PDF 받기 · A4" : "Download PDF · US Letter";
+      }
+      if (other instanceof HTMLAnchorElement) {
+        other.href = otherHref;
+        other.setAttribute("download", "");
+        other.textContent = lang === "ko" ? "US Letter PDF" : "A4 PDF";
+      }
+      if (resultEl) resultEl.hidden = false;
+      resultEl?.scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch {
+      statusEl.textContent = copy.failed;
+    } finally {
+      generateBtn.disabled = false;
+    }
+  });
+</script>

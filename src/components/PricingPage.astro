@@ -1,0 +1,123 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { BUNDLE_PRICE_USD, BUNDLE_PATH } from "../data/all-in-one-bundle";
+import {
+  AI_CREDITS_15_PRICE_USD,
+  AI_CREDITS_5_PRICE_USD,
+  aiDesignerPath,
+  pricingPath,
+} from "../data/ai-designer";
+import { paymentsEnabled } from "../lib/payment/config";
+import { publicAiDesignerEnabled } from "../lib/ai/config";
+import type { SiteLang } from "../lib/i18n";
+
+interface Props { lang: SiteLang; }
+const { lang } = Astro.props;
+const ko = lang === "ko";
+const path = pricingPath(lang);
+const designerHref = aiDesignerPath(lang);
+const buyEnabled = paymentsEnabled();
+const aiBuyEnabled = buyEnabled && publicAiDesignerEnabled();
+const title = ko ? "가격" : "Pricing";
+const description = ko
+  ? "무료 도안 120종, $3.99 All-in-One Bundle, AI 도안 5회 $1.99, 15회 $4.99. 한 번만 결제하며 구독이 없습니다."
+  : "Free 120 templates, the $3.99 All-in-One Bundle, AI 5 generations for $1.99, and AI 15 generations for $4.99. One-time purchases, no subscription.";
+---
+<BaseLayout title={title} description={description} path={path} lang={lang}>
+  <p class="crumb">
+    <a href={ko ? "/ko/" : "/"}>{ko ? "홈" : "Home"}</a> ›
+    <span aria-current="page">{title}</span>
+  </p>
+  <h1>{ko ? "가격" : "Pricing"}</h1>
+  <p class="lede">
+    {ko
+      ? "한 번만 결제합니다. 구독과 계정은 없습니다. AI 횟수와 All-in-One Bundle은 서로 다른 상품입니다."
+      : "Pay once. No subscription and no account. AI credits and the All-in-One Bundle are separate products."}
+  </p>
+
+  <div class="pricing-grid">
+    <article class="price-card">
+      <p class="price-card-badge" aria-hidden="true">&nbsp;</p>
+      <h2>{ko ? "무료" : "Free"}</h2>
+      <p class="price">$0</p>
+      <p>{ko ? "도안 120종 무료 다운로드와 AI 도안 1회(완성 PDF)." : "120 free template downloads, plus 1 free AI generation with the full PDF."}</p>
+      <a class="btn btn-ghost" href={ko ? "/ko/" : "/"}>{ko ? "무료 도안 보기" : "Browse free templates"}</a>
+    </article>
+
+    <article class="price-card">
+      <p class="price-card-badge" aria-hidden="true">&nbsp;</p>
+      <h2>All-in-One Bundle</h2>
+      <p class="price">${BUNDLE_PRICE_USD}</p>
+      <p>{ko ? "도안 120종 ZIP. 기존 상품이며 가격과 결제 과정은 그대로입니다." : "ZIP of all 120 templates. Same product and checkout as before."}</p>
+      {buyEnabled ? (
+        <form class="checkout-form" action="/api/checkout/" method="post">
+          <input type="hidden" name="pack" value="all-in-one-bundle" />
+          <button class="btn btn-primary" type="submit">{ko ? `번들 구매 · $${BUNDLE_PRICE_USD}` : `Buy the bundle — $${BUNDLE_PRICE_USD}`}</button>
+        </form>
+      ) : (
+        <a class="btn btn-primary" href={BUNDLE_PATH}>{ko ? "번들 페이지 보기" : "See the bundle page"}</a>
+      )}
+    </article>
+
+    <article class="price-card">
+      <p class="price-card-badge" aria-hidden="true">&nbsp;</p>
+      <h2>{ko ? "AI 5회" : "AI 5 generations"}</h2>
+      <p class="price">${AI_CREDITS_5_PRICE_USD}</p>
+      <p>{ko ? "AI 도안 5회. 12개월 동안 사용할 수 있습니다." : "5 AI generations, valid for 12 months."}</p>
+      {aiBuyEnabled ? (
+        <form class="checkout-form" action="/api/checkout/" method="post">
+          <input type="hidden" name="pack" value="ai-credits-5" />
+          <button class="btn btn-primary" type="submit">{ko ? `구매 · $${AI_CREDITS_5_PRICE_USD}` : `Buy — $${AI_CREDITS_5_PRICE_USD}`}</button>
+        </form>
+      ) : (
+        <button class="btn btn-primary" type="button" disabled>{ko ? "준비 중" : "Coming soon"}</button>
+      )}
+    </article>
+
+    <article class="price-card is-best">
+      <p class="price-card-badge ai-new-badge">{ko ? "가장 알뜰" : "Best value"}</p>
+      <h2>{ko ? "AI 15회" : "AI 15 generations"}</h2>
+      <p class="price">${AI_CREDITS_15_PRICE_USD}</p>
+      <p>{ko ? "AI 도안 15회. 12개월 동안 사용할 수 있습니다." : "15 AI generations, valid for 12 months."}</p>
+      {aiBuyEnabled ? (
+        <form class="checkout-form" action="/api/checkout/" method="post">
+          <input type="hidden" name="pack" value="ai-credits-15" />
+          <button class="btn btn-primary" type="submit">{ko ? `구매 · $${AI_CREDITS_15_PRICE_USD}` : `Buy — $${AI_CREDITS_15_PRICE_USD}`}</button>
+        </form>
+      ) : (
+        <button class="btn btn-primary" type="button" disabled>{ko ? "준비 중" : "Coming soon"}</button>
+      )}
+    </article>
+  </div>
+
+  <section class="section">
+    <h2>{ko ? "횟수 되찾기" : "Restore credits"}</h2>
+    <p>{ko ? "쿠키를 지웠다면 Waffo 주문번호(ORD_…)와 결제 이메일로 남은 횟수를 되찾을 수 있습니다." : "If you cleared cookies, restore leftover credits with your Waffo order id (ORD_…) and checkout email."}</p>
+    <form id="ai-restore-form" class="ai-restore-form">
+      <label>{ko ? "주문번호" : "Order id"} <input name="orderId" required /></label>
+      <label>{ko ? "이메일" : "Email"} <input name="email" type="email" required /></label>
+      <button class="btn btn-ghost" type="submit">{ko ? "횟수 되찾기" : "Restore my credits"}</button>
+      <p id="ai-restore-status" role="status"></p>
+    </form>
+    <p><a href={designerHref}>{ko ? "AI 도안 만들기로 돌아가기" : "Back to AI Designer"}</a></p>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById("ai-restore-form");
+  const status = document.getElementById("ai-restore-status");
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!(form instanceof HTMLFormElement) || !(status instanceof HTMLElement)) return;
+    const data = new FormData(form);
+    const response = await fetch("/api/ai/restore/", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ orderId: data.get("orderId"), email: data.get("email") }),
+    });
+    const payload = await response.json();
+    status.textContent = payload.ok
+      ? (document.documentElement.lang === "ko" ? `남은 횟수: ${payload.credits}` : `Credits restored: ${payload.credits}`)
+      : (document.documentElement.lang === "ko" ? "주문번호 또는 이메일이 맞지 않습니다." : "Order id or email did not match.");
+  });
+</script>
