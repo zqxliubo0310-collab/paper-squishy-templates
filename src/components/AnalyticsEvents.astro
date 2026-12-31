@@ -4,7 +4,8 @@
 import { templates } from "../data/templates";
 const slugCategory = Object.fromEntries(templates.map((item) => [item.slug, item.category]));
 ---
-<script define:vars={{ slugCategory }}>
+<script type="application/json" id="pst-slug-category" set:html={JSON.stringify(slugCategory)} />
+<script>
   import { track } from "@vercel/analytics";
   import {
     ecommerceItems,
@@ -15,19 +16,7 @@ const slugCategory = Object.fromEntries(templates.map((item) => [item.slug, item
     sanitizeGaParams,
   } from "../lib/ga4";
 
-  declare global {
-    interface Window {
-      gtag?: (...args: unknown[]) => void;
-      dataLayer?: unknown[];
-      pstTrack?: (name: string, params?: Record<string, unknown>, opts?: { beacon?: boolean }) => void;
-      pstTrackQueue?: IArguments[];
-      pstTrackPurchase?: (input: {
-        packId: string;
-        transactionId: string;
-      }) => void;
-    }
-  }
-
+  const slugCategory = JSON.parse(document.getElementById("pst-slug-category")?.textContent || "{}") as Record<string, string>;
   const lang = (document.body.dataset.siteLang === "ko" ? "ko" : "en") as "en" | "ko";
   const pageType = document.body.dataset.pageType || pageTypeFromPath(location.pathname);
   const debug = /(?:\?|&)ga_debug=1(?:&|$)/.test(location.search);
@@ -79,10 +68,15 @@ const slugCategory = Object.fromEntries(templates.map((item) => [item.slug, item
     });
   }
 
-  window.pstTrack = trackGa;
-  window.pstTrackPurchase = trackPurchase;
-  const queued = window.pstTrackQueue ?? [];
-  window.pstTrackQueue = [];
+  const analyticsWindow = window as Window & {
+    pstTrack?: typeof trackGa;
+    pstTrackPurchase?: typeof trackPurchase;
+    pstTrackQueue?: IArguments[];
+  };
+  analyticsWindow.pstTrack = trackGa;
+  analyticsWindow.pstTrackPurchase = trackPurchase;
+  const queued = analyticsWindow.pstTrackQueue ?? [];
+  analyticsWindow.pstTrackQueue = [];
   for (const args of queued) {
     trackGa(String(args[0] ?? ""), (args[1] as Record<string, unknown>) ?? {}, (args[2] as { beacon?: boolean }) ?? {});
   }
