@@ -13,10 +13,15 @@ export default defineConfig({
     includeFiles: ["./.generated/paper-squishy-120-all-in-one-bundle.zip"],
     maxDuration: 60,
   }),
-  // Trust Vercel forwarded hosts so Preview alias form POSTs pass Astro's
-  // same-origin check. Without this, Buy on the branch alias returns 403.
+  // Vercel invokes the function as localhost and forwards the public host.
+  // Astro only rebuilds the request URL from that host when it is listed here.
+  // Keep checkOrigin on: same-site form POSTs must match one of these hosts.
   security: {
     checkOrigin: true,
-    allowedDomains: [{ protocol: "https", hostname: "**.vercel.app" }],
+    allowedDomains: [
+      { protocol: "https", hostname: "papersquishytemplates.com" },
+      { protocol: "https", hostname: "www.papersquishytemplates.com" },
+      { protocol: "https", hostname: "**.vercel.app" },
+    ],
   },
 });
