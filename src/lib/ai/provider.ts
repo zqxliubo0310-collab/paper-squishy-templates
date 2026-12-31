@@ -13,6 +13,49 @@ export interface ImageProvider {
   generate(input: ImageGenerationInput): Promise<ImageGenerationResult>;
 }
 
+const NO_COUNT_MODELS = new Set(["z-image-turbo"]);
+const TEXT_ONLY_MODELS = new Set(["z-image-turbo"]);
+
+export function modelSupportsImageCount(model: string): boolean {
+  return !NO_COUNT_MODELS.has(model.trim().toLowerCase());
+}
+
+export function modelSupportsReferenceImage(model: string): boolean {
+  return !TEXT_ONLY_MODELS.has(model.trim().toLowerCase());
+}
+
+export function buildImageGenerationBody(
+  model: string,
+  prompt: string,
+  referenceDataUri?: string,
+): Record<string, unknown> {
+  const id = model.trim();
+  if (id.toLowerCase() === "z-image-turbo") {
+    return {
+      model: "z-image-turbo",
+      prompt: prompt.slice(0, 800),
+      size: "1:1",
+      resolution: "1K",
+      prompt_extend: false,
+      nsfw_check: false,
+    };
+  }
+  const body: Record<string, unknown> = {
+    model: id,
+    prompt,
+    size: "1:1",
+    resolution: "2K",
+    output_format: "png",
+    watermark: false,
+    nsfw_check: false,
+  };
+  if (modelSupportsImageCount(id)) body.n = 1;
+  if (referenceDataUri && modelSupportsReferenceImage(id)) {
+    body.image_urls = [referenceDataUri];
+  }
+  return body;
+}
+
 function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
@@ -60,29 +103,39 @@ async function downloadImage(url: string): Promise<{ bytes: Buffer; mimeType: st
   return { bytes, mimeType };
 }
 
+async function readTask(config: AiRuntimeConfig, taskId: string): Promise<ImageGenerationResult | "pending"> {
+  const poll = await fetch(`${config.apiBase}/tasks/${encodeURIComponent(taskId)}`, {
+    headers: { Authorization: `Bearer ${config.apiKey}` },
+  });
+  const taskPayload = await poll.json().catch(() => null);
+  const data =
+    taskPayload && typeof taskPayload === "object" && (taskPayload as { data?: unknown }).data
+      ? ((taskPayload as { data: Record<string, unknown> }).data)
+      : (taskPayload as Record<string, unknown> | null);
+  const status = String(data?.status ?? "").toLowerCase();
+  if (status === "failed" || status === "cancelled" || status === "canceled") {
+    return { ok: false, reason: "provider_error" };
+  }
+  if (status === "completed") {
+    const url = firstImageUrl(taskPayload) || firstImageUrl(data);
+    if (!url) return { ok: false, reason: "no_image" };
+    const downloaded = await downloadImage(url);
+    return downloaded ? { ok: true, ...downloaded } : { ok: false, reason: "no_image" };
+  }
+  return "pending";
+}
+
 export function createApimartImageProvider(
   config: AiRuntimeConfig,
   opts?: { timeoutMs?: number; pollMs?: number },
 ): ImageProvider {
   const timeoutMs = opts?.timeoutMs ?? 55_000;
-  const pollMs = opts?.pollMs ?? 2_000;
+  const pollMs = opts?.pollMs ?? 1_000;
   return {
     async generate(input) {
       if (!config.apiKey) return { ok: false, reason: "provider_error" };
       const started = Date.now();
-      const body: Record<string, unknown> = {
-        model: config.imageModel,
-        prompt: input.prompt,
-        size: "1:1",
-        resolution: "2K",
-        n: 1,
-        output_format: "png",
-        watermark: false,
-        nsfw_check: true,
-      };
-      if (input.referenceDataUri) {
-        body.image_urls = [input.referenceDataUri];
-      }
+      const body = buildImageGenerationBody(config.imageModel, input.prompt, input.referenceDataUri);
       try {
         const submit = await fetch(`${config.apiBase}/images/generations`, {
           method: "POST",
@@ -106,25 +159,9 @@ export function createApimartImageProvider(
         const taskId = taskIdFromSubmit(submitPayload);
         if (!taskId) return { ok: false, reason: "no_image" };
         while (Date.now() - started < timeoutMs) {
+          const polled = await readTask(config, taskId);
+          if (polled !== "pending") return polled;
           await sleep(pollMs);
-          const poll = await fetch(`${config.apiBase}/tasks/${encodeURIComponent(taskId)}`, {
-            headers: { Authorization: `Bearer ${config.apiKey}` },
-          });
-          const taskPayload = await poll.json().catch(() => null);
-          const data =
-            taskPayload && typeof taskPayload === "object" && (taskPayload as { data?: unknown }).data
-              ? ((taskPayload as { data: Record<string, unknown> }).data)
-              : (taskPayload as Record<string, unknown> | null);
-          const status = String(data?.status ?? "").toLowerCase();
-          if (status === "failed" || status === "cancelled" || status === "canceled") {
-            return { ok: false, reason: "provider_error" };
-          }
-          if (status === "completed") {
-            const url = firstImageUrl(taskPayload) || firstImageUrl(data);
-            if (!url) return { ok: false, reason: "no_image" };
-            const downloaded = await downloadImage(url);
-            return downloaded ? { ok: true, ...downloaded } : { ok: false, reason: "no_image" };
-          }
         }
         return { ok: false, reason: "timeout" };
       } catch {
@@ -134,8 +171,49 @@ export function createApimartImageProvider(
   };
 }
 
+export async function describeReferenceImage(
+  config: AiRuntimeConfig,
+  dataUri: string,
+): Promise<string> {
+  if (!config.apiKey) return "";
+  try {
+    const response = await fetch(`${config.apiBase}/chat/completions`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${config.apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        model: config.visionModel,
+        temperature: 0,
+        max_tokens: 80,
+        messages: [
+          {
+            role: "user",
+            content: [
+              {
+                type: "text",
+                text: "Describe only the main subject of this image in one short English phrase for a children's paper craft. Include the object, animal, food, or drawing and its main colors. Do not mention the background, people, names, or text.",
+              },
+              { type: "image_url", image_url: { url: dataUri } },
+            ],
+          },
+        ],
+      }),
+    });
+    if (!response.ok) return "";
+    const payload = (await response.json()) as { choices?: { message?: { content?: string } }[] };
+    return String(payload.choices?.[0]?.message?.content ?? "")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, 180);
+  } catch {
+    return "";
+  }
+}
+
 export function createMockImageProvider(opts?: {
-  fail?: ImageGenerationResult extends { ok: false } ? never : "timeout" | "no_image" | "provider_error" | "moderation_blocked";
+  fail?: "timeout" | "no_image" | "provider_error" | "moderation_blocked";
   image?: Buffer;
 }): ImageProvider {
   return {

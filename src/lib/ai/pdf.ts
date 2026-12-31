@@ -136,7 +136,8 @@ export async function buildTemplatePdfs(artwork: ProcessedArtwork): Promise<{ a4
     await drawSheet(pdf, paper, "Custom Paper Squishy — Coloring", artwork.frontOutline, artwork.backOutline, footer);
     return Buffer.from(await pdf.save());
   };
-  return { a4: await make("a4"), letter: await make("letter") };
+  const [a4, letter] = await Promise.all([make("a4"), make("letter")]);
+  return { a4, letter };
 }
 
 export function paperPageSize(paper: PaperSize): { width: number; height: number } {

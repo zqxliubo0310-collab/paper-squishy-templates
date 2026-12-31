@@ -50,7 +50,7 @@ function aiConfig(overrides: Partial<AiRuntimeConfig> = {}): AiRuntimeConfig {
     purchaseEnabled: true,
     apiKey: "",
     apiBase: "https://api.apimart.ai/v1",
-    imageModel: "seedream-5-0-flash",
+    imageModel: "z-image-turbo",
     visionModel: "gemini-3.1-flash-lite-image",
     imageCostUsd: 0.0144,
     trialDailyBudgetUsd: 2,
@@ -77,6 +77,25 @@ describe("prompt wrapping and local moderation", () => {
     assert.match(wrapped, /strawberry bunny/);
     assert.match(wrapped, /printable paper squishy/);
     assert.match(wrapped, /pure white background/);
+    assert.match(wrapped, /no 3D shading/);
+    assert.match(wrapped, /no sticker border/);
+    assert.ok(wrapped.length <= 800);
+  });
+
+  it("builds a z-image-turbo request without n or reference images", async () => {
+    const { buildImageGenerationBody, modelSupportsImageCount, modelSupportsReferenceImage } = await import("./provider.ts");
+    const body = buildImageGenerationBody("z-image-turbo", "flat bunny", "data:image/png;base64,abc");
+    assert.equal(body.model, "z-image-turbo");
+    assert.equal(body.size, "1:1");
+    assert.equal(body.resolution, "1K");
+    assert.equal(body.prompt_extend, false);
+    assert.equal("n" in body, false);
+    assert.equal("image_urls" in body, false);
+    assert.equal(modelSupportsImageCount("z-image-turbo"), false);
+    assert.equal(modelSupportsReferenceImage("z-image-turbo"), false);
+    const seedream = buildImageGenerationBody("seedream-5-0-flash", "flat bunny", "data:image/png;base64,abc");
+    assert.equal(seedream.n, 1);
+    assert.deepEqual(seedream.image_urls, ["data:image/png;base64,abc"]);
   });
 
   it("rejects short prompts and blocked copyright or unsafe text", () => {

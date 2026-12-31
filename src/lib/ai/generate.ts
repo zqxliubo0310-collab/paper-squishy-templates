@@ -6,7 +6,13 @@ import { inspectImage, processGeneratedImage, sanitizeUpload } from "./image";
 import { createApimartModerator, type RemoteModerator } from "./moderation";
 import { buildTemplatePdfs } from "./pdf";
 import { wrapGenerationPrompt, validateUserPrompt } from "./prompt";
-import { createApimartImageProvider, createMockImageProvider, type ImageProvider } from "./provider";
+import {
+  createApimartImageProvider,
+  createMockImageProvider,
+  describeReferenceImage,
+  modelSupportsReferenceImage,
+  type ImageProvider,
+} from "./provider";
 import { defaultAiStore, newAiId, utcDay, type AiStore } from "./store";
 import { publicWalletView } from "./wallet";
 
@@ -105,15 +111,16 @@ export async function generateDesign(
     const inspected = await inspectImage(input.photo);
     if (!inspected.ok) return { ok: false, status: 400, reason: inspected.reason };
     const sanitized = await sanitizeUpload(input.photo);
-    const imageMod = await moderator.moderateImage(sanitized.dataUri);
-    if (!imageMod.ok) return { ok: false, status: 400, reason: imageMod.reason };
-    if (await moderator.imageHasRealPerson(sanitized.dataUri)) {
-      return { ok: false, status: 400, reason: "real_person_photo" };
-    }
     const extra = input.prompt ? validateUserPrompt(input.prompt) : { ok: true as const, prompt: "the uploaded subject" };
     if (!extra.ok && input.prompt) return { ok: false, status: 400, reason: extra.reason };
     userPrompt = extra.ok ? extra.prompt : "the uploaded subject";
-    const textMod = await moderator.moderateText(userPrompt);
+    const [imageMod, realPerson, textMod] = await Promise.all([
+      moderator.moderateImage(sanitized.dataUri),
+      moderator.imageHasRealPerson(sanitized.dataUri),
+      moderator.moderateText(userPrompt),
+    ]);
+    if (!imageMod.ok) return { ok: false, status: 400, reason: imageMod.reason };
+    if (realPerson) return { ok: false, status: 400, reason: "real_person_photo" };
     if (!textMod.ok) return { ok: false, status: 400, reason: textMod.reason };
     referenceDataUri = sanitized.dataUri;
   } else {
@@ -185,9 +192,18 @@ export async function generateDesign(
       (config.allowMockProvider && !config.apiKey
         ? createMockImageProvider()
         : createApimartImageProvider(config));
+    let generationPrompt = userPrompt;
+    let generationReference = referenceDataUri;
+    if (referenceDataUri && !modelSupportsReferenceImage(config.imageModel) && !deps.provider) {
+      const described = await describeReferenceImage(config, referenceDataUri);
+      generationPrompt = [described, userPrompt === "the uploaded subject" ? "" : userPrompt]
+        .filter(Boolean)
+        .join(", ") || "the uploaded subject";
+      generationReference = undefined;
+    }
     const generated = await provider.generate({
-      prompt: wrapGenerationPrompt(userPrompt, Boolean(referenceDataUri)),
-      referenceDataUri,
+      prompt: wrapGenerationPrompt(generationPrompt, Boolean(referenceDataUri)),
+      referenceDataUri: generationReference,
     });
     if (!generated.ok) {
       await refund(generated.reason);
@@ -195,11 +211,13 @@ export async function generateDesign(
     }
     const artwork = await processGeneratedImage(generated.bytes);
     const pdfs = await buildTemplatePdfs(artwork);
-    await saveAiFile(config, jobId, "front.png", artwork.frontColor, "image/png");
-    await saveAiFile(config, jobId, "back.png", artwork.backColor, "image/png");
-    await saveAiFile(config, jobId, "outline.png", artwork.frontOutline, "image/png");
-    await saveAiFile(config, jobId, "a4.pdf", pdfs.a4, "application/pdf");
-    await saveAiFile(config, jobId, "letter.pdf", pdfs.letter, "application/pdf");
+    await Promise.all([
+      saveAiFile(config, jobId, "front.png", artwork.frontColor, "image/png"),
+      saveAiFile(config, jobId, "back.png", artwork.backColor, "image/png"),
+      saveAiFile(config, jobId, "outline.png", artwork.frontOutline, "image/png"),
+      saveAiFile(config, jobId, "a4.pdf", pdfs.a4, "application/pdf"),
+      saveAiFile(config, jobId, "letter.pdf", pdfs.letter, "application/pdf"),
+    ]);
     await store.putJob({
       id: jobId,
       walletId: wallet.id,

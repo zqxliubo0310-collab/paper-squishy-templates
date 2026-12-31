@@ -24,9 +24,9 @@ Also create a dedicated Upstash Redis database for this site. Do not reuse the S
 | `AI_DESIGNER_PURCHASE_ENABLED` | Optional extra purchase flag. Purchase also requires `PUBLIC_PAYMENTS_ENABLED`. |
 | `APIMART_API_KEY` | APIMart key. Server only. |
 | `APIMART_API_BASE` | Optional. Default `https://api.apimart.ai/v1`. |
-| `APIMART_IMAGE_MODEL` | Default `seedream-5-0-flash`. Supports text-to-image and photo reference. |
+| `APIMART_IMAGE_MODEL` | Default `z-image-turbo`. Text-to-image at 1K. Photo uploads are described, then generated. |
 | `APIMART_VISION_MODEL` | Optional. Used to reject photos of real people. |
-| `AI_IMAGE_EST_COST_USD` | Optional. Default `0.0144`. |
+| `AI_IMAGE_EST_COST_USD` | Optional. Default `0.01`. |
 | `AI_TRIAL_DAILY_BUDGET_USD` | Default `2`. |
 | `AI_DAILY_BUDGET_USD` | Default `10`. |
 | `AI_UPSTASH_REDIS_REST_URL` | Dedicated AI Redis REST URL. |
@@ -40,7 +40,7 @@ Existing payment variables stay as they are: `WAFFO_MODE`, `PUBLIC_PAYMENTS_ENAB
 
 ## Default image model
 
-`seedream-5-0-flash` is the default because APIMart documents text-to-image and `image_urls` reference editing, and lists about **$0.0144 per image** at the Gold tier (**$0.018** list). `APIMART_IMAGE_MODEL` can switch to `seedream-5-0-lite` or another image model without a code change.
+`z-image-turbo` is the default. APIMart documents `size` `1:1` and `resolution` `1K` (1024×1024), one image per request, and no `n` parameter. Gold price is about **$0.01 per image** (**$0.0139** list). If Vercel still sets `APIMART_IMAGE_MODEL=seedream-5-0-flash`, change that value to `z-image-turbo` or remove it so the code default applies.
 
 ## Manual test plan (maps to v2 section 8)
 
