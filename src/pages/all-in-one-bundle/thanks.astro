@@ -136,6 +136,12 @@ const description =
   function applyStatus(data: StatusResponse, pendingMessage: string): boolean {
     if (data.status === "paid" && data.downloadUrl) {
       showDownload(data.downloadUrl, data.orderId, data.ref);
+      try {
+        window.pstTrackPurchase?.({
+          packId: "all-in-one-bundle",
+          transactionId: data.orderId || data.ref || ref,
+        });
+      } catch {}
       return true;
     }
     if (data.status === "revoked") {
@@ -184,6 +190,7 @@ const description =
       recoverStatus.hidden = false;
       recoverStatus.textContent = "Checking…";
     }
+    try { window.pstTrack?.("bundle_recover_submit"); } catch {}
     try {
       const response = await fetch("/api/purchase-status/", {
         method: "POST",
@@ -195,8 +202,10 @@ const description =
       if (data.status === "paid" && data.downloadUrl) {
         if (recoverStatus) recoverStatus.textContent = "Payment verified. Your download is ready.";
         showDownload(data.downloadUrl, data.orderId, data.ref);
+        try { window.pstTrack?.("bundle_recover_success"); } catch {}
         return;
       }
+      try { window.pstTrack?.("bundle_recover_failure"); } catch {}
       if (data.status === "revoked") {
         if (recoverStatus) recoverStatus.textContent = "This download is no longer available.";
         return;
@@ -206,6 +215,7 @@ const description =
           "We could not match that order id and email to a verified payment. Check both and try again.";
       }
     } catch {
+      try { window.pstTrack?.("bundle_recover_failure", { error_type: "network" }); } catch {}
       if (recoverStatus) {
         recoverStatus.textContent = "Something went wrong. Please try again in a moment.";
       }

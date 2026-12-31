@@ -1,12 +1,30 @@
 ---
 import { gaMeasurementId } from "../config";
+import { pageLanguage, pageTypeFromPath } from "../lib/ga4";
+import type { SiteLang } from "../lib/i18n";
 
+interface Props {
+  path: string;
+  lang: SiteLang;
+}
+
+const { path, lang } = Astro.props;
 const gaId = gaMeasurementId();
+const pageType = pageTypeFromPath(path);
+const pageLang = pageLanguage(path, lang);
 const gtagConfig = `
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
+window.gtag = gtag;
+window.pstTrackQueue = window.pstTrackQueue || [];
+window.pstTrack = window.pstTrack || function(){ window.pstTrackQueue.push(arguments); };
 gtag("js", new Date());
-gtag("config", ${JSON.stringify(gaId)});
+gtag("config", ${JSON.stringify(gaId)}, {
+  page_language: ${JSON.stringify(pageLang)},
+  page_type: ${JSON.stringify(pageType)},
+  language: ${JSON.stringify(pageLang)},
+  debug_mode: /(?:\\?|&)ga_debug=1(?:&|$)/.test(location.search)
+});
 `;
 ---
 

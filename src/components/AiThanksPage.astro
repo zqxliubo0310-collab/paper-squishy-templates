@@ -38,6 +38,10 @@ const path = aiThanksPath(lang);
       el.textContent = ko
         ? `결제가 확인되었습니다. ${data.creditsAdded}회가 추가되었습니다. 주문번호: ${data.orderId || ""}`
         : `Payment confirmed. ${data.creditsAdded} credits added. Order id: ${data.orderId || ""}`;
+      const packId = data.creditsAdded === 15 ? "ai-credits-15" : data.creditsAdded === 5 ? "ai-credits-5" : "";
+      try {
+        window.pstTrackPurchase?.({ packId, transactionId: data.orderId || ref });
+      } catch {}
       return;
     }
     if (left <= 0) {

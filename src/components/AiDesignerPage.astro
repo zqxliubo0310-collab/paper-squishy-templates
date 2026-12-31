@@ -178,6 +178,10 @@ const jsonLd = [
   let mode = "text";
   const lang = form?.dataset.lang === "ko" ? "ko" : "en";
   const pricing = form?.dataset.pricing || "/pricing/";
+  const track = (name, params, opts) => {
+    try { window.pstTrack?.(name, params, opts); } catch {}
+  };
+  let promptStarted = false;
   const copy = lang === "ko"
     ? {
         working: "도안을 만드는 중입니다. 잠시만 기다려 주세요…",
@@ -209,10 +213,23 @@ const jsonLd = [
     if (panels.photo) panels.photo.hidden = next !== "photo";
   }
 
-  tabs.forEach((tab) => tab.addEventListener("click", () => setMode(tab.dataset.mode || "text")));
-  document.querySelectorAll(".ai-chip").forEach((chip) => {
+  tabs.forEach((tab) => tab.addEventListener("click", () => {
+    const next = tab.dataset.mode || "text";
+    setMode(next);
+    track("ai_mode_select", { mode: next });
+  }));
+  promptEl?.addEventListener("focus", () => {
+    track("ai_prompt_focus");
+  }, { once: true });
+  promptEl?.addEventListener("input", () => {
+    if (promptStarted) return;
+    promptStarted = true;
+    track("ai_prompt_start");
+  });
+  document.querySelectorAll(".ai-chip").forEach((chip, index) => {
     chip.addEventListener("click", () => {
       if (promptEl instanceof HTMLTextAreaElement) promptEl.value = chip.dataset.prompt || "";
+      track("ai_example_prompt", { example_index: index + 1 });
     });
   });
   photoEl?.addEventListener("change", () => {
@@ -220,6 +237,7 @@ const jsonLd = [
     if (!file || !(previewEl instanceof HTMLImageElement)) return;
     previewEl.src = URL.createObjectURL(file);
     previewEl.hidden = false;
+    track("ai_photo_selected");
   });
 
   form?.addEventListener("submit", async (event) => {
@@ -243,20 +261,32 @@ const jsonLd = [
     }
     generateBtn.disabled = true;
     statusEl.textContent = copy.working;
+    const startedAt = Date.now();
+    track("ai_generate_click", { mode });
     try {
       const response = await fetch(`/api/ai/generate/?lang=${lang}`, { method: "POST", body });
       const data = await response.json();
+      const durationMs = Date.now() - startedAt;
       if (response.status === 402 && data.redirect) {
+        track("ai_paywall_shown", { error_type: "no_credits" }, { beacon: true });
         window.location.href = data.redirect;
         return;
       }
       if (!response.ok || !data.ok) {
+        const errorType = String(data.reason || `http_${response.status}`);
+        track("ai_generate_failure", { error_type: errorType, duration_ms: durationMs, mode });
         if (data.reason === "real_person_photo") statusEl.textContent = copy.person;
         else if (String(data.reason || "").includes("moderation")) statusEl.textContent = copy.blocked;
         else if (data.reason === "generation_disabled" || data.reason === "not_configured") statusEl.textContent = copy.disabled;
         else statusEl.textContent = copy.failed;
         return;
       }
+      track("ai_generate_success", {
+        duration_ms: durationMs,
+        mode,
+        credit_type: data.creditType === "paid" ? "paid" : "free",
+      });
+      if (data.creditType === "free") track("ai_free_quota_used");
       statusEl.textContent = "";
       const front = document.getElementById("ai-front");
       const back = document.getElementById("ai-back");
@@ -281,6 +311,7 @@ const jsonLd = [
       if (resultEl) resultEl.hidden = false;
       resultEl?.scrollIntoView({ behavior: "smooth", block: "start" });
     } catch {
+      track("ai_generate_failure", { error_type: "network", duration_ms: Date.now() - startedAt, mode });
       statusEl.textContent = copy.failed;
     } finally {
       generateBtn.disabled = false;

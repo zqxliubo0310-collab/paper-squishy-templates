@@ -1,41 +1,226 @@
 ---
-// Download and checkout counters. Pageviews alone can't tell us whether anyone
-// actually printed a template, which is the number the next test hinges on.
+// Funnel events for GA4 and the existing Vercel counters.
+// Listeners never call preventDefault, so downloads, forms, and checkout stay unchanged.
+import { templates } from "../data/templates";
+const slugCategory = Object.fromEntries(templates.map((item) => [item.slug, item.category]));
 ---
+<script type="application/json" id="pst-slug-category" set:html={JSON.stringify(slugCategory)} />
 <script>
   import { track } from "@vercel/analytics";
+  import {
+    ecommerceItems,
+    packOffer,
+    pageLanguage,
+    pageTypeFromPath,
+    parseTemplatePdf,
+    sanitizeGaParams,
+  } from "../lib/ga4";
 
-  const lang = document.body.dataset.siteLang || "en";
+  const slugCategory = JSON.parse(document.getElementById("pst-slug-category")?.textContent || "{}") as Record<string, string>;
+  const lang = (document.body.dataset.siteLang === "ko" ? "ko" : "en") as "en" | "ko";
+  const pageType = document.body.dataset.pageType || pageTypeFromPath(location.pathname);
+  const debug = /(?:\?|&)ga_debug=1(?:&|$)/.test(location.search);
+
+  function baseParams() {
+    return {
+      language: pageLanguage(location.pathname, lang),
+      page_type: pageType,
+      page_path: location.pathname,
+    };
+  }
+
+  function trackGa(
+    name: string,
+    params: Record<string, unknown> = {},
+    opts: { beacon?: boolean } = {},
+  ) {
+    try {
+      const payload: Record<string, unknown> = {
+        ...baseParams(),
+        ...sanitizeGaParams(params),
+      };
+      if (Array.isArray(params.items)) payload.items = params.items;
+      if (opts.beacon) payload.transport_type = "beacon";
+      if (debug) console.info("[ga4]", name, payload);
+      window.gtag?.("event", name, payload);
+    } catch {
+      // Tracking must never break the page.
+    }
+  }
+
+  function trackPurchase(input: { packId: string; transactionId: string }) {
+    const offer = packOffer(input.packId);
+    const transactionId = input.transactionId.trim();
+    if (!offer || !transactionId) return;
+    const key = `pst_purchase_${transactionId}`;
+    try {
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, "1");
+    } catch {
+      // Continue even if storage is blocked.
+    }
+    trackGa("purchase", {
+      transaction_id: transactionId,
+      currency: offer.currency,
+      value: offer.value,
+      pack_id: offer.id,
+      items: ecommerceItems(offer),
+    });
+  }
+
+  const analyticsWindow = window as Window & {
+    pstTrack?: typeof trackGa;
+    pstTrackPurchase?: typeof trackPurchase;
+    pstTrackQueue?: IArguments[];
+  };
+  analyticsWindow.pstTrack = trackGa;
+  analyticsWindow.pstTrackPurchase = trackPurchase;
+  const queued = analyticsWindow.pstTrackQueue ?? [];
+  analyticsWindow.pstTrackQueue = [];
+  for (const args of queued) {
+    trackGa(String(args[0] ?? ""), (args[1] as Record<string, unknown>) ?? {}, (args[2] as { beacon?: boolean }) ?? {});
+  }
+
+  if (pageType === "ai") {
+    trackGa("ai_designer_view");
+    fetch("/api/ai/wallet/", { credentials: "same-origin" })
+      .then((response) => response.json())
+      .then((data) => {
+        if (!data || data.ok === false) return;
+        trackGa("ai_quota_status", {
+          free_available: Boolean(data.freeAvailable),
+          credits: Number(data.credits) || 0,
+        });
+      })
+      .catch(() => {});
+  }
+
+  if (pageType === "pricing") {
+    trackGa("view_item_list", { item_list_name: "pricing" });
+  }
+
+  if (new URLSearchParams(location.search).get("checkout") === "error") {
+    trackGa("checkout_error", { error_type: "checkout_start_failed" });
+  }
+
+  if (pageType === "not_found" || document.body.dataset.pageType === "not_found") {
+    trackGa("page_not_found");
+  }
+
+  const scrollMarks = new Set<number>();
+  const scrollPages = new Set(["home", "template", "category", "pricing", "ai", "bundle", "coloring"]);
+  if (scrollPages.has(pageType)) {
+    const onScroll = () => {
+      const height = document.documentElement.scrollHeight - window.innerHeight;
+      if (height <= 0) return;
+      const depth = Math.round((window.scrollY / height) * 100);
+      for (const mark of [25, 50, 75, 90]) {
+        if (depth >= mark && !scrollMarks.has(mark)) {
+          scrollMarks.add(mark);
+          trackGa("scroll_depth", { percent_scrolled: mark });
+        }
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+
+  window.addEventListener("beforeprint", () => {
+    trackGa("print_click", { source: "browser_print" });
+  });
 
   document.addEventListener("click", (event) => {
     const target = event.target;
     if (!(target instanceof Element)) return;
+
+    if (target.closest("[data-maker-print]")) {
+      trackGa("print_click", { source: "squishy_maker" });
+    }
+
     const link = target.closest("a");
     if (!(link instanceof HTMLAnchorElement)) return;
 
-    const pdf = new URL(link.href, window.location.origin).pathname.match(
-      /^\/downloads\/([^/]+)\/\1-(?:(color|coloring)-)?(a4|letter)\.pdf$/i,
-    );
+    const url = new URL(link.href, window.location.origin);
+    const pdf = parseTemplatePdf(url.pathname);
     if (pdf) {
+      const category = slugCategory[pdf.slug] || "";
       track("template_download", {
-        slug: pdf[1],
-        version: pdf[2]?.toLowerCase() || "two-page",
-        paper: pdf[3].toLowerCase(),
+        slug: pdf.slug,
+        version: pdf.version,
+        paper: pdf.paper,
         lang,
         page: window.location.pathname,
       });
+      trackGa("file_download", {
+        file_name: `${pdf.slug}-${pdf.paper}.pdf`,
+        file_extension: "pdf",
+        template_slug: pdf.slug,
+        category,
+        paper: pdf.paper,
+        version: pdf.version,
+        link_url: url.pathname,
+      });
       return;
     }
-    if (link.dataset.analytics) {
+
+    if (url.pathname === "/api/ai/download/" || url.pathname === "/api/ai/download") {
+      const paper = url.searchParams.get("paper") === "letter" ? "letter" : "a4";
+      trackGa("ai_pdf_download", { paper });
+      return;
+    }
+
+    if (url.pathname === "/download/" || url.pathname === "/download") {
+      trackGa("bundle_download");
+      return;
+    }
+
+    if (link.classList.contains("lang-switch") || link.getAttribute("hreflang") || link.closest(".lang-switch")) {
+      trackGa("language_switch", {
+        from_language: lang,
+        to_language: lang === "ko" ? "en" : "ko",
+      });
+    }
+
+    const path = url.pathname;
+    if (path === "/pricing/" || path === "/ko/pricing/") {
+      trackGa("nav_pricing_click", { link_text: link.textContent?.trim().slice(0, 80) || "" });
+    }
+    if (path === "/ai-paper-squishy/" || path === "/ko/ai-paper-squishy/") {
+      trackGa("nav_ai_designer_click", { link_text: link.textContent?.trim().slice(0, 80) || "" });
+    }
+    if (path === "/all-in-one-bundle/") {
+      const source = link.dataset.analytics || (link.closest(".download-modal") ? "download_modal" : "link");
+      trackGa("bundle_cta_click", { source });
+      if (link.dataset.analytics) {
+        track(link.dataset.analytics, { lang, page: window.location.pathname });
+      }
+    } else if (link.dataset.analytics) {
       track(link.dataset.analytics, { lang, page: window.location.pathname });
+    }
+
+    if (url.origin !== window.location.origin && (url.protocol === "http:" || url.protocol === "https:")) {
+      trackGa("outbound_click", {
+        link_domain: url.hostname,
+        link_path: url.pathname,
+      });
     }
   });
 
-  // The checkout form itself is untouched; this only listens on the way past.
   document.addEventListener("submit", (event) => {
     const form = event.target;
-    if (form instanceof HTMLFormElement && form.action.includes("/api/checkout")) {
-      track("checkout_click", { lang, page: window.location.pathname });
-    }
+    if (!(form instanceof HTMLFormElement)) return;
+    if (!form.action.includes("/api/checkout")) return;
+    const packId = String(new FormData(form).get("pack") || "");
+    const offer = packOffer(packId);
+    track("checkout_click", { lang, page: window.location.pathname });
+    trackGa(
+      "begin_checkout",
+      {
+        pack_id: packId,
+        currency: offer?.currency || "USD",
+        value: offer?.value || 0,
+        items: offer ? ecommerceItems(offer) : [],
+      },
+      { beacon: true },
+    );
   });
 </script>

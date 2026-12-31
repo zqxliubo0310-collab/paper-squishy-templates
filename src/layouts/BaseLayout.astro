@@ -7,6 +7,7 @@ import AnalyticsEvents from "../components/AnalyticsEvents.astro";
 import GoogleAnalytics from "../components/GoogleAnalytics.astro";
 import { isMakerPath, makerPath } from "../lib/squishy-maker-model";
 import { pricingPath } from "../data/ai-designer";
+import { pageTypeFromPath } from "../lib/ga4";
 import "../styles/global.css";
 
 interface Props {
@@ -89,12 +90,12 @@ const pricingHref = pricingPath(lang);
     <meta name="twitter:description" content={shareDescription} />
     <meta name="twitter:image" content={shareImage} />
     <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
-    <GoogleAnalytics />
+    <GoogleAnalytics path={path} lang={lang} />
     {jsonLd.map((item) => (
       <script type="application/ld+json" set:html={JSON.stringify(item)} />
     ))}
   </head>
-  <body data-site-lang={lang}>
+  <body data-site-lang={lang} data-page-type={pageTypeFromPath(path)}>
     <header class="site-header">
       <a class="logo" href={homeHref}><span class="logo-mark" aria-hidden="true"></span>{siteConfig.name}</a>
       <nav class="nav" aria-label={lang === "ko" ? "주요 메뉴" : "Primary"}>
@@ -158,7 +159,7 @@ const pricingHref = pricingPath(lang);
             ·
             <a href="/privacy/">개인정보</a>
             ·
-            <a href={switchHref} lang="en">English</a>
+            <a class="lang-switch" href={switchHref} lang="en">English</a>
           </p>
         </>
       ) : (
@@ -189,7 +190,7 @@ const pricingHref = pricingPath(lang);
             ·
             <a href="/privacy/">Privacy</a>
             ·
-            <a href={switchHref} lang="ko">한국어</a>
+            <a class="lang-switch" href={switchHref} lang="ko">한국어</a>
           </p>
         </>
       )}
