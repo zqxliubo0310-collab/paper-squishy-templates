@@ -110,12 +110,18 @@ const description = ko
     event.preventDefault();
     if (!(form instanceof HTMLFormElement) || !(status instanceof HTMLElement)) return;
     const data = new FormData(form);
+    try { window.pstTrack?.("ai_credit_restore_submit"); } catch {}
     const response = await fetch("/api/ai/restore/", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ orderId: data.get("orderId"), email: data.get("email") }),
     });
     const payload = await response.json();
+    try {
+      window.pstTrack?.(payload.ok ? "ai_credit_restore_success" : "ai_credit_restore_failure", {
+        error_type: payload.ok ? "" : String(payload.reason || "mismatch"),
+      });
+    } catch {}
     status.textContent = payload.ok
       ? (document.documentElement.lang === "ko" ? `남은 횟수: ${payload.credits}` : `Credits restored: ${payload.credits}`)
       : (document.documentElement.lang === "ko" ? "주문번호 또는 이메일이 맞지 않습니다." : "Order id or email did not match.");

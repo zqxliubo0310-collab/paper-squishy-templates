@@ -135,6 +135,7 @@ const description =
   function applyStatus(data: StatusResponse, pendingMessage: string): boolean {
     if (data.status === "paid" && data.downloadUrl) {
       showDownload(data.downloadUrl, data.orderId, data.ref);
+      try { window.pstTrack?.("legacy_pack_recover_success"); } catch {}
       return true;
     }
     if (data.status === "revoked") {
