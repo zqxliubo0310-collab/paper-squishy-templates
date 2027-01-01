@@ -1,0 +1,1651 @@
+{
+  "headers": [
+    {
+      "source": "/(.*)\\.pdf",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/downloads/butter/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/food/butter/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/strawberry-milk/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/food/strawberry-milk/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/toast-bread/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/food/toast-bread/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/potato-chips/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/food/potato-chips/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/boba-tea/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/food/boba-tea/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/christmas-tree/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/christmas/christmas-tree/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/gingerbread-cookie/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/christmas/gingerbread-cookie/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/snowman/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/christmas/snowman/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/candy-cane/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/christmas/candy-cane/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/christmas-butter/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/christmas/christmas-butter/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/strawberry-butter/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/food/strawberry-butter/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/chocolate-butter/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/food/chocolate-butter/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/matcha-butter/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/food/matcha-butter/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/blueberry-butter/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/food/blueberry-butter/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/gold-butter/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/food/gold-butter/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/honey-butter/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/food/honey-butter/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/lavender-butter/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/food/lavender-butter/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/peach-butter/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/food/peach-butter/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/garlic-herb-butter/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/food/garlic-herb-butter/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/banana-milk/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/food/banana-milk/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/chocolate-milk/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/food/chocolate-milk/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/milk-carton/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/food/milk-carton/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/cheese/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/food/cheese/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/dumpling/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/food/dumpling/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/donut/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/food/donut/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/cupcake/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/food/cupcake/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/ramen-cup/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/food/ramen-cup/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/pizza-slice/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/food/pizza-slice/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/burger/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/food/burger/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/french-fries/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/food/french-fries/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/ice-cream-cone/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/food/ice-cream-cone/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/pancake-stack/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/food/pancake-stack/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/onigiri/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/food/onigiri/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/macaron/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/food/macaron/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/croissant/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/food/croissant/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/cookie/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/food/cookie/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/cat/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/animal/cat/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/panda/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/animal/panda/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/bunny/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/animal/bunny/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/shiba-inu/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/animal/shiba-inu/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/corgi/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/animal/corgi/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/hamster/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/animal/hamster/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/capybara/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/animal/capybara/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/penguin/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/animal/penguin/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/frog/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/animal/frog/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/bear/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/animal/bear/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/fox/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/animal/fox/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/koala/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/animal/koala/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/axolotl/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/animal/axolotl/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/duck/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/animal/duck/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/chick/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/animal/chick/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/otter/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/animal/otter/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/red-panda/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/animal/red-panda/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/sloth/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/animal/sloth/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/hedgehog/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/animal/hedgehog/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/unicorn/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/animal/unicorn/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/santa/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/christmas/santa/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/reindeer/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/christmas/reindeer/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/stocking/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/christmas/stocking/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/gift-box/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/christmas/gift-box/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/hot-cocoa/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/christmas/hot-cocoa/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/ornament/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/christmas/ornament/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/wreath/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/christmas/wreath/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/polar-bear/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/christmas/polar-bear/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/elf-hat/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/christmas/elf-hat/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/snow-globe/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/christmas/snow-globe/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/pumpkin/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/halloween/pumpkin/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/ghost/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/halloween/ghost/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/black-cat/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/halloween/black-cat/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/witch-hat/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/halloween/witch-hat/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/bat/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/halloween/bat/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/candy-corn/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/halloween/candy-corn/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/skeleton/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/halloween/skeleton/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/mummy/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/halloween/mummy/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/frankenstein/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/halloween/frankenstein/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/potion-bottle/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/halloween/potion-bottle/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/spider-web/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/halloween/spider-web/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/haunted-house/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/halloween/haunted-house/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/cauldron/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/halloween/cauldron/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/grim-reaper/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/halloween/grim-reaper/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/halloween-cupcake/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/halloween/halloween-cupcake/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/strawberry/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/fruit/strawberry/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/watermelon/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/fruit/watermelon/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/peach/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/fruit/peach/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/avocado/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/fruit/avocado/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/banana/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/fruit/banana/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/pineapple/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/fruit/pineapple/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/cherry/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/fruit/cherry/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/lemon/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/fruit/lemon/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/mango/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/fruit/mango/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/orange/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/fruit/orange/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/apple/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/fruit/apple/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/grape/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/fruit/grape/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/kiwi/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/fruit/kiwi/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/blueberry/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/fruit/blueberry/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/coconut/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/fruit/coconut/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/rainbow-cloud/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/cute/rainbow-cloud/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/star-pillow/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/cute/star-pillow/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/smiling-sun/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/cute/smiling-sun/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/crescent-moon/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/cute/crescent-moon/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/heart-candy/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/cute/heart-candy/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/sakura-blossom/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/cute/sakura-blossom/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/kawaii-mushroom/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/cute/kawaii-mushroom/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/crown/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/cute/crown/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/butterfly/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/cute/butterfly/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/paw-print/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/cute/paw-print/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/gummy-bear/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/cute/gummy-bear/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/lollipop/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/cute/lollipop/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/cotton-candy/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/cute/cotton-candy/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/magic-wand/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/cute/magic-wand/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/crystal-gem/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/cute/crystal-gem/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/tulip/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/cute/tulip/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/clover/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/cute/clover/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/dreamy-cloud/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/cute/dreamy-cloud/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/teddy-heart/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/cute/teddy-heart/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/boba-charm/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/cute/boba-charm/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/pencil/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/school/pencil/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/notebook/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/school/notebook/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/backpack/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/school/backpack/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/crayon-box/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/school/crayon-box/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/milk-box/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/school/milk-box/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/teacher-apple/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/school/teacher-apple/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/eraser/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/school/eraser/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/ruler/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/school/ruler/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/school-bus/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/school/school-bus/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/downloads/glue-stick/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Link",
+          "value": "<https://papersquishytemplates.com/templates/school/glue-stick/>; rel=\"canonical\""
+        }
+      ]
+    }
+  ]
+}

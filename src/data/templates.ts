@@ -289,6 +289,8 @@ export const KOREAN_TEMPLATE_SLUGS = [
   "toast-bread",
   "potato-chips",
   "boba-tea",
+  "strawberry-butter",
+  "dumpling",
   "christmas-tree",
   "gingerbread-cookie",
   "snowman",

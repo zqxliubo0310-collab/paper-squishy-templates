@@ -9,6 +9,7 @@ import {
   languageCookieAction,
   languagePreferenceSetCookie,
   shouldRedirectHomepageToKo,
+  isSameSiteKoreanReferrer,
 } from "./geo-homepage-redirect.ts";
 import { languageSwitchHref } from "./i18n.ts";
 
@@ -18,6 +19,7 @@ function decide(overrides: {
   country?: string | null;
   referer?: string | null;
   cookieHeader?: string | null;
+  requestUrl?: string | null;
 }) {
   return shouldRedirectHomepageToKo({
     pathname: overrides.pathname ?? "/",
@@ -25,6 +27,7 @@ function decide(overrides: {
     country: overrides.country,
     referer: overrides.referer,
     cookieHeader: overrides.cookieHeader,
+    requestUrl: overrides.requestUrl,
   });
 }
 
@@ -68,9 +71,17 @@ describe("shouldRedirectHomepageToKo", () => {
     }
   });
 
-  it("does not redirect when the visitor chose English via query or cookie", () => {
+  it("does not redirect when the visitor chose English via query, cookie, or Korean page", () => {
     assert.equal(decide({ country: "KR", search: "?lang=en" }), false);
     assert.equal(decide({ country: "KR", cookieHeader: `${LANG_COOKIE}=en` }), false);
+    assert.equal(
+      decide({
+        country: "KR",
+        referer: "https://papersquishytemplates.com/ko/",
+        requestUrl: "https://papersquishytemplates.com/",
+      }),
+      false,
+    );
     assert.equal(
       decide({
         referer: "https://blog.naver.com/someone/123",
@@ -120,6 +131,24 @@ describe("language preference helpers", () => {
     assert.equal(languageCookieAction(new URLSearchParams("utm=1")), null);
   });
 
+  it("sets the English cookie when a Korean page switches to the English homepage", () => {
+    assert.equal(
+      languageCookieAction(new URLSearchParams(), {
+        pathname: "/",
+        referer: "https://papersquishytemplates.com/ko/templates/food/",
+        requestUrl: "https://papersquishytemplates.com/",
+      }),
+      "en",
+    );
+    assert.equal(
+      isSameSiteKoreanReferrer(
+        "https://papersquishytemplates.com/ko/",
+        "https://papersquishytemplates.com/",
+      ),
+      true,
+    );
+  });
+
   it("builds a short-lived Secure cookie", () => {
     const set = languagePreferenceSetCookie("en");
     assert.match(set, new RegExp(`^${LANG_COOKIE}=en;`));
@@ -137,10 +166,10 @@ describe("language preference helpers", () => {
 });
 
 describe("languageSwitchHref", () => {
-  it("adds a lang flag only when the switcher lands on a homepage", () => {
-    assert.equal(languageSwitchHref("/"), "/?lang=en");
-    assert.equal(languageSwitchHref("/ko/"), "/ko/?lang=ko");
-    assert.equal(languageSwitchHref("/ko"), "/ko/?lang=ko");
+  it("uses clean homepage paths without a lang query", () => {
+    assert.equal(languageSwitchHref("/"), "/");
+    assert.equal(languageSwitchHref("/ko/"), "/ko/");
+    assert.equal(languageSwitchHref("/ko"), "/ko/");
     assert.equal(languageSwitchHref("/templates/christmas/"), "/templates/christmas/");
     assert.equal(languageSwitchHref("/ko/templates/christmas/"), "/ko/templates/christmas/");
   });

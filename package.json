@@ -9,7 +9,7 @@
     "generate": "node scripts/generate-pdfs.mjs",
     "generate:paid": "node scripts/generate-paid-pack.mjs",
     "generate:bundle": "node scripts/generate-all-in-one-bundle.mjs",
-    "build": "node scripts/generate-all-in-one-bundle.mjs && astro build",
+    "build": "node scripts/write-pdf-headers.mjs && node scripts/generate-all-in-one-bundle.mjs && astro build && node scripts/apply-pdf-headers.mjs",
     "test": "tsx --test src/lib/payment/*.test.ts src/lib/geo-homepage-redirect.test.ts src/lib/squishy-maker-model.test.ts src/lib/i18n.test.ts src/lib/allowed-domains.test.ts src/lib/ga4.test.ts src/lib/ai/*.test.ts"
   },
   "dependencies": {

@@ -1,6 +1,6 @@
 ---
 import {
-  templatePath, templatePdf, templateArt, formatSizeCm, type Template,
+  templatePath, templatePdf, templateArt, formatSizeCm, hasKoreanTemplatePage, type Template,
 } from "../data/templates";
 import type { SiteLang } from "../lib/i18n";
 
@@ -14,7 +14,7 @@ const ko = lang === "ko";
 const mainPaper = ko ? "a4" : "letter";
 const otherPaper = ko ? "letter" : "a4";
 const name = ko ? item.nameKo : item.name;
-const href = ko && ["butter","strawberry-milk","toast-bread","potato-chips","boba-tea","christmas-tree","gingerbread-cookie","snowman","candy-cane","christmas-butter"].includes(item.slug)
+const href = ko && hasKoreanTemplatePage(item.slug)
   ? `/ko${templatePath(item.slug)}`
   : templatePath(item.slug);
 const koLabel = name.includes("종이 스퀴시") ? name : `${name} 종이 스퀴시`;
