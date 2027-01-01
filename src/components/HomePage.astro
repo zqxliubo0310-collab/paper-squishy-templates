@@ -10,7 +10,7 @@ import {
   BUTTER_COLLECTION_PATH,
 } from "../data/templates";
 import { homeFaqs } from "../data/craft";
-import { BUNDLE_PATH, BUNDLE_PRICE_USD, BUNDLE_TEMPLATE_COUNT } from "../data/all-in-one-bundle";
+import { BUNDLE_PRICE_USD, BUNDLE_TEMPLATE_COUNT, bundlePath } from "../data/all-in-one-bundle";
 import { absoluteUrl } from "../config";
 import type { SiteLang } from "../lib/i18n";
 
@@ -190,7 +190,7 @@ const jsonLd = [
         ? `무료 도안 ${BUNDLE_TEMPLATE_COUNT}종을 ZIP 하나로 · $${BUNDLE_PRICE_USD}`
         : `All ${BUNDLE_TEMPLATE_COUNT} templates in one ZIP · $${BUNDLE_PRICE_USD}`}
     </p>
-    <a class="btn btn-primary" href={BUNDLE_PATH} data-analytics="bundle_click_home">
+    <a class="btn btn-primary" href={bundlePath(lang)} data-analytics="bundle_click_home">
       {ko ? `All-in-One Bundle 보기 · $${BUNDLE_PRICE_USD}` : `See the All-in-One Bundle · $${BUNDLE_PRICE_USD}`}
     </a>
   </section>

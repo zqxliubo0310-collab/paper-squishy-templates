@@ -72,10 +72,12 @@ export const POST: APIRoute = async ({ request, url }) => {
       },
     });
   }
+  const referer = request.headers.get("referer") ?? "";
+  const errorPath = referer.includes("/ko/") ? "/ko/all-in-one-bundle/?checkout=error" : "/all-in-one-bundle/?checkout=error";
   return new Response(null, {
     status: 303,
     headers: {
-      Location: "/all-in-one-bundle/?checkout=error",
+      Location: errorPath,
       "Cache-Control": "no-store",
     },
   });

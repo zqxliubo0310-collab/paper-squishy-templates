@@ -21,6 +21,14 @@ describe("squishy maker routes stay bilingual and indexed", () => {
     assert.ok(indexedPathsKo.includes(LEGACY_SIMULATOR_PATH_KO));
   });
 
+  it("pairs English and Korean bundle URLs for hreflang", () => {
+    assert.ok(indexedPathsEn.includes("/all-in-one-bundle/"));
+    assert.ok(indexedPathsKo.includes("/ko/all-in-one-bundle/"));
+    assert.equal(hasKoreanCounterpart("/all-in-one-bundle/"), true);
+    assert.equal(counterpartPath("/all-in-one-bundle/", "ko"), "/ko/all-in-one-bundle/");
+    assert.equal(counterpartPath("/ko/all-in-one-bundle/", "en"), "/all-in-one-bundle/");
+  });
+
   it("pairs English and Korean maker URLs for hreflang", () => {
     assert.equal(hasKoreanCounterpart(SQUISHY_MAKER_PATH), true);
     assert.equal(hasKoreanCounterpart(LEGACY_SIMULATOR_PATH), true);

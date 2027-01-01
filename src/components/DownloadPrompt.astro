@@ -1,5 +1,5 @@
 ---
-import { BUNDLE_PATH, BUNDLE_PRICE_USD } from "../data/all-in-one-bundle";
+import { BUNDLE_PRICE_USD, bundlePath } from "../data/all-in-one-bundle";
 interface Props { lang?: "en" | "ko"; }
 const { lang = "en" } = Astro.props;
 const ko = lang === "ko";
@@ -21,10 +21,10 @@ const ko = lang === "ko";
         : "If you'd rather not pick templates one at a time, all 120 free designs come together in a single ZIP, organized by category, with color + coloring pages in A4 and US Letter. Individual downloads stay free."}
     </p>
     <div class="download-modal-actions">
-      <a class="btn btn-primary" href={BUNDLE_PATH} data-analytics="bundle_click_modal">
+      <a class="btn btn-primary" href={bundlePath(lang)} data-analytics="bundle_click_modal">
         {ko ? `120종 ZIP 받기 · $${BUNDLE_PRICE_USD}` : `Get all 120 for $${BUNDLE_PRICE_USD}`}
       </a>
-      <a class="btn btn-ghost" href={BUNDLE_PATH} data-analytics="bundle_click_modal_inside">
+      <a class="btn btn-ghost" href={bundlePath(lang)} data-analytics="bundle_click_modal_inside">
         {ko ? "번들에 뭐가 들었는지 보기" : "See what's inside"}
       </a>
     </div>

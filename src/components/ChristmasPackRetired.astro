@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { BUNDLE_PATH, BUNDLE_PRICE_USD } from "../data/all-in-one-bundle";
+import { BUNDLE_PRICE_USD, bundlePath } from "../data/all-in-one-bundle";
 import type { SiteLang } from "../lib/i18n";
 
 interface Props { lang: SiteLang; }
@@ -33,7 +33,7 @@ const description = ko
       : "Individual template PDFs stay free. If you already bought the Christmas pack, you can recover that download from the original thank-you page with your order id and checkout email."}
   </p>
   <p class="btn-row">
-    <a class="btn btn-primary" href={BUNDLE_PATH}>
+    <a class="btn btn-primary" href={bundlePath(lang)} data-analytics="bundle_click_christmas">
       {ko ? `All-in-One Bundle 보기 · $${BUNDLE_PRICE_USD}` : `See the All-in-One Bundle · $${BUNDLE_PRICE_USD}`}
     </a>
     {!ko && (
