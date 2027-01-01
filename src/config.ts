@@ -20,11 +20,11 @@ export function gaMeasurementId(): string {
   return DEFAULT_GA_MEASUREMENT_ID;
 }
 
+/** Public SEO origin. Canonical, og:url, hreflang, and sitemap URLs always use the custom domain. */
+export const CANONICAL_ORIGIN = "https://papersquishytemplates.com";
+
 export function absoluteUrl(path = "/"): string {
-  const base =
-    import.meta.env.PUBLIC_SITE_URL ||
-    "https://papersquishytemplates.com";
-  const origin = String(base).replace(/\/+$/, "");
+  const origin = CANONICAL_ORIGIN;
   if (!path || path === "/") return `${origin}/`;
   return `${origin}${path.startsWith("/") ? path : `/${path}`}`;
 }

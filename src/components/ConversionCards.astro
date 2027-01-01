@@ -1,0 +1,22 @@
+---
+import { BUNDLE_PRICE_USD, BUNDLE_TEMPLATE_COUNT, bundlePath } from "../data/all-in-one-bundle";
+import { aiDesignerPath } from "../data/ai-designer";
+import type { SiteLang } from "../lib/i18n";
+
+interface Props { lang?: SiteLang; }
+const { lang = "en" } = Astro.props;
+const ko = lang === "ko";
+---
+
+<aside class="conversion-cards" aria-label={ko ? "더 많은 도안" : "More templates"}>
+  <a class="conversion-card" href={bundlePath(lang)} data-analytics="bundle_click_conversion_card">
+    {ko
+      ? `${BUNDLE_TEMPLATE_COUNT}종 도안을 한 번에 받고 싶나요? All-in-One Bundle (컬러 + 색칠용, A4 & Letter) · $${BUNDLE_PRICE_USD} →`
+      : `Want all ${BUNDLE_TEMPLATE_COUNT} templates in one click? Get the All-in-One Bundle (Color + Coloring, A4 & Letter) for $${BUNDLE_PRICE_USD} →`}
+  </a>
+  <a class="conversion-card" href={aiDesignerPath(lang)}>
+    {ko
+      ? "나만의 도안을 원하시나요? AI 종이 스퀴시 디자이너를 써 보세요 (무료 1회) →"
+      : "Want a custom design? Try our AI Paper Squishy Designer (1 free generation) →"}
+  </a>
+</aside>

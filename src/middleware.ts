@@ -5,6 +5,7 @@ import {
   koreanHomepageLocation,
   languageCookieAction,
   languagePreferenceSetCookie,
+  publicRequestUrl,
   shouldRedirectHomepageToKo,
 } from "./lib/geo-homepage-redirect";
 
@@ -22,15 +23,18 @@ export const onRequest = defineMiddleware(async (context, next) => {
     return next();
   }
 
-  const cookieAction = languageCookieAction(searchParams);
+  const referer = context.request.headers.get("referer");
+  const requestUrl = publicRequestUrl(context.request);
+  const cookieAction = languageCookieAction(searchParams, { pathname, referer, requestUrl });
 
   if (
     shouldRedirectHomepageToKo({
       pathname,
       searchParams,
       country: context.request.headers.get("x-vercel-ip-country"),
-      referer: context.request.headers.get("referer"),
+      referer,
       cookieHeader: context.request.headers.get("cookie"),
+      requestUrl,
     })
   ) {
     const headers = new Headers({

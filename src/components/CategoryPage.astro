@@ -6,6 +6,7 @@ import FaqList from "./FaqList.astro";
 import SeedanceCallout from "./SeedanceCallout.astro";
 import { templatesInCategory, koreanTemplatesInCategory, getCategory, templateCategories, KOREAN_CATEGORY_SLUGS } from "../data/templates";
 import BundleUpsell from "./BundleUpsell.astro";
+import ConversionCards from "./ConversionCards.astro";
 import type { SiteLang } from "../lib/i18n";
 interface Props { lang: SiteLang; category?: string; }
 const { lang, category = "christmas" } = Astro.props;
@@ -20,12 +21,12 @@ const isChristmas = category === "christmas";
 const title = ko
   ? `${cat.nameKo} 종이 스퀴시 도안 ${count}종 · 무료 A4 PDF`
   : isFood
-    ? "25 Free Printable Food Paper Squishy Templates (PDF · No Sign-Up)"
+    ? `${count} Free Printable Food Paper Squishy Templates (PDF · A4 & Letter)`
     : `${cat.name} Paper Squishy Templates (${count} Free Printable PDFs)`;
 const description = ko
   ? `${cat.blurbKo} ${cat.nameKo} 종이 스퀴시 도안 ${count}종을 A4·US Letter PDF로 바로 받으세요. 컬러와 색칠용이 한 파일에 들어 있고 가입은 필요 없습니다.`
   : isFood
-    ? "Download 25 free printable kawaii food paper squishy templates (Butter, Boba Tea, Strawberry Milk, Toast & more). Color + coloring PDFs in A4 & US Letter sizes!"
+    ? `Print ${count} cute kawaii food paper squishy templates for free—Butter, Boba Tea, Strawberry Milk, Dumpling & more. Includes Color + Coloring PDFs in A4 & US Letter. No sign-up!`
     : `${cat.blurb} ${count} free ${cat.keyword}, each with a color page and a coloring page in A4 and US Letter. Print at home, no signup.`;
 const faqs = [
   {
@@ -66,6 +67,8 @@ const faqs = [
   <div class="grid grid-templates">
     {items.map((item) => <TemplateCard item={item} lang={lang} />)}
   </div>
+
+  {isFood && <ConversionCards lang={lang} />}
 
   <section class="section">
     <h2 class="section-title">{ko ? "만드는 순서" : "How they all go together"}</h2>
@@ -109,7 +112,7 @@ const faqs = [
         {(ko ? KOREAN_CATEGORY_SLUGS.map((slug) => templateCategories.find((item) => item.slug === slug)!).filter((item) => item.slug !== category) : templateCategories.filter((item) => item.slug !== category)).map((item) => (
           <a href={`${prefix}/templates/${item.slug}/`}>{ko ? item.nameKo : item.name}</a>
         ))}
-        {ko && <a href="/templates/food/">영어 도안 120종 보기</a>}
+        {ko && <a href="/templates/food/">영어 도안 보기</a>}
       </p>
     </aside>
   )}

@@ -21,6 +21,13 @@ describe("squishy maker routes stay bilingual and indexed", () => {
     assert.ok(indexedPathsKo.includes(LEGACY_SIMULATOR_PATH_KO));
   });
 
+  it("indexes the new Korean food template pages", () => {
+    for (const slug of ["strawberry-butter", "dumpling", "potato-chips", "boba-tea"]) {
+      assert.ok(indexedPathsKo.includes(`/ko/templates/food/${slug}/`));
+      assert.equal(hasKoreanCounterpart(`/templates/food/${slug}/`), true);
+    }
+  });
+
   it("pairs English and Korean bundle URLs for hreflang", () => {
     assert.ok(indexedPathsEn.includes("/all-in-one-bundle/"));
     assert.ok(indexedPathsKo.includes("/ko/all-in-one-bundle/"));

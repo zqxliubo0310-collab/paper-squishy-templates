@@ -90,6 +90,11 @@ const jsonLd = [
   <p class="crumb"><a href={ko ? "/ko/" : "/"}>{ko ? "홈" : "Home"}</a> / {ko ? "올인원 번들" : "All-in-One Bundle"}</p>
   <span class="kicker">{ko ? "유료 팩 · 1회 결제" : "Paid pack · one-time purchase"}</span>
   <h1>{ko ? "올인원 120 도안 번들" : BUNDLE_NAME}</h1>
+  {ko ? (
+    <p class="lede bundle-hero-offer">
+      {BUNDLE_TEMPLATE_COUNT}종 전체 도안 한 번에 다운로드 · ${BUNDLE_PRICE_USD} (약 5,500원) · 회원가입 없음
+    </p>
+  ) : null}
   <p class="lede">
     {ko
       ? `인쇄용 도안 ${BUNDLE_TEMPLATE_COUNT}종을 분류별로 정리한 ZIP 하나입니다. 각 파일은 컬러+색칠용 2페이지 PDF이며 A4와 US Letter가 있습니다. 한 번 결제하면 바로 받을 수 있고, 구독은 없습니다.`

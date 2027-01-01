@@ -11,6 +11,7 @@ import {
 } from "../data/templates";
 import { homeFaqs } from "../data/craft";
 import { BUNDLE_PRICE_USD, BUNDLE_TEMPLATE_COUNT, bundlePath } from "../data/all-in-one-bundle";
+import ConversionCards from "./ConversionCards.astro";
 import { absoluteUrl } from "../config";
 import type { SiteLang } from "../lib/i18n";
 
@@ -20,10 +21,10 @@ const ko = lang === "ko";
 const prefix = ko ? "/ko" : "";
 
 const title = ko
-  ? "무료 종이 스퀴시 도안 · 컬러와 색칠용 A4 PDF"
+  ? "종이 스퀴시 무료도안 모음 - 음식·동물 스퀴시 만들기 A4 PDF 프린트"
   : "Free Paper Squishy Templates · Color and B&W A4 PDFs";
 const description = ko
-  ? "한국어로 받을 수 있는 무료 종이 스퀴시 도안입니다. 음식 5종과 크리스마스 5종, 컬러와 색칠용 A4 PDF를 가입 없이 인쇄하세요. 전체 120종은 영어 페이지에 있습니다."
+  ? "집에서 바로 프린트하는 스퀴시만들기무료도안! 버터, 딸기우유, 만두 등 인기 음식과 크리스마스 종이 스퀴시 컬러·색칠 도안을 가입 없이 A4 PDF로 무료 다운로드하세요."
   : "Printable, cute paper squishy templates in color and black & white. Free A4 & US Letter PDFs.";
 
 const popularCovers = [
@@ -63,7 +64,7 @@ const jsonLd = [
 
 <BaseLayout
   title={title} description={description} path={ko ? "/ko/" : "/"} jsonLd={jsonLd}
-  lang={lang} showKoHint={!ko}
+  lang={lang} showKoHint={!ko} exactTitle={ko}
 >
   <section class="hero hero-home">
     <p class="kicker">{ko ? "종이 스퀴시 도안" : "Paper Squishy Templates"}</p>
@@ -98,6 +99,8 @@ const jsonLd = [
     </div>
   </section>
 
+  {ko && <ConversionCards lang="ko" />}
+
   <section id="categories" aria-labelledby="category-heading">
     <h2 class="section-title" id="category-heading">{ko ? "분류별로 보기" : "Browse by Category"}</h2>
     <div class="category-grid">
@@ -125,14 +128,14 @@ const jsonLd = [
         <a class="cover-card" href="/templates/food/">
           <img
             src="/images/covers/category-cute.webp"
-            alt="영어 도안 120종"
+            alt={`영어 도안 ${templates.length}종`}
             width="800"
             height="600"
             loading="lazy"
             decoding="async"
           />
           <span class="cover-meta">
-            <strong>영어 도안 120종</strong>
+            <strong>영어 도안 {templates.length}종</strong>
             <span>{templates.length}종</span>
           </span>
         </a>

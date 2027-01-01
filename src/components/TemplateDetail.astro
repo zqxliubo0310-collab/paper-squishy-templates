@@ -10,6 +10,7 @@ import {
 } from "../data/templates";
 import { craftSteps, materials } from "../data/craft";
 import BundleUpsell from "./BundleUpsell.astro";
+import ConversionCards from "./ConversionCards.astro";
 import { absoluteUrl } from "../config";
 import type { SiteLang } from "../lib/i18n";
 
@@ -34,6 +35,7 @@ const keyword = `${item.name} paper squishy template`;
 // Other Korean template titles stay as they were, since the snowman page ranks.
 // The tree page is retuned so “크리스마스 트리 스퀴시 도안” stays unbroken.
 const isChristmasTree = item.slug === "christmas-tree";
+const isClassicButter = item.slug === "butter";
 const title = ko
   ? isChristmasTree
     ? "크리스마스 트리 스퀴시 도안 무료 프린트 · A4 PDF"
@@ -42,12 +44,16 @@ const title = ko
       : isChristmas
         ? `${item.nameKo} 종이 스퀴시 도안 무료 다운로드 | 크리스마스 만들기 도안`
         : `${item.nameKo} 종이 스퀴시 도안 무료 다운로드 | ${categoryName} A4 PDF`
-  : `${keyword} (Free Printable)`;
+  : isClassicButter
+    ? "Butter Paper Squishy Template (Free Printable Color & Coloring PDF)"
+    : `${keyword} (Free Printable)`;
 const description = ko
   ? isChristmasTree
     ? `무료 PDF를 받아 A4·US Letter로 바로 프린트하세요. 가입 없이 컬러와 색칠용 2페이지를 인쇄할 수 있고, 완성 크기는 A4 기준 ${formatSizeCm(item.sizeA4)}입니다. 실제 크기(100%)로 출력하면 앞뒤가 맞습니다.`
     : `${item.shortKo} ${item.nameKo} 도안 무료 다운로드. 프린트 놀이 도안 · 앞·뒷면 · 컬러·색칠 2페이지 PDF · A4/Letter · 완성 ${formatSizeCm(item.sizeA4)}. 실제 크기(100%)로 인쇄하세요.`
-  : `Free ${keyword}, ${formatSizeCm(item.sizeLetter)} when finished. One two-page PDF with the color version and a black and white page to color in, in US Letter or A4.`;
+  : isClassicButter
+    ? "Download the viral Classic Butter paper squishy template PDF for free. Ready-to-print A4 & US Letter sizes with both full-color and black-and-white coloring pages."
+    : `Free ${keyword}, ${formatSizeCm(item.sizeLetter)} when finished. One two-page PDF with the color version and a black and white page to color in, in US Letter or A4.`;
 
 const faqs = ko
   ? [
@@ -121,7 +127,8 @@ const related = isButterCollection
 <BaseLayout
   title={title} description={description} path={path} jsonLd={jsonLd}
   ogImage={`/images/previews/${item.slug}.png`} lang={lang}
-  ogTitle={ko ? title : undefined} ogDescription={ko ? description : undefined}
+  ogTitle={ko || isClassicButter ? title : undefined} ogDescription={ko || isClassicButter ? description : undefined}
+  exactTitle={!ko && isClassicButter}
 >
   <p class="crumb">
     <a href={ko ? "/ko/" : "/"}>{ko ? "홈" : "Home"}</a> ›
@@ -162,6 +169,7 @@ const related = isButterCollection
           </a>
         </p>
       </div>
+      <ConversionCards lang={lang} />
       <BundleUpsell lang={lang} />
     </div>
 
@@ -229,7 +237,7 @@ const related = isButterCollection
           ? <><a href="/ko/templates/christmas/">크리스마스 도안 전체</a>를 보시거나, <a href="/squishy-coloring-pages/">영어 색칠 도안</a>을 확인해 보세요.</>
           : <>See <a href="/templates/christmas/">all free Christmas templates</a>, or browse the <a href="/squishy-coloring-pages/">squishy coloring pages</a>.</>)
         : (ko
-          ? <><a href={categoryHref}>{categoryName} 도안 전체</a>를 보시거나, <a href="/templates/food/">영어 도안 120종</a>을 확인해 보세요.</>
+          ? <><a href={categoryHref}>{categoryName} 도안 전체</a>를 보시거나, <a href="/templates/food/">영어 도안</a>을 확인해 보세요.</>
           : <>See <a href={categoryHref}>all {categoryName.toLowerCase()} templates</a>, or browse the <a href="/squishy-coloring-pages/">squishy coloring pages</a>.</>)}
     </p>
     {isButterCollection && (

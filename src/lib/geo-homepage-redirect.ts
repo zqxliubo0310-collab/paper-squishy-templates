@@ -45,13 +45,54 @@ export function parseCookieHeader(header: string | null | undefined): Record<str
   return out;
 }
 
+export function publicRequestUrl(request: Request): string {
+  const url = new URL(request.url);
+  const forwardedHost = request.headers.get("x-forwarded-host")?.split(",")[0]?.trim();
+  const forwardedProto = request.headers.get("x-forwarded-proto")?.split(",")[0]?.trim();
+  if (forwardedHost) url.host = forwardedHost;
+  if (forwardedProto) url.protocol = `${forwardedProto}:`;
+  return url.toString();
+}
+
+function refererPath(refererHeader: string | null | undefined, requestUrl: string | null | undefined): string | null {
+  if (!refererHeader || !requestUrl) return null;
+  try {
+    const referer = new URL(refererHeader);
+    const current = new URL(requestUrl);
+    if (referer.origin !== current.origin) return null;
+    return referer.pathname;
+  } catch {
+    return null;
+  }
+}
+
+export function isSameSiteKoreanReferrer(
+  refererHeader: string | null | undefined,
+  requestUrl: string | null | undefined,
+): boolean {
+  const path = refererPath(refererHeader, requestUrl);
+  return path === "/ko" || path === "/ko/" || Boolean(path?.startsWith("/ko/"));
+}
+
+export function isSameSiteEnglishReferrer(
+  refererHeader: string | null | undefined,
+  requestUrl: string | null | undefined,
+): boolean {
+  const path = refererPath(refererHeader, requestUrl);
+  if (!path) return false;
+  return path !== "/ko" && path !== "/ko/" && !path.startsWith("/ko/");
+}
+
 export function hasEnglishLangPreference(
   searchParams: URLSearchParams,
   cookieHeader: string | null | undefined,
+  refererHeader?: string | null,
+  requestUrl?: string | null,
 ): boolean {
   const lang = searchParams.get("lang");
   if (lang === "en") return true;
   if (lang === "ko") return false;
+  if (isSameSiteKoreanReferrer(refererHeader, requestUrl)) return true;
   return parseCookieHeader(cookieHeader)[LANG_COOKIE] === "en";
 }
 
@@ -61,9 +102,12 @@ export function shouldRedirectHomepageToKo(input: {
   country: string | null | undefined;
   referer: string | null | undefined;
   cookieHeader: string | null | undefined;
+  requestUrl?: string | null;
 }): boolean {
   if (!isEnglishHomepagePath(input.pathname)) return false;
-  if (hasEnglishLangPreference(input.searchParams, input.cookieHeader)) return false;
+  if (hasEnglishLangPreference(input.searchParams, input.cookieHeader, input.referer, input.requestUrl)) {
+    return false;
+  }
   const country = (input.country ?? "").trim().toUpperCase();
   if (country === "KR") return true;
   return isNaverBlogReferrer(input.referer);
@@ -75,13 +119,24 @@ export function koreanHomepageLocation(search: string): string {
   return `/ko/${query}`;
 }
 
-/** Set or clear the English preference cookie from a `?lang=` flag. */
+/** Set or clear the English preference cookie from `?lang=` or a same-site language switch. */
 export function languageCookieAction(
   searchParams: URLSearchParams,
+  input: {
+    pathname?: string;
+    referer?: string | null;
+    requestUrl?: string | null;
+  } = {},
 ): "en" | "clear" | null {
   const lang = searchParams.get("lang");
   if (lang === "en") return "en";
   if (lang === "ko") return "clear";
+  if (isEnglishHomepagePath(input.pathname ?? "") && isSameSiteKoreanReferrer(input.referer, input.requestUrl)) {
+    return "en";
+  }
+  if (isKoreanHomepagePath(input.pathname ?? "") && isSameSiteEnglishReferrer(input.referer, input.requestUrl)) {
+    return "clear";
+  }
   return null;
 }
 
