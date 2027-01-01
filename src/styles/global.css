@@ -790,7 +790,14 @@ table.compare tbody th {
 
 /* Detail page: download decision above the fold, art beside it */
 .detail-top { display: grid; gap: 1.4rem; margin-bottom: 1.2rem; }
+.detail-cta { grid-column: 1 / -1; }
+.detail-cta .conversion-cards { margin-top: 0; }
 @media (min-width: 900px) { .detail-top { grid-template-columns: 1fr 1fr; align-items: start; } }
+@media (max-width: 899px) {
+  .detail-top > :first-child { order: 1; }
+  .detail-cta { order: 2; }
+  .detail-art { order: 3; }
+}
 .detail-top h1 { font-size: clamp(1.9rem, 4vw, 2.7rem); }
 .download-box {
   background: var(--paper); border: 1.5px dashed #d2b78e; border-radius: var(--radius);
