@@ -9,7 +9,7 @@ import {
   STICKERS,
   makerPath,
 } from "../lib/squishy-maker-model";
-import { BUNDLE_PATH, BUNDLE_PRICE_USD } from "../data/all-in-one-bundle";
+import { BUNDLE_PRICE_USD, bundlePath } from "../data/all-in-one-bundle";
 import { absoluteUrl } from "../config";
 import type { SiteLang } from "../lib/i18n";
 
@@ -201,7 +201,7 @@ const jsonLd = [
           : "Want a ready-made printable instead? "}
         <a href={`${prefix}/templates/food/`}>{ko ? "무료 도안을 둘러보세요" : "Browse free templates"}</a>
         {ko ? ", 아니면 " : " — or grab the "}
-        <a href={BUNDLE_PATH}>{ko ? `All-in-One Bundle ($${BUNDLE_PRICE_USD})` : `All-in-One Bundle ($${BUNDLE_PRICE_USD})`}</a>
+        <a href={bundlePath(lang)}>{ko ? `All-in-One Bundle ($${BUNDLE_PRICE_USD})` : `All-in-One Bundle ($${BUNDLE_PRICE_USD})`}</a>
         {ko ? "을 한 번에 받아 가세요." : "."}
       </p>
     </div>

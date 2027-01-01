@@ -21,6 +21,7 @@ describe("GA4 page classification", () => {
     assert.equal(pageTypeFromPath("/ai-paper-squishy/"), "ai");
     assert.equal(pageTypeFromPath("/ai-paper-squishy/thanks/"), "thanks");
     assert.equal(pageTypeFromPath("/all-in-one-bundle/"), "bundle");
+    assert.equal(pageTypeFromPath("/ko/all-in-one-bundle/"), "bundle");
     assert.equal(pageLanguage("/ko/pricing/"), "ko");
     assert.equal(pageLanguage("/pricing/"), "en");
   });

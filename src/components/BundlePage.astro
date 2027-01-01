@@ -1,0 +1,231 @@
+---
+import { siteConfig, absoluteUrl } from "../config";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import {
+  BUNDLE_CATEGORY_COUNTS,
+  BUNDLE_NAME,
+  BUNDLE_PDF_COUNT,
+  BUNDLE_PRICE_USD,
+  BUNDLE_PRODUCT_NAME,
+  BUNDLE_TEMPLATE_COUNT,
+  bundlePath,
+} from "../data/all-in-one-bundle";
+import { paymentsEnabled } from "../lib/payment/config";
+import { templates, templateArt } from "../data/templates";
+import type { SiteLang } from "../lib/i18n";
+
+interface Props { lang: SiteLang; }
+const { lang } = Astro.props;
+const ko = lang === "ko";
+const path = bundlePath(lang);
+const title = ko
+  ? "올인원 종이 스퀴시 도안 120종 번들"
+  : "All-in-One 120 Paper Squishy Templates Bundle";
+const description = ko
+  ? `인쇄용 종이 스퀴시 도안 120종을 ZIP 하나로 받는 $${BUNDLE_PRICE_USD} 1회 결제 상품입니다. 컬러와 색칠용, A4와 US Letter, 분류별 정리. 구독 없음.`
+  : "A one-time $3.99 ZIP of all 120 printable paper squishy templates. Color and coloring pages, A4 and US Letter, organized by category. Instant download, no subscription.";
+const buyEnabled = paymentsEnabled();
+const previewSlugs = ["butter", "panda", "christmas-tree", "pumpkin", "watermelon", "rainbow-cloud", "backpack"];
+
+const faqs = ko
+  ? [
+      {
+        q: "All-in-One Bundle에는 무엇이 들어 있나요?",
+        a: `인쇄용 도안 ${BUNDLE_TEMPLATE_COUNT}종이 분류별로 정리된 ZIP 하나에 들어 있습니다. 각 도안은 컬러+색칠용 2페이지 PDF이며 A4와 US Letter가 있어, PDF는 모두 ${BUNDLE_PDF_COUNT}개입니다.`,
+      },
+      {
+        q: "개별 도안은 계속 무료인가요?",
+        a: "네. 각 도안 페이지의 무료 PDF 다운로드는 그대로입니다. 이 번들은 120개 파일을 하나씩 받지 않아도 되게 모아 둔 ZIP입니다.",
+      },
+      {
+        q: "가격은 얼마인가요?",
+        a: `$${BUNDLE_PRICE_USD} USD, 한 번만 결제합니다. 구독은 없습니다.`,
+      },
+      {
+        q: "환불이 되나요?",
+        a: `파일을 다운로드한 뒤에는 디지털 상품 특성상 환불되지 않습니다. 파일이 손상되었거나 열리지 않으면 7일 안에 ${siteConfig.contactEmail}로 연락해 주세요.`,
+      },
+    ]
+  : [
+      {
+        q: "What is in the All-in-One Bundle?",
+        a: `All ${BUNDLE_TEMPLATE_COUNT} printable templates in one ZIP, organized by category. Each template includes the combined two-page Color + Coloring PDFs for A4 and US Letter, ${BUNDLE_PDF_COUNT} PDFs in total.`,
+      },
+      {
+        q: "Are the individual templates still free?",
+        a: "Yes. Every template page still has a free PDF download. This bundle is only a convenience ZIP so you do not have to download 120 files one by one.",
+      },
+      {
+        q: "How much does it cost?",
+        a: `$${BUNDLE_PRICE_USD} USD, paid once. There is no subscription.`,
+      },
+      {
+        q: "Can I get a refund?",
+        a: `Digital downloads are not refundable once the file has been downloaded. If a file is defective or cannot be opened, contact ${siteConfig.contactEmail} within 7 days for a refund or replacement.`,
+      },
+    ];
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: BUNDLE_PRODUCT_NAME,
+    description,
+    url: absoluteUrl(path),
+    image: absoluteUrl("/images/previews/butter.png"),
+    brand: { "@type": "Brand", name: siteConfig.name },
+    offers: {
+      "@type": "Offer",
+      url: absoluteUrl(path),
+      price: BUNDLE_PRICE_USD,
+      priceCurrency: "USD",
+      availability: "https://schema.org/InStock",
+      name: "One-time purchase",
+    },
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path={path} jsonLd={jsonLd} lang={lang} ogImage="/images/previews/butter.png">
+  <p class="crumb"><a href={ko ? "/ko/" : "/"}>{ko ? "홈" : "Home"}</a> / {ko ? "올인원 번들" : "All-in-One Bundle"}</p>
+  <span class="kicker">{ko ? "유료 팩 · 1회 결제" : "Paid pack · one-time purchase"}</span>
+  <h1>{ko ? "올인원 120 도안 번들" : BUNDLE_NAME}</h1>
+  <p class="lede">
+    {ko
+      ? `인쇄용 도안 ${BUNDLE_TEMPLATE_COUNT}종을 분류별로 정리한 ZIP 하나입니다. 각 파일은 컬러+색칠용 2페이지 PDF이며 A4와 US Letter가 있습니다. 한 번 결제하면 바로 받을 수 있고, 구독은 없습니다.`
+      : `All ${BUNDLE_TEMPLATE_COUNT} printable templates in one organized ZIP. Each file is the combined two-page Color + Coloring PDF, in A4 and US Letter. Pay once, then download. No subscription.`}
+  </p>
+
+  <div class="price-box">
+    <div>
+      <div class="price">${BUNDLE_PRICE_USD} <span>USD</span></div>
+      <p>{ko ? "1회 결제 · 바로 다운로드 · 집에서 인쇄" : "One-time purchase · Instant download · Printable at home"}</p>
+    </div>
+    {buyEnabled ? (
+      <div>
+        <form class="checkout-form" action="/api/checkout/" method="post">
+          <input type="hidden" name="pack" value="all-in-one-bundle" />
+          <button class="btn btn-primary" type="submit">{ko ? `번들 구매 · $${BUNDLE_PRICE_USD}` : `Buy the bundle — $${BUNDLE_PRICE_USD}`}</button>
+        </form>
+        <p class="coming-soon-note" id="checkout-error" hidden>
+          {ko ? "지금은 결제를 시작하지 못했습니다. 잠시 후 다시 시도해 주세요." : "Checkout could not be started just now. Please try again in a moment."}
+        </p>
+      </div>
+    ) : (
+      <div>
+        <button class="btn btn-primary" type="button" disabled>{ko ? "준비 중" : "Coming soon"}</button>
+        <p class="coming-soon-note">
+          {ko
+            ? `결제가 켜지면 구매 버튼이 나타납니다. 가격은 $${BUNDLE_PRICE_USD}, 한 번만 결제합니다.`
+            : `Checkout will be added once payments are enabled. The price is $${BUNDLE_PRICE_USD}, paid once.`}
+        </p>
+      </div>
+    )}
+  </div>
+  <p class="trust-line">
+    {ko
+      ? "결제 후 감사 페이지에서 ZIP을 바로 받을 수 있습니다. 탭을 닫으면 Waffo 주문번호와 결제 이메일로 링크를 다시 받을 수 있습니다. 이 사이트에는 계정이 없습니다."
+      : "Instant ZIP download on the thank-you page after checkout. Keep your Waffo order id and checkout email to recover the link if you close the tab. No account on this site."}
+  </p>
+  <p class="meta-line">
+    {ko
+      ? `개별 도안 ${BUNDLE_TEMPLATE_COUNT}종은 계속 무료입니다. 이 번들은 같은 파일을 분류별로 모아 둔 것입니다.`
+      : `The ${BUNDLE_TEMPLATE_COUNT} individual template downloads stay free. This bundle is the same files, packed by category.`}
+  </p>
+
+  <h2>{ko ? "ZIP에 들어 있는 것" : "What's in the ZIP"}</h2>
+  <ul>
+    <li>{ko ? `인쇄용 도안 ${BUNDLE_TEMPLATE_COUNT}종, 분류별 정리` : `All ${BUNDLE_TEMPLATE_COUNT} printable templates in one organized ZIP`}</li>
+    <li>{ko ? `컬러 + 흑백, A4와 US Letter PDF (${BUNDLE_PDF_COUNT}개)` : `Color + B&W, A4 and US Letter PDFs (${BUNDLE_PDF_COUNT} files)`}</li>
+    <li>
+      {ko ? "분류 7개: " : "All 7 categories: "}
+      {BUNDLE_CATEGORY_COUNTS.map((item) => `${ko ? item.nameKo ?? item.name : item.name} ${item.count}`).join(", ")}
+    </li>
+    <li>{ko ? "폴더 이름: Food, Animal, Christmas, Halloween, Fruit, Cute, School" : "Folders named Food, Animal, Christmas, Halloween, Fruit, Cute, and School"}</li>
+  </ul>
+
+  <div class="grid grid-featured">
+    {previewSlugs.map((slug) => {
+      const item = templates.find((entry) => entry.slug === slug);
+      if (!item) return null;
+      return (
+        <div class="card">
+          <div class="card-art">
+            <img src={templateArt(item.slug, "color")} alt={ko ? `${item.nameKo} 도안` : `${item.name} paper squishy template`} width="360" height="500" />
+          </div>
+          <div class="card-body">
+            <h3>{ko ? item.nameKo : item.name}</h3>
+            <p>{ko ? item.shortKo : item.short}</p>
+          </div>
+        </div>
+      );
+    })}
+  </div>
+
+  <section class="faq section" aria-labelledby="bundle-answers">
+    <h2 id="bundle-answers">{ko ? "짧은 답" : "Quick answers"}</h2>
+    {faqs.map((faq) => (
+      <details>
+        <summary>{faq.q}</summary>
+        <p>{faq.a}</p>
+      </details>
+    ))}
+  </section>
+
+  <div class="split split-2 section">
+    <div class="steps">
+      <h2>{ko ? "구매 후" : "After you buy"}</h2>
+      <ul>
+        {ko ? (
+          <>
+            <li>이것은 ${BUNDLE_PRICE_USD} USD 1회 결제입니다.</li>
+            <li>구독과 사이트 계정은 없습니다.</li>
+            <li>결제가 확인되면 감사 페이지에 짧은 유효기간의 다운로드 링크가 나타납니다.</li>
+            <li>결제 화면에서 돌아오거나 주소에 값이 있는 것만으로는 파일이 열리지 않습니다.</li>
+            <li>탭을 닫았다면 Waffo 주문번호와 결제 이메일로 링크를 다시 받을 수 있습니다.</li>
+          </>
+        ) : (
+          <>
+            <li>This is a one-time payment of ${BUNDLE_PRICE_USD} USD.</li>
+            <li>There is no subscription and no account on this site.</li>
+            <li>After a verified payment, a short-lived download link appears on the thank-you page.</li>
+            <li>Returning from checkout, or a value in the URL, does not unlock the files by itself.</li>
+            <li>If you close the tab, recover the link with the Waffo order id and your checkout email.</li>
+          </>
+        )}
+      </ul>
+    </div>
+    <div class="materials">
+      <h2>{ko ? "인쇄하고 만들기" : "Print and use"}</h2>
+      <ul>
+        {ko ? (
+          <>
+            <li>실제 크기(100%)로 인쇄한 뒤, 무료 도안과 같이 오리기·테이프·충전을 하면 됩니다.</li>
+            <li>개인·가족·교실에서 쓸 수 있습니다. 파일을 재판매하지 말아 주세요.</li>
+          </>
+        ) : (
+          <>
+            <li>Print at 100% / Actual size, then cut, tape and stuff like the free templates.</li>
+            <li>For personal, family, and classroom use. Please do not resell the files.</li>
+          </>
+        )}
+      </ul>
+    </div>
+  </div>
+
+  <p>
+    <a href={ko ? "/ko/templates/food/" : "/templates/food/"}>{ko ? "무료 도안 보기" : "Browse the free templates"}</a>
+    ·
+    <a href={ko ? "/ko/how-to-make-a-paper-squishy/" : "/how-to-make-a-paper-squishy/"}>{ko ? "종이 스퀴시 만드는 방법" : "How to make a paper squishy"}</a>
+    ·
+    <a href="/terms/">{ko ? "이용약관" : "Terms"}</a>
+    ·
+    <a href="/privacy/">{ko ? "개인정보" : "Privacy"}</a>
+  </p>
+</BaseLayout>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const error = document.getElementById("checkout-error");
+  if (error && params.get("checkout") === "error") error.hidden = false;
+</script>

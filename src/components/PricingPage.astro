@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { BUNDLE_PRICE_USD, BUNDLE_PATH } from "../data/all-in-one-bundle";
+import { BUNDLE_PRICE_USD, bundlePath } from "../data/all-in-one-bundle";
 import {
   AI_CREDITS_15_PRICE_USD,
   AI_CREDITS_5_PRICE_USD,
@@ -55,7 +55,7 @@ const description = ko
           <button class="btn btn-primary" type="submit">{ko ? `번들 구매 · $${BUNDLE_PRICE_USD}` : `Buy the bundle — $${BUNDLE_PRICE_USD}`}</button>
         </form>
       ) : (
-        <a class="btn btn-primary" href={BUNDLE_PATH}>{ko ? "번들 페이지 보기" : "See the bundle page"}</a>
+        <a class="btn btn-primary" href={bundlePath(lang)}>{ko ? "번들 페이지 보기" : "See the bundle page"}</a>
       )}
     </article>
 
